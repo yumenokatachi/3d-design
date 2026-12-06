@@ -204,7 +204,7 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
 .rotbtn{position:absolute;right:8px;bottom:8px;width:46px;height:46px;border-radius:50%;padding:0;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);border:2px solid var(--accent);color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.18);touch-action:none;cursor:ew-resize;z-index:3;user-select:none;-webkit-user-select:none}
 .rotbtn:hover{border-color:var(--accent)}
 .rotbtn.on{background:var(--accent);color:#fff}
-.secs[hidden]{display:none!important}
+.secs[hidden],.subsecs[hidden]{display:none!important}
 /* スマホ（2026-12-06）：フォトショップのスマホ版ふう。ページは 縦に動かさない。上に 3D と絵、下に「セクション（目・まゆ…）の行」「中身」「道具バー（タブ）」。
    中身は えらんだ セクションだけ 出す（phoneSections）。もとにもどす時は anime-figure/backup/2026-12-06-before-phone-ui */
 @media (max-width:980px){
@@ -217,6 +217,7 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   .steps i{font-size:11px}
   .wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:0 6px;gap:6px;width:100%}
   .stage{position:relative;top:auto;flex:0 0 auto}
+  :root{--v3:min(57vw,calc((100vw - 48px) / 1.55),330px,calc((50vh - 104px) / 1.5));--v3:min(57vw,calc((100vw - 48px) / 1.55),330px,calc((50dvh - 104px) / 1.5))} /* ステップ＋3D の所で 画面の 半分くらい */
   .wrap>.card:last-child{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:6px 8px 0;border-radius:14px 14px 0 0;border-bottom:0}
   .secs{order:1;display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 6px;flex:0 0 auto;scrollbar-width:none}
   .secs::-webkit-scrollbar{display:none}
@@ -224,8 +225,14 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   .secs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   #panel{order:2;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-top:2px}
   .secHide{display:none!important}
-  .secs button.sub{font-weight:500;font-size:11.5px;border-style:dashed} /* 目の色・目の大きさ など（上の欄の中の 調整） */
-  .secs button.sub.on{border-style:solid}
+  /* えらんだ物の 色・パターン・調整 の行（2026-12-06）：欄の 見出しの 場所に */
+  .subsecs{order:1;display:flex;gap:4px;overflow-x:auto;flex-wrap:nowrap;padding:0 0 6px;flex:0 0 auto;scrollbar-width:none;border-bottom:1px solid var(--line);margin-bottom:4px}
+  .subsecs::-webkit-scrollbar{display:none}
+  .subsecs button{flex:0 0 auto;font-size:11.5px;padding:3px 10px;border-radius:8px;background:#faf6ee;white-space:nowrap}
+  .subsecs button.on{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+  /* 欄の 見出しの字（目・髪型 …）は 上の ボタンと 同じなので 出さない（中の ⚠ などは 出す） */
+  #panel .grp>h3{font-size:0;margin:0}
+  #panel .grp>h3>*{font-size:12px}
   #panel .inline-detail.solo{border:0;padding:0;margin:0;background:none}
   /* 種類の見出し（ふだん・和・行事…）のある欄は、ぜんぶを 1行に つなげて 横スライド。見出しは たて書きの しきり */
   #panel .grp:has(>h4.cat):not(:has(>p)){display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:4px 3px 8px;scrollbar-width:thin}
@@ -236,7 +243,6 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   #panel .grp:has(>h4.cat):not(:has(>p))>p{flex:0 0 240px;margin:0;font-size:11px}
   #panel .inline-detail.solo:before{display:none}
   #panel .nav{display:none}
-  #panel .grp>h3{font-size:12px;margin-bottom:4px}
   input[type=range]{touch-action:pan-y}
   .tabs{order:3;position:static;flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;margin:0 -8px;padding:4px 6px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:2px;scrollbar-width:none;background:#fff}
   .tabs::-webkit-scrollbar{display:none}
@@ -288,6 +294,7 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   <div class="card">
     <div class="tabs" id="tabs"></div>
     <div class="secs" id="secs" hidden></div>
+    <div class="subsecs" id="subsecs" hidden></div>
     <div id="panel"></div>
   </div>
 </div>
@@ -7249,36 +7256,58 @@ window.addEventListener('resize', () => { if (state.step > 1) drawFront(); });
 const PHONE_MQ = window.matchMedia ? matchMedia('(max-width:980px)') : { matches: false };
 state.secOf = {};
 function phoneSections() {
-  const bar = $('#secs'), p = $('#panel'); if (!bar || !p) return;
+  const bar = $('#secs'), sub = $('#subsecs'), p = $('#panel'); if (!bar || !p) return;
   p.querySelectorAll('.secHide').forEach(el => el.classList.remove('secHide')); p.querySelectorAll('.inline-detail.solo').forEach(el => el.classList.remove('solo'));
-  if (!PHONE_MQ.matches || (state.step === 1 && state.tab === 'tpl')) { bar.hidden = true; bar.innerHTML = ''; return; } // テンプレートは 小さいので ぜんぶ出す
-  // セクション：上の欄（目・まゆ…）と、その中の パターン・調整の箱の 1つずつ（目の色・目の大きさ…）を べつの ボタンに
+  const off = () => { bar.hidden = true; bar.innerHTML = ''; sub.hidden = true; sub.innerHTML = ''; };
+  if (!PHONE_MQ.matches || (state.step === 1 && state.tab === 'tpl')) return off(); // テンプレートは 小さいので ぜんぶ出す
+  // 上の行：欄（目・まゆ…）ごと
   const secs = [], seen = {};
-  const add = (name, top, sub) => { seen[name] = (seen[name] || 0) + 1; secs.push({ name, key: name + '#' + seen[name], top, sub, extra: [] }); };
   for (const k of p.children) {
     if (k.classList.contains('nav')) continue;
     const h = k.classList.contains('grp') && k.querySelector(':scope > h3');
     if (!h && secs.length) { secs[secs.length - 1].extra.push(k); continue; }
-    add(h ? secName(h) : 'きほん', k, null);
-    k.querySelectorAll(':scope > .inline-detail > .grp').forEach(g => { const h2 = g.querySelector(':scope > h3'); if (h2) add(secName(h2), k, g); });
+    const name = h ? secName(h) : 'きほん'; seen[name] = (seen[name] || 0) + 1;
+    secs.push({ name, key: name + '#' + seen[name], top: k, extra: [] });
   }
   phoneSections.secs = secs;
-  if (secs.length <= 1) { bar.hidden = true; bar.innerHTML = ''; return; }
+  if (secs.length <= 1 && !(secs[0] && secs[0].top.querySelector(':scope > .inline-detail'))) return off();
   const key = state.tab + '/' + state.step; let i = secs.findIndex(s => s.key === state.secOf[key]); if (i < 0) i = 0;
   const keepX = bar.dataset.key === key ? bar.scrollLeft : null;
-  bar.hidden = false; bar.dataset.key = key;
-  bar.innerHTML = secs.map((s, j) => `<button type="button" data-sec="${j}" class="${j === i ? 'on' : ''}${s.sub ? ' sub' : ''}">${s.name}</button>`).join('');
+  bar.hidden = secs.length <= 1; bar.dataset.key = key;
+  bar.innerHTML = secs.map((s, j) => `<button type="button" data-sec="${j}" class="${j === i ? 'on' : ''}">${s.name}</button>`).join('');
   const S = secs[i];
   for (const k of p.children) if (k !== S.top && !S.extra.includes(k)) k.classList.add('secHide');
-  if (!S.sub) S.top.querySelectorAll(':scope > .inline-detail').forEach(d => d.classList.add('secHide'));
-  else {
-    const det = S.sub.parentElement; det.classList.add('solo');
-    for (const c of S.top.children) if (c !== det) c.classList.add('secHide');
-    for (const c of det.children) if (c !== S.sub) c.classList.add('secHide');
-  }
   if (keepX != null) bar.scrollLeft = keepX; else { const on = bar.querySelector('.on'); if (on) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - 20; }
+  // 下の行：えらんだ物の 色・パターン・調整（見出しのない スライダーは まとめて「調整」）。1つめは 一覧（えらぶ）
+  const det = S.top.querySelector(':scope > .inline-detail');
+  if (!det) { sub.hidden = true; sub.innerHTML = ''; phoneSections.subs = null; return; }
+  const subs = [{ name: S.name, els: null }];
+  for (const g of det.children) {
+    const h2 = g.querySelector(':scope > h3');
+    if (h2) subs.push({ name: secName(h2), els: [g] });
+    else if (subs.length > 1 && subs[subs.length - 1].loose) subs[subs.length - 1].els.push(g);
+    else subs.push({ name: '調整', els: [g], loose: true });
+  }
+  phoneSections.subs = subs;
+  const sk = key + '/' + S.key; let si = subs.findIndex(s => s.name === state.subOf[sk]); if (si < 0) si = 0;
+  sub.hidden = false;
+  sub.innerHTML = subs.map((s, j) => `<button type="button" data-sub="${j}" class="${j === si ? 'on' : ''}">${j ? s.name : '✓ ' + s.name}</button>`).join('');
+  if (si === 0) det.classList.add('secHide');
+  else {
+    det.classList.add('solo');
+    for (const c of S.top.children) if (c !== det) c.classList.add('secHide');
+    for (const c of det.children) if (!subs[si].els.includes(c)) c.classList.add('secHide');
+  }
 }
-function secName(h) { let t = ''; for (const n of h.childNodes) if (n.nodeType === 3) t += n.textContent; t = t.trim() || h.textContent.trim(); return t.replace(/（.*$/, '').slice(0, 14) || '…'; }
+state.subOf = {};
+function secName(h) { let t = ''; for (const n of h.childNodes) if (n.nodeType === 3) t += n.textContent; t = t.trim() || h.textContent.trim(); return t.replace(/（([^）]*)）?.*$/, (m, c) => c.length > 8 ? '' : m).slice(0, 16) || '…'; } // かっこの中が 長い説明なら 外す
+$('#subsecs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-sub]'); if (!b) return;
+  const subs = phoneSections.subs || [], secs = phoneSections.secs || [], s = subs[+b.dataset.sub]; if (!s) return;
+  const key = state.tab + '/' + state.step, S = secs.find(x => x.key === state.secOf[key]) || secs[0];
+  state.subOf[key + '/' + S.key] = s.name;
+  phoneSections(); $('#panel').scrollTop = 0; if (+b.dataset.sub === 0) { optsScroll(null); placeInlineDetails(); phoneSections(); }
+});
 $('#secs').addEventListener('click', e => {
   const b = e.target.closest('button[data-sec]'); if (!b) return;
   const secs = phoneSections.secs || [], s = secs[+b.dataset.sec]; if (!s) return;
