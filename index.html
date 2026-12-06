@@ -200,6 +200,54 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   #panel .opts{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding:4px 3px 8px;scrollbar-width:thin}
   #panel .opts>button{flex:0 0 auto;scroll-snap-align:start}
 }
+/* 3D の 右下の 回転ボタン（2026-12-06）：おしたまま 左右に動かすと 回る。タップで 45° */
+.rotbtn{position:absolute;right:8px;bottom:8px;width:46px;height:46px;border-radius:50%;padding:0;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);border:2px solid var(--accent);color:var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.18);touch-action:none;cursor:ew-resize;z-index:3;user-select:none;-webkit-user-select:none}
+.rotbtn:hover{border-color:var(--accent)}
+.rotbtn.on{background:var(--accent);color:#fff}
+.secs[hidden]{display:none!important}
+/* スマホ（2026-12-06）：フォトショップのスマホ版ふう。ページは 縦に動かさない。上に 3D と絵、下に「セクション（目・まゆ…）の行」「中身」「道具バー（タブ）」。
+   中身は えらんだ セクションだけ 出す（phoneSections）。もとにもどす時は anime-figure/backup/2026-12-06-before-phone-ui */
+@media (max-width:980px){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  body{display:flex;flex-direction:column;height:100vh;height:100dvh}
+  header{display:none}
+  .steps{flex:0 0 auto;flex-wrap:nowrap;padding:6px 6px 4px;gap:3px;justify-content:center}
+  .steps button{font-size:12px;padding:5px 9px;gap:4px;white-space:nowrap}
+  .steps button b{width:18px;height:18px;font-size:11px}
+  .steps i{font-size:11px}
+  .wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:0 6px;gap:6px;width:100%}
+  .stage{position:relative;top:auto;flex:0 0 auto}
+  .wrap>.card:last-child{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:6px 8px 0;border-radius:14px 14px 0 0;border-bottom:0}
+  .secs{order:1;display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;padding:2px 0 6px;flex:0 0 auto;scrollbar-width:none}
+  .secs::-webkit-scrollbar{display:none}
+  .secs button{flex:0 0 auto;font-size:12px;padding:4px 12px;font-weight:700;white-space:nowrap}
+  .secs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #panel{order:2;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-top:2px}
+  .secHide{display:none!important}
+  .secs button.sub{font-weight:500;font-size:11.5px;border-style:dashed} /* 目の色・目の大きさ など（上の欄の中の 調整） */
+  .secs button.sub.on{border-style:solid}
+  #panel .inline-detail.solo{border:0;padding:0;margin:0;background:none}
+  /* 種類の見出し（ふだん・和・行事…）のある欄は、ぜんぶを 1行に つなげて 横スライド。見出しは たて書きの しきり */
+  #panel .grp:has(>h4.cat):not(:has(>p)){display:flex;flex-wrap:nowrap;align-items:stretch;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:4px 3px 8px;scrollbar-width:thin}
+  #panel .grp:has(>h4.cat):not(:has(>p))>h3{display:none}
+  #panel .grp:has(>h4.cat):not(:has(>p))>.opts{display:contents}
+  #panel .grp:has(>h4.cat):not(:has(>p))>h4.cat{flex:0 0 auto;writing-mode:vertical-rl;contain:inline-size;line-height:1.15;margin:0;padding:6px 3px;border:0;border-radius:8px;background:#efe9dd;font-size:11px;letter-spacing:0;color:var(--sub);scroll-snap-align:start}
+  #panel .grp:has(>h4.cat):not(:has(>p))>button,#panel .grp:has(>h4.cat):not(:has(>p))>.opts>button{flex:0 0 auto;scroll-snap-align:start}
+  #panel .grp:has(>h4.cat):not(:has(>p))>p{flex:0 0 240px;margin:0;font-size:11px}
+  #panel .inline-detail.solo:before{display:none}
+  #panel .nav{display:none}
+  #panel .grp>h3{font-size:12px;margin-bottom:4px}
+  input[type=range]{touch-action:pan-y}
+  .tabs{order:3;position:static;flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;margin:0 -8px;padding:4px 6px calc(4px + env(safe-area-inset-bottom));border-top:1px solid var(--line);gap:2px;scrollbar-width:none;background:#fff}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button[data-tab]{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:54px;padding:4px 4px!important;border:0;border-radius:10px;background:none;box-shadow:none;font-size:10px!important;font-weight:700;color:var(--sub);white-space:nowrap}
+  .tabs button[data-tab] .ti{font-size:20px!important;margin:0!important;display:block!important;line-height:1.15}
+  .tabs button[data-tab].on{background:#efe9dd;color:var(--ink)}
+  .tabs button.tpl{color:var(--accent);background:none}
+  .tabs button.tpl.on{background:#fff0f0;color:var(--accent)}
+  #flipBtn{flex:0 0 auto;align-self:center;font-size:11px;padding:4px 8px}
+  .rotbtn{width:42px;height:42px;font-size:24px;right:6px;bottom:6px}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=M+PLUS+Rounded+1c:wght@800&family=Noto+Sans+JP:wght@900&family=Pacifico&family=Yusei+Magic&family=Zen+Kurenaido&display=swap" rel="stylesheet">
@@ -212,7 +260,7 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
     <div class="btns hist"><button id="undo" title="ひとつ前の状態にもどします（Ctrl+Z）">↶ 1つもどす</button><button id="redo" title="もどしたのを、また進めます（Ctrl+Y）">↷ 1つすすむ</button></div>
     <div class="views">
       <figure id="fig3d" class="vf live"><figcaption>基準3Dモデル</figcaption>
-        <div class="frame"><canvas id="c3d" width="640" height="960"></canvas><canvas id="hint3d" width="640" height="960" aria-hidden="true"></canvas><span class="touch">✋ 顔・腕・足を動かせます</span></div></figure>
+        <div class="frame"><canvas id="c3d" width="640" height="960"></canvas><canvas id="hint3d" width="640" height="960" aria-hidden="true"></canvas><span class="touch">✋ 顔・腕・足を動かせます</span><button id="rotBtn" class="rotbtn" type="button" title="おしたまま 左右に動かすと 回ります（タップで 45°）" aria-label="回す">⟳</button></div></figure>
       <figure id="figView" class="vf"><figcaption>出来上がりアニメ絵(表)</figcaption>
         <div class="frame chk"><canvas id="view" width="400" height="600"></canvas></div>
         <p class="hint"></p>
@@ -239,6 +287,7 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   </div>
   <div class="card">
     <div class="tabs" id="tabs"></div>
+    <div class="secs" id="secs" hidden></div>
     <div id="panel"></div>
   </div>
 </div>
@@ -4970,6 +5019,7 @@ function pfFromOrderData(ord) {
 // ・テーマは、ここに書いた順にならぶ。同じテーマのパターンも、書いた順
 const F3_TEMPLATES = [
   // { theme: 'スポーツ', name: 'サッカー', code: 'AF1-....' },
+  { theme: '弓道', name: 'パターン①', code: 'AF1-bVHRbtswDPyXe2YB24lbm6_D1gIbsCENurVviq3YWmQrk-UGXpF_Hyglw7Dt7Y53JI7kG17BOcGB39DpsdUejM54C0KvTdcHcJ5nhL1q9FdwVSX4AK5qQtObEVwSph-z8hqcl4ReGZlydOOCxN4566S0s6o5XGpPzoLrOpGtO4Jv14k8mlaDM4Je9CRdpgOhUz81GHvvxoCoPUq0KsJ7dRSyimRrbAAXhMHNoRdXsZaoWh-ErK4kNhWEzqpp-h3Ru9MIQpBEOCxz6xK7Gkb1KmvtXAhu-Hsx5Qf3z7Ym6AGMZR7MhT0pH88u-H9uiZmtE_4GvikTfI5xBb2AiyzBjRgu5c1LHLuok9QKwtFNcjQQvsuHe63aZxHLiiL5YkLTxwf6jTLirVcE_-HUyqEIfnsyUwDf5AXBv7c7cLki2D_MNpqrNcFezbd3BBvNlcz4ZPZxBMF_nuUzUvw4ag2WriTnNcEmOSPYJOd35zNhJ9GbXnkFDn7W5_Mv' }, // 2026-12-06 テスト
 ];
 
 // 注文コード → キャラ（o）。読めないコードは null
@@ -6629,12 +6679,12 @@ function groupHTML0(key, kind, label, todo) {
 }
 // スマホの横スライドの行：位置を読む（引数なし）／もどす（同じタブなら 前の位置、はじめて開いたら えらんでいる物が 見える位置）。2026-12-06
 function optsScroll(saved) {
-  const rows = [...document.querySelectorAll('#panel .opts')], key = o => { const b = o.firstElementChild; return b ? (b.dataset.set || (b.dataset.pose ? 'pose' : '')) + '|' + (b.dataset.val || b.dataset.pose || '') : ''; };
+  const rows = [...document.querySelectorAll('#panel .opts, #panel .grp')], key = o => { const b = o.querySelector('button[data-set], button[data-pose]'); return b ? (b.dataset.set || (b.dataset.pose ? 'pose' : '')) + '|' + (b.dataset.val || b.dataset.pose || '') : ''; };
   if (saved === undefined) { const m = new Map(); for (const o of rows) if (o.scrollWidth > o.clientWidth) m.set(key(o), o.scrollLeft); return m; }
   for (const o of rows) {
     if (o.scrollWidth <= o.clientWidth) continue;
     if (saved && saved.has(key(o))) { o.scrollLeft = saved.get(key(o)); continue; }
-    const sel = o.querySelector(':scope > button.on'); if (sel) o.scrollLeft = sel.offsetLeft - o.offsetLeft - (o.clientWidth - sel.offsetWidth) / 2;
+    const sel = o.querySelector(':scope > button.on, :scope > .opts > button.on'); if (sel) o.scrollLeft = sel.offsetLeft - o.offsetLeft - (o.clientWidth - sel.offsetWidth) / 2;
   }
 }
 // パターン・調整の箱を、えらんでいるボタンの「行のすぐ下」に入れる（画面のはばで行がかわるので、そのたびに置きなおす）
@@ -7175,6 +7225,90 @@ document.addEventListener('click', e => {
 window.addEventListener('resize', () => { if (state.step > 1) drawFront(); });
 
 
+
+// ===== 3D の 右下の 回転ボタン（2026-12-06）：おしたまま 左右に動かすと 回る（スマホで 腕や足を つかまずに 回せる）。タップで 45° ずつ =====
+(() => {
+  const b = $('#rotBtn'); if (!b) return; let d = null;
+  const wrapYaw = y => ((y + 180) % 360 + 360) % 360 - 180;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch (err) {} d = { x: e.clientX, yaw: state.o.yaw || 0, moved: false }; state.dragging = true; b.classList.add('on'); });
+  b.addEventListener('pointermove', e => {
+    if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 4) d.moved = true; if (!d.moved) return;
+    state.o.yaw = wrapYaw(d.yaw + Math.round(dx * 0.8)); syncSliders(); render();
+  });
+  const end = () => {
+    if (!d) return; const moved = d.moved; d = null; state.dragging = false; b.classList.remove('on');
+    if (!moved) { state.o.yaw = wrapYaw(Math.floor((state.o.yaw || 0) / 45 + 1e-6) * 45 + 45); syncSliders(); }
+    render(); commit();
+  };
+  b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end);
+  b.addEventListener('click', e => e.stopPropagation());
+})();
+
+// ===== スマホ（はば 980px 以下）：セクション（目・まゆ・口…）を 上の行で えらび、中身は 1つだけ 出す（2026-12-06） =====
+// ページを 縦に動かさなくて よいように。#panel を 作りなおすたびに（MutationObserver）くみなおす
+const PHONE_MQ = window.matchMedia ? matchMedia('(max-width:980px)') : { matches: false };
+state.secOf = {};
+function phoneSections() {
+  const bar = $('#secs'), p = $('#panel'); if (!bar || !p) return;
+  p.querySelectorAll('.secHide').forEach(el => el.classList.remove('secHide')); p.querySelectorAll('.inline-detail.solo').forEach(el => el.classList.remove('solo'));
+  if (!PHONE_MQ.matches || (state.step === 1 && state.tab === 'tpl')) { bar.hidden = true; bar.innerHTML = ''; return; } // テンプレートは 小さいので ぜんぶ出す
+  // セクション：上の欄（目・まゆ…）と、その中の パターン・調整の箱の 1つずつ（目の色・目の大きさ…）を べつの ボタンに
+  const secs = [], seen = {};
+  const add = (name, top, sub) => { seen[name] = (seen[name] || 0) + 1; secs.push({ name, key: name + '#' + seen[name], top, sub, extra: [] }); };
+  for (const k of p.children) {
+    if (k.classList.contains('nav')) continue;
+    const h = k.classList.contains('grp') && k.querySelector(':scope > h3');
+    if (!h && secs.length) { secs[secs.length - 1].extra.push(k); continue; }
+    add(h ? secName(h) : 'きほん', k, null);
+    k.querySelectorAll(':scope > .inline-detail > .grp').forEach(g => { const h2 = g.querySelector(':scope > h3'); if (h2) add(secName(h2), k, g); });
+  }
+  phoneSections.secs = secs;
+  if (secs.length <= 1) { bar.hidden = true; bar.innerHTML = ''; return; }
+  const key = state.tab + '/' + state.step; let i = secs.findIndex(s => s.key === state.secOf[key]); if (i < 0) i = 0;
+  const keepX = bar.dataset.key === key ? bar.scrollLeft : null;
+  bar.hidden = false; bar.dataset.key = key;
+  bar.innerHTML = secs.map((s, j) => `<button type="button" data-sec="${j}" class="${j === i ? 'on' : ''}${s.sub ? ' sub' : ''}">${s.name}</button>`).join('');
+  const S = secs[i];
+  for (const k of p.children) if (k !== S.top && !S.extra.includes(k)) k.classList.add('secHide');
+  if (!S.sub) S.top.querySelectorAll(':scope > .inline-detail').forEach(d => d.classList.add('secHide'));
+  else {
+    const det = S.sub.parentElement; det.classList.add('solo');
+    for (const c of S.top.children) if (c !== det) c.classList.add('secHide');
+    for (const c of det.children) if (c !== S.sub) c.classList.add('secHide');
+  }
+  if (keepX != null) bar.scrollLeft = keepX; else { const on = bar.querySelector('.on'); if (on) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - 20; }
+}
+function secName(h) { let t = ''; for (const n of h.childNodes) if (n.nodeType === 3) t += n.textContent; t = t.trim() || h.textContent.trim(); return t.replace(/（.*$/, '').slice(0, 14) || '…'; }
+$('#secs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-sec]'); if (!b) return;
+  const secs = phoneSections.secs || [], s = secs[+b.dataset.sec]; if (!s) return;
+  state.secOf[state.tab + '/' + state.step] = s.key;
+  phoneSections(); $('#panel').scrollTop = 0; optsScroll(null); placeInlineDetails();
+  b.scrollIntoView && $('#secs').querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+});
+new MutationObserver(() => phoneSections()).observe($('#panel'), { childList: true });
+(PHONE_MQ.addEventListener ? PHONE_MQ.addEventListener('change', () => { phoneSections(); placeInlineDetails(); }) : 0);
+phoneSections();
+
+// ===== スマホ：スライダーの 誤操作ふせぎ（2026-12-06） =====
+// 指で さわっただけ・たてに なぞっただけ では 値を変えない。横に 8px 以上 動かした時だけ 変える（たて は 中身の スクロールに なる）
+let rangeGuard = null;
+document.addEventListener('pointerdown', e => {
+  rangeGuard = null;
+  if (e.pointerType === 'mouse' || !e.target.matches || !e.target.matches('input[type=range]')) return;
+  rangeGuard = { r: e.target, v: e.target.value, x: e.clientX, y: e.clientY, ok: false };
+}, true);
+document.addEventListener('pointermove', e => {
+  const g = rangeGuard; if (!g || g.ok) return;
+  const dx = Math.abs(e.clientX - g.x), dy = Math.abs(e.clientY - g.y);
+  if (dx > 8 && dx > dy * 1.2) g.ok = true;
+}, true);
+for (const t of ['input', 'change']) document.addEventListener(t, e => {
+  const g = rangeGuard; if (!g || g.ok || e.target !== g.r) return;
+  e.target.value = g.v; e.stopImmediatePropagation();
+}, true);
+const guardEnd = () => { setTimeout(() => { rangeGuard = null; }, 0); };
+document.addEventListener('pointerup', guardEnd, true); document.addEventListener('pointercancel', guardEnd, true);
 
 </script>
 </body>
