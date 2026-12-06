@@ -253,6 +253,13 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   .tabs button.tpl.on{background:#fff0f0;color:var(--accent)}
   #flipBtn{flex:0 0 auto;align-self:center;font-size:11px;padding:4px 8px}
   .rotbtn{width:42px;height:42px;font-size:24px;right:6px;bottom:6px}
+  /* 「✋ 顔・腕・足を動かせます」は 3D の 左の外に たて書きで（2026-12-06）。枠の かどの丸みは 絵の方で */
+  #fig3d{margin-left:18px}
+  #fig3d .frame{overflow:visible}
+  #fig3d .frame canvas{border-radius:11px}
+  #fig3d .touch{left:auto;right:100%;top:0;margin-right:4px;writing-mode:vertical-rl;padding:7px 2px!important;letter-spacing:.05em;white-space:nowrap}
+  /* 出来上がりアニメ絵（表・裏）の字は 絵の はばの中で 2行に（左の 3D に かからない） */
+  #figView figcaption,#figView .vcap{white-space:normal!important;width:calc(var(--v3) * .5);font-size:11px!important;line-height:1.2;text-align:center}
 }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1504,7 +1511,7 @@ const F3_SLIDERS = {
   browY: ['まゆの高さ（上へ＋）', -4, 6, ''], browGap: ['まゆの間かく（はなす＋）', -3, 3, ''], browTilt: ['まゆのかたむき（外がわを上へ＋）', -40, 40, '°'],
   mouthS: ['口の大きさ', 60, 200, '%'], mouthX: ['口の位置 左右（右へ＋）', -6, 6, ''], mouthY: ['口の位置 上下（上へ＋）', -6, 6, ''], mouthTilt: ['口のかたむき（右を上へ＋）', -30, 30, '°'],
   cheekS: ['ほっぺの大きさ', 50, 200, '%'], cheekGap: ['ほっぺの間かく（はなす＋）', -6, 6, ''], cheekY: ['ほっぺの高さ（上へ＋）', -6, 6, ''],
-  itemS: ['持ち物の大きさ', 40, 200, '%'], itemX: ['持ち物の位置 左右', -20, 20, ''], itemY: ['持ち物の位置 上下', -20, 20, ''], itemZ: ['持ち物の位置 前後', -20, 20, ''],
+  itemS: ['持ち物の大きさ', 40, 200, '%'], itemX: ['持ち物の位置 左右', -40, 40, ''], itemY: ['持ち物の位置 上下', -40, 40, ''], itemZ: ['持ち物の位置 前後', -40, 40, ''],
   itemRX: ['持ち物の回転 前後にたおす', -180, 180, '°'], itemRY: ['持ち物の回転 たての軸でひねる', -180, 180, '°'], itemRZ: ['持ち物の回転 正面から見て右・左に回す', -180, 180, '°'],
   hairVol: ['髪の厚み', 80, 130, '%'], hairAmt: ['髪の量（上）', 0, 100, '%'], hairAmtS: ['髪の量（横）', 0, 100, '%'], skirtY: ['スカートの広がりの位置（上へ＋）', -12, 4, ''], hairTop: ['髪のてっぺんの高さ', 0, 100, '%'], hairSide: ['髪の横のふくらみ', 0, 100, '%'], hairJag: ['毛先のギザギザ', 0, 100, '%'],
   // 2026-12-06：しっぽ・おだんご・ロング の調整、ツンツンの大きさ、前髪の分け目
@@ -1604,10 +1611,10 @@ const F3_POSE_CATS = [['きほん', ['stand', 'walk', 'wave', 'banzai', 'out', '
 // うらの絵（キャラのうしろ姿。2026-12-05 テスト）用の o：180°まわす・見下ろす角度を反対・左右反転・スタンプなし
 //   これで かいた絵は、表の絵と ぴったり同じ形（ためした：ちがう画素 0）で、向きは モデルの座標（表と同じ）。うらから見ると 左右が反対に見える
 //   （同じ角度にすると 上から見た絵になるが 形が少しちがう（8° で 約1.4%）。ためして ユーザーの希望で こちらに もどした 2026-12-05）
-// 持ち物の 位置・回転（itemX/Z・itemRX/RZ）は 画面の向きで かかるので、うしろから見る時は ＋− を反対にする（2026-12-05：
+// 持ち物の 位置・回転（itemX・itemRX/RZ）は 画面の向きで かかるので（itemZ は 体の前なので そのまま。2026-12-06）、うしろから見る時は ＋− を反対にする（2026-12-05：
 //   前は 表で 右へ動かした弓が 裏では 左へ動き、フレームの外に出た。y と itemRY（たてのじく）は そのまま）
 const f3BackView = o => ({ ...o, yaw: (+o.yaw || 0) + 180, elev: -(+o.elev || 0), flip: !o.flip, stamps: [],
-  itemX: -(+o.itemX || 0), itemZ: -(+o.itemZ || 0), itemRX: -(+o.itemRX || 0), itemRZ: -(+o.itemRZ || 0) });
+  itemX: -(+o.itemX || 0), itemRX: -(+o.itemRX || 0), itemRZ: -(+o.itemRZ || 0) });
 // 持ち物 → 自動で入る ポーズ（2026-12-05。弓の「ひいている」は べつ：makers の itemVar）
 const F3_ITEM_POSE = { lollipop: 'lick', icecream: 'lick', onigiri: 'eat', net: 'netrun', mushikago: 'kago', swimring: 'ukiwa', mic: 'sing', sword: 'hero', swordshield: 'ready', spear: 'spear', katana: 'katana', shuriken: 'shuriken',
   // 楽器（2026-12-06）：ポーズを入れたあと、F3Engine の gripFit で 手を 楽器の 持つ所へ 合わせる（シンバル・タンバリン・指揮棒は 手に持つので ポーズだけ）
@@ -3804,7 +3811,9 @@ function F3Engine(canvas3d) {
     const placeAdj = (ia, base, sx) => {
       ia.scale.setScalar((rig.itemK || 1) * (+o.itemS || 100) / 100);
       const qp = new T3.Quaternion(); ia.parent.getWorldQuaternion(qp); const qpi = qp.clone().invert();
-      ia.position.copy(base).add(V(sx * (+o.itemX || 0), +o.itemY || 0, +o.itemZ || 0).applyQuaternion(qpi));
+      // 前後（itemZ）は 体の 前（地面に そって。2026-12-06：前は カメラの方へ動き、正面では ほとんど動かず 上下に動いて見えた）。左右・上下は 画面の向き
+      const wv = V(sx * (+o.itemX || 0), +o.itemY || 0, 0).add(V(0, 0, +o.itemZ || 0).applyQuaternion(root.quaternion));
+      ia.position.copy(base).add(wv.applyQuaternion(qpi));
       const qu = new T3.Quaternion().setFromEuler(new T3.Euler(rad(+o.itemRX || 0), sx * rad(+o.itemRY || 0), sx * rad(+o.itemRZ || 0), 'ZXY'));
       ia.quaternion.copy(qpi.multiply(qu).multiply(qp));
     };
