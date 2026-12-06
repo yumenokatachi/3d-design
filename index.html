@@ -1506,7 +1506,7 @@ const F3_SLIDERS = {
   cheekS: ['ほっぺの大きさ', 50, 200, '%'], cheekGap: ['ほっぺの間かく（はなす＋）', -6, 6, ''], cheekY: ['ほっぺの高さ（上へ＋）', -6, 6, ''],
   itemS: ['持ち物の大きさ', 40, 200, '%'], itemX: ['持ち物の位置 左右', -20, 20, ''], itemY: ['持ち物の位置 上下', -20, 20, ''], itemZ: ['持ち物の位置 前後', -20, 20, ''],
   itemRX: ['持ち物の回転 前後にたおす', -180, 180, '°'], itemRY: ['持ち物の回転 たての軸でひねる', -180, 180, '°'], itemRZ: ['持ち物の回転 正面から見て右・左に回す', -180, 180, '°'],
-  hairVol: ['髪の厚み', 80, 130, '%'], hairAmt: ['髪の量（上）', 0, 100, '%'], hairAmtS: ['髪の量（横）', 0, 100, '%'], hairTop: ['髪のてっぺんの高さ', 0, 100, '%'], hairSide: ['髪の横のふくらみ', 0, 100, '%'], hairJag: ['毛先のギザギザ', 0, 100, '%'],
+  hairVol: ['髪の厚み', 80, 130, '%'], hairAmt: ['髪の量（上）', 0, 100, '%'], hairAmtS: ['髪の量（横）', 0, 100, '%'], skirtY: ['スカートの広がりの位置（上へ＋）', -12, 4, ''], hairTop: ['髪のてっぺんの高さ', 0, 100, '%'], hairSide: ['髪の横のふくらみ', 0, 100, '%'], hairJag: ['毛先のギザギザ', 0, 100, '%'],
   // 2026-12-06：しっぽ・おだんご・ロング の調整、ツンツンの大きさ、前髪の分け目
   hairTailX: ['結ぶ位置 よこ', -40, 40, '°'], hairTailY: ['結ぶ位置 たて（上へ＋）', -30, 30, ''], hairTailA: ['角度（外へ＋）', -60, 60, '°'], hairTailS: ['太さ・大きさ', 50, 160, '%'], hairTailL: ['長さ', 40, 160, '%'],
   spikeS: ['ツンツンの大きさ', 50, 180, '%'], partW: ['分け目のはば', 30, 200, '%'], partX: ['分け目の位置（右へ＋）', -100, 100, ''], partD: ['分け目の深さ（奥へ）', 0, 150, '%'],
@@ -1622,7 +1622,7 @@ function f3SetPose(o, k) {
 }
 const F3_DEFAULT = {
   gender: 'boy', height: 85, bodyW: 100, belly: 0, armT: 100, armL: 100, legT: 100, faceW: 100, faceH: 100, chin: 30, square: 0, skin: 'normal',
-  hair: 'short', bangs: 'patsun', hairColor: 'brown', hairVol: 100, hairAmt: 100, hairAmtS: 100, hairTop: 20, hairSide: 15, hairJag: 0, ahoge: 'none', hairAcc: 'none', hairAccColor: 'auto', hairAccX: 0, hairAccY: 0, hairAccS: 100, hairShine: 'on',
+  hair: 'short', bangs: 'patsun', hairColor: 'brown', hairVol: 100, hairAmt: 100, hairAmtS: 100, skirtY: 0, hairTop: 20, hairSide: 15, hairJag: 0, ahoge: 'none', hairAcc: 'none', hairAccColor: 'auto', hairAccX: 0, hairAccY: 0, hairAccS: 100, hairShine: 'on',
   hairTailX: 0, hairTailY: 0, hairTailA: 0, hairTailS: 100, hairTailL: 100, tieColor: 'auto', spikeS: 100, partW: 100, partX: 0, partD: 100, // 2026-12-06
   eyes: 'normal', eyeColor: 'black', brows: 'normal', mouth: 'smile', cheek: 'round', extra: 'none', extraS: 100, extraX: 0, extraY: 0, beard: 'none', beardColor: 'hair', beardS: 100, gaze: 'auto',
   eyeS: 100, eyeY: 0, eyeGap: 100, eyeTilt: 0, browS: 100, browY: 0, browGap: 0, browTilt: 0,
@@ -2264,18 +2264,22 @@ function F3Engine(canvas3d) {
     if (skirt) {
       // スカート（はかま・ワンピース なども）は こしの グループ skG の中（すわる ポーズで 上から ちぢめて ひろげる。applyPose。2026-12-05）
       const skG = new T3.Group(); skG.position.y = 3; spine.add(skG); rig.skirtG = skG; rig.skirtLen = skirt.len;
-      cyl(skG, skirt.pid, wR * 1.02, wR + skirt.flare, skirt.len, [0, -skirt.len / 2, 0], [1, 1, 0.85], [0, 0, 0], skirt.seg);
+      // 広がりの はじまり（2026-12-06 skirtY）：0 は こし。下へ（－）は 上の所を まっすぐにして 下から広げる、上へ（＋）は こしより上から 広げる。すその 位置と 広さは かわらない
+      const skU = clamp(+(o.skirtY || 0), -skirt.len * 0.75, 4), skR0 = wR * 1.02, skR1 = wR + skirt.flare, skL = skirt.len + skU;
+      const skRAt = y => y >= skU ? skR0 : skR0 + (skR1 - skR0) * (skU - y) / skL; // skG の中の 高さ y（0＝こし、－skirt.len＝すそ）での はんけい
+      if (skU < 0) cyl(skG, skirt.pid, skR0, skR0, -skU, [0, skU / 2, 0], [1, 1, 0.85], [0, 0, 0], skirt.seg);
+      cyl(skG, skirt.pid, skR0, skR1, skL, [0, skU - skL / 2, 0], [1, 1, 0.85], [0, 0, 0], skirt.seg);
       if (skirt.fur) torus(skG, skirt.fur, wR + skirt.flare, 1.1, [0, -skirt.len, 0], [1, 0.85, 1], [Math.PI / 2, 0, 0]);
       if (['kyudo', 'kendo', 'hakama'].includes(o.top) && skirt.pid === bot) { // はかまの ひだ（2026-12-05）：細かい おり目の たての すじ。16角の かど（おり目）に、帯の下から すそまで。
         //   黒い はかまは 灰色（H3）、ほかの色は 1段 明るい色。線は引かない（deco。はば 0.9 ≒ 0.6mm：細かい おり目に見えるよう 細め。印刷できる 0.45mm より太く）
         const t = parts[bot].tone, k = t.mid[0] === 'K' ? 'H3' : t.lo !== t.mid ? t.lo : t.hi, pl = P(CG_FIX([k, k, k]), { deco: true });
-        const r0 = wR * 1.02, r1 = wR + skirt.flare, y0 = 3 - skirt.len * 0.15, y1 = 3 - skirt.len + 0.25;
+        const y0 = 3 - skirt.len * 0.15, y1 = 3 - skirt.len + 0.25;
         for (let i = 0; i < skirt.seg; i++) {
-          const a = i * Math.PI * 2 / skirt.seg, s = Math.sin(a), c = Math.cos(a), at = y => { const r = r0 + (r1 - r0) * (3 - y) / skirt.len + 0.22; return [s * r, y - 3, c * r * 0.85]; };
+          const a = i * Math.PI * 2 / skirt.seg, s = Math.sin(a), c = Math.cos(a), at = y => { const r = skRAt(y - 3) + 0.22; return [s * r, y - 3, c * r * 0.85]; };
           sweep(skG, pl, [at(y0), at((y0 + y1) / 2), at(y1)], 0.45, { ry: 0.12, seg: 6, nrm: () => V(s, 0, c * 0.85).normalize() });
         }
       }
-      if (o.top === 'dress' && tv === 2) for (const f of [0.45, 0.8]) { const r = wR * 1.02 + skirt.flare * f; torus(skG, white, r, 0.8, [0, -skirt.len * f, 0], [1, 0.85, 1], [Math.PI / 2, 0, 0]); } // フリル
+      if (o.top === 'dress' && tv === 2) for (const f of [0.45, 0.8]) { const r = skRAt(-skirt.len * f); torus(skG, white, r, 0.8, [0, -skirt.len * f, 0], [1, 0.85, 1], [Math.PI / 2, 0, 0]); } // フリル
     }
     // 胴をまく帯（しま・ベルト・こし帯）。胴の形に合わせる
     //   はば 1.2〜3.2 の帯は、アニメ版で「もよう」（ふちに黒い線なし）の部品にする：両がわの線（0.5mm ずつ）で色がぜんぶかくれて、黒い帯になっていたため（2026-12-05）。
@@ -4275,7 +4279,7 @@ function F3Engine(canvas3d) {
         if (r === 'depth') G2.forEach((g, i) => { const c = P(boxPts(g, L2[i], 'c')[0]); ring(c, 2.8); dot(c); }); // 手前・おく（正面からは見えない向き）は ⊙
         return out;
       }
-      if ([...F3_HAIRTAIL_ADJ, ...F3_PART_ADJ, 'spikeS', 'hairAmtS'].includes(key)) return out; // 2026-12-06 の髪のスライダー（矢印なし）
+      if ([...F3_HAIRTAIL_ADJ, ...F3_PART_ADJ, 'spikeS', 'hairAmtS', 'skirtY'].includes(key)) return out; // 2026-12-06 の髪のスライダー（矢印なし）
       // ---- 体の形 ----
       switch (key) {
         case 'height': { // 身長：足もとから頭のてっぺんまでの両矢印（体の横に）
@@ -6250,7 +6254,7 @@ const TABS = {
   base: { name: 'からだ', icon: '🧍', groups: [['gender', 'text'], ['height', 'slider'], ['bodyW', 'slider'], ['belly', 'slider'], ['armT', 'slider'], ['armL', 'slider'], ['legT', 'slider'], ['skin', 'skin']] },
   face: { name: 'かお', icon: '😊', groups: [['faceW', 'slider'], ['faceH', 'slider'], ['chin', 'slider'], ['square', 'slider'], ['eyes', 'face'], ['eyeColor', 'eye'], ['eyeAdj', 'adjg'], ['brows', 'face'], ['browAdj', 'adjg'], ['mouth', 'mouth'], ['mouthAdj', 'adjg'], ['cheek', 'face'], ['cheekColor', 'kcolor', 'ほっぺの色'], ['cheekAdj', 'adjg'], ['extra', 'face'], ['glassRim', 'face'], ['glassLens', 'face'], ['glassColor', 'kcolor', 'めがねのフレームの色'], ['extraAdj', 'adjg'], ['beard', 'mouth'], ['beardColor', 'beardcolor', 'ひげの色'], ['beardAdj', 'adjg'], ['faceMarks', 'marks'], ['gaze', 'text']] },
   hair: { name: 'かみ', icon: '💇', groups: [['hair', 'head'], ['bangs', 'head'], ['hairColor', 'color', '髪の色'], ['hairShine', 'text'], ['hairVol', 'slider'], ['hairAmt', 'slider'], ['hairAmtS', 'slider'], ['hairTop', 'slider'], ['hairSide', 'slider'], ['hairJag', 'slider'], ['hairTailAdj', 'adjg'], ['tieColor', 'tiecolor', 'ゴムの色'], ['spikeAdj', 'adjg'], ['partAdj', 'adjg'], ['ahoge', 'head'], ['hairAcc', 'head'], ['hairAccColor', 'haccolor', '髪かざりの色'], ['hairAccAdj', 'adjg']] },
-  clothes: { name: 'ふく', icon: '👕', groups: [['top', 'opt'], ['topVar', 'var'], ['uniNum', 'uninum'], ['topColor', 'color', '服の色'], ['armorColor', 'color', 'よろい・胴の色'], ['outer', 'opt'], ['outerVar', 'var'], ['outerColor', 'color', '上着の色'], ['bottom', 'opt'], ['bottomColor', 'color', '下の色'], ['accentColor', 'color', 'アクセントの色（えり・番号・ソックス・帯など）'], ['shoes', 'opt'], ['shoeColor', 'color', 'くつの色']] },
+  clothes: { name: 'ふく', icon: '👕', groups: [['top', 'opt'], ['topVar', 'var'], ['uniNum', 'uninum'], ['topColor', 'color', '服の色'], ['armorColor', 'color', 'よろい・胴の色'], ['outer', 'opt'], ['outerVar', 'var'], ['outerColor', 'color', '上着の色'], ['bottom', 'opt'], ['bottomColor', 'color', '下の色'], ['skirtY', 'slider'], ['accentColor', 'color', 'アクセントの色（えり・番号・ソックス・帯など）'], ['shoes', 'opt'], ['shoeColor', 'color', 'くつの色']] },
   goods: { name: '帽子・持ち物', icon: '🧢', groups: [['hat', 'head'], ['hatVar', 'var'], ['capText', 'captext'], ['earAdj', 'ears'], ['hatAdj', 'adj'], ['hatColor', 'color', '帽子・みみの色'], ['item', 'opt'], ['itemVar', 'var'], ['itemAdj', 'adj'], ['itemColor', 'color', '持ち物の色']] },
   pose: { name: 'ポーズ(詳細)', icon: '🤸' }, // 2026-12-05：帽子・持ち物 の あと。持ち物の ポーズは 持ち物を えらぶと 自動で入る
   stamp: { name: '追加アクセサリー', icon: '💎', groups: [['stamps', 'stamps']] }, // 2026-12-03：帽子・持ち物 の あとに（タブのならびは このキーの順）
@@ -6578,7 +6582,7 @@ function numToRange(box, commit) {
 // キー = えらぶ欄。値 = その欄でえらんでいる物の「すぐ下の行」に出す欄（TABS の中の名前）
 //  色も、えらんだ物の下の箱でかえられる（2026-12-03）
 const INLINE = {
-  top: ['topVar', 'uniNum', 'topColor', 'armorColor', 'accentColor'], outer: ['outerVar', 'outerColor'], bottom: ['bottomColor'], shoes: ['shoeColor'],
+  top: ['topVar', 'uniNum', 'topColor', 'armorColor', 'accentColor', 'skirtY'], outer: ['outerVar', 'outerColor'], bottom: ['bottomColor', 'skirtY'], shoes: ['shoeColor'],
   hair: ['hairColor', 'hairShine', 'hairVol', 'hairAmt', 'hairAmtS', 'hairTop', 'hairSide', 'hairJag', 'hairTailAdj', 'tieColor', 'spikeAdj'], bangs: ['partAdj'], hat: ['hatVar', 'capText', 'hatColor', 'earAdj', 'hatAdj'], item: ['itemVar', 'itemColor', 'itemAdj'],
   eyes: ['eyeColor', 'eyeAdj'], brows: ['browAdj'], mouth: ['mouthAdj'], cheek: ['cheekColor', 'cheekAdj'], extra: ['glassRim', 'glassLens', 'glassColor', 'extraAdj'], beard: ['beardColor', 'beardAdj'], hairAcc: ['hairAccColor', 'hairAccAdj'],
 };
@@ -6696,6 +6700,8 @@ function optsScroll(saved) {
     const sel = o.querySelector(':scope > button.on, :scope > .opts > button.on'); if (sel) o.scrollLeft = sel.offsetLeft - o.offsetLeft - (o.clientWidth - sel.offsetWidth) / 2;
   }
 }
+// スカートの広がりの位置（2026-12-06）：ワンピースは 服（上）の、スカート・プリーツ・ロングスカートは 服（下）の 調整に出す
+function skirtYFor(key) { const o = state.o; return key === 'top' ? o.top === 'dress' : key === 'bottom' && o.top !== 'dress' && ['skirt', 'pleats', 'longskirt'].includes(o.bottom); }
 // パターン・調整の箱を、えらんでいるボタンの「行のすぐ下」に入れる（画面のはばで行がかわるので、そのたびに置きなおす）
 function placeInlineDetails() {
   document.querySelectorAll('#panel .inline-detail').forEach(det => {
@@ -6794,7 +6800,7 @@ function renderPanel() {
       if (inl.has(key)) continue;
       h += groupHTML(key, kind, label, todo);
       if (INLINE[key]) {
-        const det = INLINE[key].map(k2 => { const g2 = groups.find(([k]) => k === k2); return g2 ? groupHTML(g2[0], g2[1], g2[2], todo) : ''; }).join('');
+        const det = INLINE[key].filter(k2 => k2 !== 'skirtY' || skirtYFor(key)).map(k2 => { const g2 = groups.find(([k]) => k === k2); return g2 ? groupHTML(g2[0], g2[1], g2[2], todo) : ''; }).join('');
         if (det) h += `<div class="inline-detail" data-for="${key}">${det}</div>`;
       }
     }
