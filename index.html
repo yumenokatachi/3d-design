@@ -286,6 +286,13 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   .summary .sumv{max-width:7em}
   .summary .sumx{line-height:16px;padding:0 5px}
 }
+/* スマホ：横に すべる 行の 合図（2026-12-07）。まだ 見えていない がわの はしを ぼかす・はじめは お知らせ */
+.sw-r:not(.sw-l){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
+.sw-l:not(.sw-r){-webkit-mask-image:linear-gradient(to right,transparent,#000 34px);mask-image:linear-gradient(to right,transparent,#000 34px)}
+.sw-l.sw-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,transparent,#000 34px,#000 calc(100% - 34px),transparent)}
+#swipeTip{position:fixed;z-index:60;transform:translateX(-50%);background:rgba(40,30,20,.88);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;animation:swTip .9s ease-in-out infinite alternate;transition:opacity .4s}
+#swipeTip.out{opacity:0}
+@keyframes swTip{from{transform:translateX(calc(-50% - 12px))}to{transform:translateX(calc(-50% + 12px))}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=M+PLUS+Rounded+1c:wght@800&family=Noto+Sans+JP:wght@900&family=Pacifico&family=Yusei+Magic&family=Zen+Kurenaido&display=swap" rel="stylesheet">
@@ -7479,6 +7486,42 @@ for (const t of ['input', 'change']) document.addEventListener(t, e => {
 }, true);
 const guardEnd = () => { setTimeout(() => { rangeGuard = null; }, 0); };
 document.addEventListener('pointerup', guardEnd, true); document.addEventListener('pointercancel', guardEnd, true);
+
+// ===== スマホ：横に すべる 行の 合図（2026-12-07）=====
+//   ・まだ 見えていない がわ（右・左）の はしを ぼかす（sw-r / sw-l）
+//   ・はじめての人に：見えた 行を 1回 ちょっと すべらせて もどす ＋「よこに スライドできます」の お知らせ。1回 自分で すべらせたら もう 出さない（localStorage af_swiped）
+const SW_SEL = '#secs, #subsecs, #summary, #tabs, #panel .opts, #panel .grp';
+let swT = 0, swTipShown = false, swiped = (() => { try { return localStorage.getItem('af_swiped') === '1'; } catch (e) { return false; } })();
+const swUpd = e => { e.classList.toggle('sw-r', e.scrollLeft + e.clientWidth < e.scrollWidth - 4); e.classList.toggle('sw-l', e.scrollLeft > 4); };
+function swHideTip() { const t = $('#swipeTip'); if (t) { t.classList.add('out'); setTimeout(() => t.remove(), 400); } }
+function swipeHints() {
+  if (!PHONE_MQ.matches) { document.querySelectorAll('.sw-r,.sw-l').forEach(e => e.classList.remove('sw-r', 'sw-l')); return; }
+  const vh = innerHeight;
+  const els = [...document.querySelectorAll(SW_SEL)].filter(e => { const ox = getComputedStyle(e).overflowX; return (ox === 'auto' || ox === 'scroll') && e.offsetParent; });
+  let first = null;
+  for (const e of els) {
+    if (!e._sw) { e._sw = 1; e.addEventListener('scroll', () => { swUpd(e); if (!swiped && !e._nudging && e.scrollLeft > 12) { swiped = true; try { localStorage.setItem('af_swiped', '1'); } catch (er) {} swHideTip(); } }, { passive: true }); }
+    swUpd(e);
+    const r = e.getBoundingClientRect();
+    if (!first && e.scrollWidth > e.clientWidth + 20 && r.top >= 0 && r.bottom <= vh && e.id !== 'tabs') first = e;
+  }
+  if (swiped || !first || first._nudged || first.scrollLeft > 4) return;
+  first._nudged = 1; first._nudging = 1; // ちょっと すべらせて もどす
+  first.scrollTo({ left: 56, behavior: 'smooth' });
+  setTimeout(() => { first.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(() => { first._nudging = 0; }, 600); }, 650);
+  if (!swTipShown) { // お知らせ（1回の 読みこみで 1回）
+    swTipShown = true;
+    const r = first.getBoundingClientRect(), t = document.createElement('div');
+    t.id = 'swipeTip'; t.textContent = '👆 よこに スライドできます';
+    t.style.top = Math.max(4, r.top + r.height / 2 - 14) + 'px'; t.style.left = '50%';
+    document.body.appendChild(t); setTimeout(swHideTip, 3500);
+  }
+}
+const swLater = (ms = 350) => { clearTimeout(swT); swT = setTimeout(swipeHints, ms); };
+document.addEventListener('click', () => swLater());
+addEventListener('resize', () => swLater(500));
+{ const _rp = renderPanel; renderPanel = function () { const r = _rp.apply(this, arguments); swLater(); return r; }; }
+swLater(1200);
 
 </script>
 </body>
