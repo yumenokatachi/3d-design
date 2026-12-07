@@ -6082,6 +6082,13 @@ function afExtrude(polys, z0, z1, m) {
   }
 }
 
+// ストラップの輪の 外がわの形（上は 半円、下は 首の四角。mm、反時計回り）と、canvas に そのパスを かく（P：mm → canvas）
+function afRingPoly(h, n = 64) {
+  const pts = []; for (let i = 0; i <= n; i++) { const a = Math.PI * i / n; pts.push([h.x + h.rO * Math.cos(a), h.y + h.rO * Math.sin(a)]); }
+  const yb = h.yb !== undefined ? h.yb : h.y; if (yb >= h.y) { for (let i = 1; i < n; i++) { const a = Math.PI + Math.PI * i / n; pts.push([h.x + h.rO * Math.cos(a), h.y + h.rO * Math.sin(a)]); } return pts; }
+  pts.push([h.x - h.rO, yb], [h.x + h.rO, yb]); return pts;
+}
+function afRingPath(x, P, h) { x.beginPath(); afRingPoly(h).forEach((p, i) => i ? x.lineTo(...P(p)) : x.moveTo(...P(p))); x.closePath(); }
 // ---- 全体：絵 → 印刷できる絵 → 台の形 → なめらかな輪郭 ----
 // img: アニメ絵（400×600 の色の番号）。opt: { heightMM, minMM, hole, holeD, smooth }
 // 戻り値 g = { c(mm/px), clean, body, pm, info[色の番号] = { key, fil, level }, v（うらの文字の置き場所を決める用。model3d の v と同じ形）, sizeMM }
@@ -6100,6 +6107,12 @@ function afPrepare(img, W, H, opt = {}) {
     const ringR = opt.holeD / 2 + 2.0, cxc = GW / 2; let topY = 0;
     for (let y = GH - 1; y >= 0 && !topY; y--) for (let x = Math.floor(cxc - 2 / c); x <= Math.ceil(cxc + 2 / c); x++) if (inside[y * GW + x]) { topY = y; break; }
     holeInfo = { x: cxc * c, y: (topY + 1) * c + ringR - 1.0, rO: ringR, rI: opt.holeD / 2, d: opt.holeD };
+    // 首（2026-12-07）：輪の下に 輪と同じ はば（直径）の四角を つけて、体が その はば ぜんぶ ある所まで のばす
+    //   （髪の先など 細い所に 1mm だけ くっついていると、ひっぱった時に 折れる）。いちばん深くて 15mm
+    const x0 = Math.max(0, Math.floor((holeInfo.x - ringR) / c)), x1 = Math.min(GW - 1, Math.ceil((holeInfo.x + ringR) / c) - 1);
+    let best = topY, bestN = -1;
+    for (let y = topY; y >= 0 && y >= topY - 15 / c; y--) { let n = 0; for (let x = x0; x <= x1; x++) n += inside[y * GW + x]; if (n > bestN) { bestN = n; best = y; } if (n === x1 - x0 + 1) break; }
+    holeInfo.yb = Math.min(holeInfo.y, (best + 0.5) * c);
   }
   const sizeY = Math.max(GH * c, holeInfo ? holeInfo.y + holeInfo.rO : 0);
   const v = { NX, NY, cell: c, mask: inside, bodyH: GH, holeInfo, outline: true, sizeMM: [GW * c, sizeY, opt.totalMM || PF_STD.totalMM] };
@@ -6147,7 +6160,7 @@ function afDrawBack(g, B, canvas, scale, opt = {}) {
   const x = canvas.getContext('2d'); x.clearRect(0, 0, canvas.width, canvas.height);
   const P = ([px, py]) => [(Wmm - px) * scale, (Hmm - py) * scale];
   const h = g.v.holeInfo;
-  if (h) { const [cx, cy] = P([h.x, h.y]); x.beginPath(); x.arc(cx, cy, h.rO * scale, 0, Math.PI * 2); x.moveTo(cx + h.rI * scale, cy); x.arc(cx, cy, h.rI * scale, 0, Math.PI * 2, true); x.fillStyle = PF_BY_KEY.W.hex; x.fill('evenodd'); if (opt.stroke) { x.strokeStyle = opt.stroke; x.lineWidth = 1.5; x.stroke(); } }
+  if (h) { const [cx, cy] = P([h.x, h.y]); afRingPath(x, P, h); x.moveTo(cx + h.rI * scale, cy); x.arc(cx, cy, h.rI * scale, 0, Math.PI * 2, true); x.fillStyle = PF_BY_KEY.W.hex; x.fill('evenodd'); if (opt.stroke) { x.strokeStyle = opt.stroke; x.lineWidth = 1.5; x.stroke(); } }
   for (const code of B.codes) {
     x.beginPath(); for (const p of afBackPolys(g, B, code)) for (const L of [p.outer, ...p.holes]) { L.forEach((pt, i) => i ? x.lineTo(...P(pt)) : x.moveTo(...P(pt))); x.closePath(); }
     x.fillStyle = PF_BY_KEY[g.info[code].key].hex; x.fill('evenodd');
@@ -6196,7 +6209,7 @@ function afMeshes(g, opt = {}, letters = []) {
   }
   // ストラップの輪
   const h = g.v.holeInfo;
-  if (h) { const n = Math.max(48, Math.round(h.rO * 24)); afExtrude([{ outer: pfCircle(h.x, h.y, h.rO, n), holes: [pfCircle(h.x, h.y, h.rI, n)] }], 0, T, mk('W', '白（ストラップの輪）')); }
+  if (h) { const n = Math.max(48, Math.round(h.rO * 24)); afExtrude([{ outer: afRingPoly(h, n), holes: [pfCircle(h.x, h.y, h.rI, n)] }], 0, T, mk('W', '白（ストラップの輪）')); }
   return meshes.filter(m => m.tri.length);
 }
 
@@ -6209,7 +6222,7 @@ function afDrawVector(g, canvas, scale, opt = {}) {
   const P = ([px, py]) => [px * scale, (Hmm - py) * scale];
   const fillPolys = (polys, col) => { x.beginPath(); for (const p of polys) for (const L of [p.outer, ...p.holes]) { L.forEach((pt, i) => i ? x.lineTo(...P(pt)) : x.moveTo(...P(pt))); x.closePath(); } x.fillStyle = col; x.fill('evenodd'); };
   const h = g.v.holeInfo;
-  if (h) { const [cx, cy] = P([h.x, h.y]); x.beginPath(); x.arc(cx, cy, h.rO * scale, 0, Math.PI * 2); x.moveTo(cx + h.rI * scale, cy); x.arc(cx, cy, h.rI * scale, 0, Math.PI * 2, true); x.fillStyle = PF_BY_KEY.W.hex; x.fill('evenodd'); if (opt.stroke) { x.strokeStyle = opt.stroke; x.lineWidth = 1.5; x.stroke(); } }
+  if (h) { const [cx, cy] = P([h.x, h.y]); afRingPath(x, P, h); x.moveTo(cx + h.rI * scale, cy); x.arc(cx, cy, h.rI * scale, 0, Math.PI * 2, true); x.fillStyle = PF_BY_KEY.W.hex; x.fill('evenodd'); if (opt.stroke) { x.strokeStyle = opt.stroke; x.lineWidth = 1.5; x.stroke(); } }
   for (const code of afUsedCodes(g)) fillPolys(afGroupPolys(g, (inf, k) => k === code), PF_BY_KEY[g.info[code].key].hex);
   if (opt.stroke) { const all = afGroupPolys(g, () => true); x.beginPath(); for (const p of all) { p.outer.forEach((pt, i) => i ? x.lineTo(...P(pt)) : x.moveTo(...P(pt))); x.closePath(); } x.strokeStyle = opt.stroke; x.lineWidth = 1.5; x.stroke(); }
   return canvas;
@@ -6515,7 +6528,7 @@ function drawBackBody(L) {
   x.beginPath(); for (const p of G.all) { p.outer.forEach((pt, i) => i ? x.lineTo(...P(pt)) : x.moveTo(...P(pt))); x.closePath(); }
   x.fillStyle = '#fbfaf6'; x.fill(); x.strokeStyle = '#cfc7b8'; x.lineWidth = 2; x.stroke();
   const h = g.v.holeInfo;
-  if (h) { const [cx, cy] = P([h.x, h.y]); x.beginPath(); x.arc(cx, cy, h.rO * K, 0, Math.PI * 2); x.moveTo(cx + h.rI * K, cy); x.arc(cx, cy, h.rI * K, 0, Math.PI * 2, true); x.fillStyle = '#fbfaf6'; x.fill('evenodd'); x.strokeStyle = '#cfc7b8'; x.stroke(); }
+  if (h) { const [cx, cy] = P([h.x, h.y]); afRingPath(x, P, h); x.moveTo(cx + h.rI * K, cy); x.arc(cx, cy, h.rI * K, 0, Math.PI * 2, true); x.fillStyle = '#fbfaf6'; x.fill('evenodd'); x.strokeStyle = '#cfc7b8'; x.stroke(); }
   if (L && L.loops.length) {
     x.beginPath(); for (const Lp of L.loops) { Lp.forEach((pt, i) => i ? x.lineTo(...P(pt)) : x.moveTo(...P(pt))); x.closePath(); }
     x.fillStyle = PF_BY_KEY[b.color + '5'].hex; x.fill('evenodd');
@@ -7261,7 +7274,10 @@ async function prodBuild() {
     gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     gg.addGroup(0, top.length * 3, 0); gg.addGroup(top.length * 3, rest.length * 3, 1);
     gg.computeVertexNormals();
-    prod.group.add(new THREE.Mesh(gg, [topMat, new THREE.MeshLambertMaterial({ color: pfFil(m.fil).hex })]));
+    // ストラップの輪は 体（フレーム）と 重なっている所で 体の方を 見せる（同じ面が 2まい重なって ギラギラするので、輪を 少し 奥あつかいに。2026-12-07）。3MF は1つの部品の中なので スライサーで 1つに くっつく
+    const sub = /ストラップ/.test(m.name || ''), mats = [sub ? topMat.clone() : topMat, new THREE.MeshLambertMaterial({ color: pfFil(m.fil).hex })];
+    if (sub) for (const mt of mats) Object.assign(mt, { polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 4 });
+    prod.group.add(new THREE.Mesh(gg, mats));
   }
   // 作品が枠いっぱいに入るカメラの距離（大きくしているときは、その大きさのまま）
   const big = Math.max(SX * 960 / 640, SY); prod.fit = big / 2 / Math.tan(14 * Math.PI / 180) * 1.12; prod.size = [SX, SY]; prodClampPan();
