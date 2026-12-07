@@ -66,6 +66,22 @@ textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px;border:1px
 .jrow .vbox .vnum:focus{outline:2px solid var(--ink);outline-offset:0}
 .jrow .vbox i{font-style:normal;width:14px;text-align:left;color:var(--sub)}
 .views{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+/* いまの設定（2026-12-07）：PC は 絵の右の 列。名前を おすと その タブへ、✕ で「なし」 */
+.summary{font-size:12px}
+.summary h4{margin:0 0 6px;font-size:13px}
+.summary .sumrow{display:flex;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.summary .sumk{flex:0 0 auto;border:0;background:none;padding:2px 4px;border-radius:6px;color:var(--sub);font-size:11px;min-width:58px;text-align:left}
+.summary .sumk:hover{background:#f3eee4;color:var(--ink)}
+.summary .sumv{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.summary .sumx{flex:0 0 auto;padding:0 7px;font-size:11px;line-height:20px;color:#b0402c;border-color:#e6c4bb}
+.summary .sumx:hover{border-color:#b0402c}
+.stage:not([data-step="1"]) .summary{display:none}
+@media (min-width:981px){
+  .stage{display:grid;grid-template-columns:auto 190px;column-gap:14px;justify-items:center;align-content:start}
+  .stage > *{grid-column:1}
+  .stage > .summary{grid-column:2;grid-row:1 / span 8;align-self:start;justify-self:stretch;max-height:calc(100vh - 60px);overflow:auto}
+  .stage:not([data-step="1"]){grid-template-columns:auto}
+}
 details summary{cursor:pointer;font-size:13px;color:var(--sub);margin:6px 0}
 .btns button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .steps{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:0 16px 12px;max-width:1200px;margin:auto}
@@ -261,6 +277,15 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   /* 出来上がりアニメ絵（表・裏）の字は 絵の はばの中で 2行に（左の 3D に かからない） */
   #figView figcaption,#figView .vcap{white-space:normal!important;width:calc(var(--v3) * .5);font-size:11px!important;line-height:1.2;text-align:center}
 }
+@media (max-width:980px){
+  .stage > .summary{order:3;flex:0 0 100%;width:0;min-width:100%;box-sizing:border-box;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;padding:2px 0}
+  .stage:not([data-step="1"]) > .summary{display:none}
+  .summary h4{display:none}
+  .summary .sumrow{flex:0 0 auto;border:1px solid var(--line);border-radius:999px;padding:1px 3px 1px 2px;background:#fff}
+  .summary .sumk{min-width:0;padding:1px 3px}
+  .summary .sumv{max-width:7em}
+  .summary .sumx{line-height:16px;padding:0 5px}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=M+PLUS+Rounded+1c:wght@800&family=Noto+Sans+JP:wght@900&family=Pacifico&family=Yusei+Magic&family=Zen+Kurenaido&display=swap" rel="stylesheet">
@@ -291,6 +316,7 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
         <div class="btns" style="gap:4px"><button data-prodview="front">表</button><button data-prodview="side">ななめ</button><button data-prodview="back">うら</button><button data-prodzoom="1.4" title="大きくする" class="zbtn">＋</button><button data-prodzoom="0.7143" title="小さくする" class="zbtn">−</button></div>
         <p class="hint">ドラッグで回す。2本の指・マウスのホイール・＋で大きく</p></figure>
     </div>
+    <div id="summary" class="summary" aria-label="いまの設定"></div>
     <div class="btns">
       <button id="tplBtn" title="お店で作った見本のキャラから えらびます">📋 テンプレートモデル</button>
     </div>
@@ -1481,6 +1507,7 @@ const F3_VARS = {
   top: {
     hero: ['ぬののふく', 'かるいよろい', 'おもいよろい', 'きし'], dress: ['ワンピース', 'プリンセス', 'フリル'], gakuran: ['学ラン', '応援団'], baseball: ['ふつう', 'キャッチャー'],
     swim: ['海パン', 'ワンピース水着', 'ラッシュガード', 'ウェットスーツ'], rikujo: ['ゼッケン', 'たすき'], leotard: ['そでなし', '長そで'], band: ['マーチング', 'えんそう会'],
+    police: ['おまわりさん', '高速警察隊'], // 高速警察隊（2026-12-07）：青い 服・白い ベルト・黒い 長ぐつ
     kyudo: ['ふつう', 'かたはだぬぎ'], // かたはだぬぎ：男の子だけ（弓を持つ うで＝画面の右の そでを ぬぐ。2026-12-05）
     ...Object.fromEntries(Object.keys(F3_ANIMALS).map(k => [k, ['フードをかぶる', 'フードなし']])),
   },
@@ -2208,6 +2235,7 @@ function F3Engine(canvas3d) {
       case 'santa': lower = top; thSeg = [[1, top, 1.1]]; shSeg = [[0.42, top, 1.1], [1, dark, 1.2]]; if (!barefoot) shoe = dark; skirt = { pid: top, len: 7 + hR, flare: 2.5, seg: 20, fur: white }; break;
       case 'fireman': lower = top; thSeg = [[1, top, 1.12]]; shSeg = [[0.22, top, 1.12], [0.34, gold, 1.14], [0.46, top, 1.12], [1, dark, 1.2]]; if (!barefoot) shoe = dark; skirt = { pid: top, len: 6 + hR, flare: 2, seg: 20, fur: gold }; break;
       case 'doctor': skirt = { pid: top, len: thigh + 1.5, flare: 3.5, seg: 20 }; break;
+      case 'police': if (tv === 1) { thSeg = [[1, bot, 1.08]]; shSeg = [[0.4, bot, 1.08], [1, dark, 1.22]]; if (!barefoot) shoe = dark; } break; // 高速警察隊：長ぐつ
       case 'gakuran': if (tv === 1) { lower = top; skirt = { pid: top, len: thigh + shin * 0.55, flare: 3.2, seg: 20 }; thSeg = [[1, bot, 1.06]]; shSeg = [[1, bot, 1.06]]; } break;
       case 'overall': lower = ov; thSeg = [[0.55, ov, 1.15], [1, skin]]; break;
       case 'baseball': thSeg = [[1, bot, 1.1]]; shSeg = tv === 1 ? [[0.14, bot, 1.08], [1, dark, 1.26]] : [[0.4, bot, 1.08], [1, acc, 1.02]]; break;
@@ -2419,8 +2447,25 @@ function F3Engine(canvas3d) {
         if (tv === 1) sash(CG_COLORS.red.ramp); break; // 応援団：赤いたすき
       }
       case 'jersey': D(0, torsoH - 1, Array(Math.round(torsoH - 4)).fill('W'), { W: 'W' }); break;
-      case 'suit': D(0, torsoH - 0.5, ['WWWWWWW', '.WWRWW.', '..WRW..', '...R...', '...R...', '..RRR..', '..RRR..'], { W: 'W', R: accR === whiteR ? 'R5' : accR[1] }); break;
-      case 'overall': box(spine, ov, tR * 1.1, 7, 1.2, [0, 6.5, frontZ(6.5) - 0.1]); D(0, torsoH - 1, Array(Math.round(torsoH - 12)).fill('A....A').concat(['Y....Y']), { A: (accR0 === whiteR ? ramp('bottomColor') : accR0)[1], Y: 'Y4' }); break;
+      case 'suit': { // 2026-12-07：うすい ストライプ・ネクタイを 大きく（前は 1ドットの はばで 見えにくかった）
+        const stK = topR[0] === topR[1] ? topR[2] : topR[0]; // ストライプは 服より うすい色（白っぽい服は こい色）
+        D(0, torsoH - 0.5, Array(Math.round(torsoH - 1)).fill('S...'.repeat(7) + 'S'), { S: stK });
+        D(0, torsoH - 0.5, ['WWWWWWWWW', '.WWRRRWW.', '..WRRRW..', '...RRR...', '...RRR...', '..RRRRR..', '..RRRRR..', '..RRRRR..', '...RRR...'], { W: 'W', R: accR === whiteR ? 'R5' : accR[1] }); break;
+      }
+      case 'overall': { // 肩ベルトは 3D（むねあて → 肩の上 → せなか。黒い ふちで 服と 見分けられる。2026-12-07：前は 1ドットの絵で 見えにくかった）
+        box(spine, ov, tR * 1.1, 7, 1.2, [0, 6.5, frontZ(6.5) - 0.1]);
+        const H = torsoH, fz = (v, xx, o = 0.45) => tD * fAt(v) * Math.sqrt(Math.max(0.3, rAt(v) ** 2 - xx * xx)) + o, bz = (v, xx, o = 0.45) => -(tD * Math.sqrt(Math.max(0.3, rAt(v) ** 2 - xx * xx)) + o);
+        for (const sd of [1, -1]) {
+          const x = sd * tR * 0.42, k = Math.sqrt(Math.max(0.05, 1 - (x / (tR * 0.9)) ** 2)), ey = 3.2 * k + 0.5, ezf = tR * 0.9 * tD * k * fAt(H) + 0.5, ezb = tR * 0.9 * tD * k + 0.5;
+          const pts = [[x * 1.08, 9.6, fz(9.6, x * 1.08)], [x, H - 4, fz(H - 4, x)]];
+          for (let a = 90; a >= -90; a -= 30) { const r = a * Math.PI / 180; pts.push([x, H + ey * Math.cos(r), (a < 0 ? ezb : ezf) * Math.sin(r)]); }
+          pts.push([x, H - 4, bz(H - 4, x)], [x * 1.08, 8, bz(8, x * 1.08)], [x * 1.12, 1.2, bz(1.2, x * 1.12)]); // せなかは ズボンまで（2026-12-07）
+          const nrm = (t, c) => { const v = V(c.x, Math.max(0, c.y - (H - 0.5)) * 1.3, c.z / tD); return v.lengthSq() < 1e-6 ? V(0, 0, 1) : v.normalize(); };
+          sweep(spine, ov, pts, 1.7, { ry: 0.35, nrm, seg: 8, n: 120 });
+        }
+        D(0, 10.6, ['YY....YY'], { Y: 'Y4' }, [ov]); // ボタン
+        break;
+      }
       case 'yukata': ring(acc, 6.5, 4.5, 1.06); D(0, torsoH - 0.5, ['A......A', '.A....A.', '..A..A..', '...AA...'], { A: ak }); break;
       case 'hakama': ring(bot, 6.2, 2.6, 1.08); D(0, torsoH - 0.5, Vneck('W'), { W: 'W' }); D(0, torsoH - 1.5, Vneck('A', 3), { A: ak }); break;
       case 'kyudo': {
@@ -2514,7 +2559,7 @@ function F3Engine(canvas3d) {
         break;
       }
       case 'chef': D(0, torsoH - 2.5, ['H...H', '.....', 'H...H', '.....', 'H...H'], { H: 'H3' }); sph(spine, acc, [3.4, 2.2, 2.1], [0, torsoH + 0.6, frontZ(torsoH) * 0.75 + 1.4]); break;
-      case 'police': D(0, torsoH - 0.5, ['WWW.WWW', '.WWAWW.', '..WAW..', '...A...', '...A...', '..AAA..'], { W: 'W', A: tk }); D(-tR * 0.45, torsoH - 6, ['.Y.', 'YYY', '.Y.'], { Y: 'Y3' }); ring(dark, 4.5, 1.8, 1.05); break;
+      case 'police': D(0, torsoH - 0.5, ['WWW.WWW', '.WWAWW.', '..WAW..', '...A...', '...A...', '..AAA..'], { W: 'W', A: tk }); D(-tR * 0.45, torsoH - 6, ['.Y.', 'YYY', '.Y.'], { Y: 'Y3' }); ring(tv === 1 ? white : dark, 4.5, 1.8, 1.05); break; // 高速警察隊は 白い ベルト
       case 'fireman': for (const y of [7.5, torsoH - 4]) ring(gold, y, 1.3, 1.02); D(0, torsoH - 0.5, Array(Math.round(torsoH - 3)).fill('H'), { H: 'H3' }); cyl(spine, top, 3.4, 3.7, 2.4, [0, torsoH + 1.1, 0]); break;
       case 'doctor': D(0, torsoH - 0.5, ['SSSSSSS', '.SSSSS.', '..SSS..', '...S...'], { S: ramp('topColor')[1] }); D(0, torsoH - 1, ['H.......H', '.H.....H.', '..H...H..', '...H.H...', '....H....', '...HHH...'], { H: 'H3' }); D(-tR * 0.5, torsoH - 8, ['HHH', 'H.H', 'HHH'], { H: 'H2' }); break;
       case 'santa': D(0, torsoH - 0.5, Array(Math.round(torsoH - 1)).fill('WW'), { W: 'W' }); ring(dark, 4.6, 2.4, 1.06); box(spine, gold, 3, 2.6, 1, [0, 4.6, frontZ(4.6) + 0.8]); cyl(spine, white, 3.6, 3.9, 2.4, [0, torsoH + 1.1, 0]); break;
@@ -3214,10 +3259,12 @@ function F3Engine(canvas3d) {
       }
       case 'police': { // 制帽：おまわりさん・パイロット・えきいん
         const bandP = hv === 2 ? ids.red : ids.dark;
-        cyl(tgt, hatP, W * 1.0, W * 1.04, 3, [0, yb + 2.6, 0], [1, 1, Dz / W]);
-        cyl(tgt, hatP, W * 1.18, W * 1.05, 2.4, [0, yb + 5, -0.8], [1, 1, Dz / W * 1.05]);
+        // 2026-12-07：頭の上は ドームで ふさぐ（前は 上が あいていて 髪が 見え、大きな 輪が 浮いているようだった）。まわりの ふくらみは 1.18 → 1.08 倍
+        dome(hatP, 0.5);
+        cyl(tgt, hatP, W * 1.0, W * 1.03, 3, [0, yb + 2.6, 0], [1, 1, Dz / W]);
+        cyl(tgt, hatP, W * 1.08, W * 1.02, 2.2, [0, yb + Math.max(4.9, H * 0.5), -0.5], [1, 1, Dz / W * 1.03]);
         cyl(tgt, bandP, W * 1.02, W * 1.02, 2.2, [0, yb + 1.6, 0], [1, 1, Dz / W]);
-        cyl(tgt, ids.dark, 9, 9, 0.9, [0, yb + 0.4, Dz * 0.72], [W * 0.82 / 9, 1, 1.25], [0.32, 0, 0], 24);
+        cyl(tgt, ids.dark, 9, 9, 0.9, [0, yb + 1.0, Dz * 0.74], [W * 0.82 / 9, 1, 1.0], [0.2, 0, 0], 24); // つばは バンドの下の ふちに つける（前は 下に ぶらさがって 浮いて見えた）
         sph(tgt, ids.gold, [1.6, 1.9, 0.7], [0, yb + 3.4, Dz * 1.02]);
         if (hv === 1) for (const s of [1, -1]) box(tgt, ids.gold, 3.2, 0.8, 0.6, [s * 2.6, yb + 3.6, Dz * 1.0], [0, 0, s * 0.25]);
         break;
@@ -3230,7 +3277,7 @@ function F3Engine(canvas3d) {
         add(tgt, G(new T3.CylinderGeometry(W * 1.02, W * 1.25, 6, 28, 1, true, Math.PI / 2, Math.PI)), hatP, [0, yb - 2.5, -0.5], [1, 1, Dz / W]); // うしろのしころ
         { const yl = yb + H * 0.34, rr = y => Math.sqrt(Math.max(0, 1 - ((y - yb) / H) ** 2)) * 1.035; add(tgt, G(new T3.CylinderGeometry(W * rr(yl + 1), W * rr(yl - 1), 2, 32, 1, true)), ids.red, [0, yl, 0], [1, 1, Dz / W]); } // ぐるっと赤いライン
         sph(tgt, ids.gold, [2.6, 3.2, 0.8], [0, yb + H * 0.5, domeZ(yb + H * 0.5) + 0.5]);
-        cyl(tgt, hatP, 6, 6, 1, [0, yb + 0.4, Dz * 0.86], [1.1, 1, 0.55], [0.15, 0, 0]); break;
+        { const yf = hc + 4.0; cyl(tgt, hatP, 6, 6, 1, [0, yf, domeZ(yf) * 0.86], [1.1, 1, 0.6], [0.15, 0, 0]); } break; // つばは ヘルメットの 前の ふち（hood の frontY）に（2026-12-07：前は 下に 浮いていた）
       }
       case 'kouji': {
         dome(hatP, 0.48); cyl(tgt, hatP, 7, 7, 1, [0, yb + 0.3, Dz * 0.86], [1.15, 1, 0.75], [0.12, 0, 0]);
@@ -6323,17 +6370,22 @@ const ADJ_GROUPS = {
   hairAccAdj: { keys: F3_HAIRACC_ADJ, keysOf: o => o.hairAcc === 'band' ? ['hairAccS'] : F3_HAIRACC_ADJ, title: '髪かざりの位置・大きさ', show: o => !!o.hairAcc && o.hairAcc !== 'none' }, // 2026-12-05（カチューシャは太さだけ）
 };
 // えらんだ時に、それらしい色にする（あとで自由にかえられる）
+// 服の パターンを えらぶと かわる 色・帽子（2026-12-07）。[パターン0, パターン1, ...]
+const PICK_VAR = { top: { police: [null, { topColor: 'blue', bottomColor: 'blue', accentColor: 'white', shoeColor: 'black', bottom: 'pants', hat: 'bike', hatVar: 0, hatColor: 'white' }] } };
+// 服を えらんだ時に 帽子も セットで かわったら、帽子の 調整は 元に もどす
+const resetHatAdj = () => { for (const a of F3_HAT_ADJ.concat(F3_EAR_ADJ)) state.o[a] = F3_DEFAULT[a]; };
 const PICK_COLORS = {
   top: {
-    hakama: { topColor: 'pink', bottomColor: 'wine', accentColor: 'red' }, santa: { topColor: 'red' }, samurai: { armorColor: 'navy', accentColor: 'red', bottomColor: 'navy' },
-    ninja: { topColor: 'navy', accentColor: 'red' }, pirate: { topColor: 'white', accentColor: 'red', bottomColor: 'black' }, chef: { accentColor: 'red', bottomColor: 'gray' },
-    police: { topColor: 'navy', bottomColor: 'navy' }, fireman: { topColor: 'navy' }, doctor: { topColor: 'sky', bottomColor: 'navy' }, gakuran: { topColor: 'black', bottomColor: 'black' }, sailor: { topColor: 'white', accentColor: 'navy', bottomColor: 'navy' } /* 白い服・紺のえり（リボンの赤が見える。2026-12-05） */,
-    kendo: { topColor: 'navy', bottomColor: 'navy', armorColor: 'black' }, kyudo: { bottomColor: 'black' }, karate: { accentColor: 'black' }, judo: { accentColor: 'black' }, sumo: { topColor: 'black', accentColor: 'blue' },
+    // 色が決まっている服は、えらぶと 本物に近い色（上・下・もよう・くつ）になる（2026-12-07 くつ・下も そろえる）。紺は 印刷の色が 明るい青なので、こい紺のズボンなどは 黒にした
+    hakama: { topColor: 'pink', bottomColor: 'wine', accentColor: 'red' }, santa: { topColor: 'red', bottomColor: 'red', accentColor: 'white', shoeColor: 'black', hat: 'santa', hatVar: 0, hatColor: 'red' }, samurai: { armorColor: 'navy', accentColor: 'red', bottomColor: 'navy' },
+    ninja: { topColor: 'navy', accentColor: 'red', bottomColor: 'navy' }, pirate: { topColor: 'white', accentColor: 'red', bottomColor: 'black', shoeColor: 'black' }, chef: { accentColor: 'red', bottomColor: 'black', shoeColor: 'black', bottom: 'pants', hat: 'chef', hatVar: 0, hatColor: 'white' },
+    police: { topColor: 'sky', bottomColor: 'black', accentColor: 'navy', shoeColor: 'black', bottom: 'pants', hat: 'police', hatVar: 0, hatColor: 'black' } /* 水色の シャツ・こい紺（黒）の 長ズボン・黒い くつ・制帽 */, fireman: { topColor: 'orange', shoeColor: 'black', hat: 'fire', hatVar: 0, hatColor: 'white' } /* オレンジ（レスキュー）・ヘルメット（2026-12-07） */, doctor: { topColor: 'sky', bottomColor: 'navy', shoeColor: 'white' }, gakuran: { topColor: 'black', bottomColor: 'black', shoeColor: 'black' }, sailor: { topColor: 'white', accentColor: 'navy', bottomColor: 'navy', shoeColor: 'black' } /* 白い服・紺のえり（リボンの赤が見える。2026-12-05） */,
+    suit: { bottom: 'pants', shoeColor: 'black' }, kendo: { topColor: 'navy', bottomColor: 'navy', armorColor: 'black' }, kyudo: { bottomColor: 'black', shoeColor: 'white' }, karate: { accentColor: 'black' }, judo: { accentColor: 'black' }, sumo: { topColor: 'black', accentColor: 'blue' },
     hero: { armorColor: 'gray' }, band: { topColor: 'red', accentColor: 'yellow', bottomColor: 'white' }, robe: { topColor: 'purple', accentColor: 'yellow' }, ski: { topColor: 'red', bottomColor: 'navy', accentColor: 'black' }, swim: { topColor: 'navy' },
     ...Object.fromEntries(Object.entries(F3_ANIMALS).map(([k, a]) => [k, { topColor: a.top, accentColor: a.acc }])), // どうぶつの着ぐるみ
   },
   hat: {
-    kabuto: { hatColor: 'gray' }, mkabuto: { hatColor: 'navy' }, police: { hatColor: 'navy' }, fire: { hatColor: 'white' }, kouji: { hatColor: 'yellow' }, kitsune: { hatColor: 'orange' },
+    kabuto: { hatColor: 'gray' }, mkabuto: { hatColor: 'navy' }, police: { hatColor: 'black' }, fire: { hatColor: 'white' }, chef: { hatColor: 'white' }, nurse: { hatColor: 'white' }, kouji: { hatColor: 'yellow' }, kitsune: { hatColor: 'orange' },
     inumimi: { hatColor: 'brown' }, devil: { hatColor: 'purple' }, pirate: { hatColor: 'black' }, santa: { hatColor: 'red' }, kendomen: { hatColor: 'navy' },
     sotsugyo: { hatColor: 'black' }, swimcap: { hatColor: 'yellow' }, football: { hatColor: 'red' }, bike: { hatColor: 'blue' }, party: { hatColor: 'pink' },
     tiara: { hatColor: 'pink' }, shako: { hatColor: 'red' }, beret: { hatColor: 'red' }, bucket: { hatColor: 'beige' }, visor: { hatColor: 'white' }, wizard: { hatColor: 'purple' },
@@ -6405,7 +6457,30 @@ function dotKeys() {
   for (let y = 0; y < F3_H; y++) for (let x = 0; x < F3_W; x++) { const v = p[Math.floor((y + 0.5) * AF_S) * AF_W + Math.floor((x + 0.5) * AF_S)]; if (v) k[y * F3_W + x] = afK(v); }
   return k;
 }
+// いまの設定（2026-12-07）：名前を おすと その タブ、✕ で「なし」（帽子・持ち物 など）。押した時は ふつうの ボタンと 同じ data-set／data-tab で うごく
+const SUM_ITEMS = [['gender', '性別'], ['hair', '髪型'], ['ahoge', 'アホ毛'], ['hairAcc', '髪かざり'], ['eyes', '目'], ['brows', 'まゆげ'], ['mouth', '口'], ['cheek', 'ほっぺ'], ['extra', '顔の小物'], ['beard', 'ひげ'],
+  ['top', '服（上）'], ['outer', '上着'], ['bottom', '服（下）'], ['shoes', 'くつ'], ['hat', '帽子'], ['item', '持ち物']];
+const sumTab = key => (Object.entries(TABS).find(([, t]) => (t.groups || []).some(g => g[0] === key)) || ['face'])[0];
+let sumLast = '';
+function renderSummary() {
+  const el = $('#summary'); if (!el) return;
+  const o = state.o, esc = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+  let h = '<h4>いまの設定</h4>';
+  for (const [k, label] of SUM_ITEMS) {
+    const op = F3_OPTIONS[k]; if (!op) continue;
+    const v = o[k] || (op.items.none ? 'none' : Object.keys(op.items)[0]);
+    let name = k === 'bottom' && F3_SET.includes(o.top) ? '（上とセット）' : (op.items[v] || v);
+    if (k === 'top' && F3_VARS.top && F3_VARS.top[v] && +o.topVar) name += '・' + F3_VARS.top[v][+o.topVar];
+    if (k === 'hat' && F3_VARS.hat && F3_VARS.hat[v] && +o.hatVar) name += '・' + F3_VARS.hat[v][+o.hatVar];
+    const del = op.items.none && v !== 'none' ? `<button class="sumx" data-set="${k}" data-val="none" title="${label}を なしに">✕</button>` : '';
+    h += `<div class="sumrow"><button class="sumk" data-tab="${sumTab(k)}" title="${label}を かえる">${label}</button><span class="sumv" title="${esc(name)}">${esc(name)}</span>${del}</div>`;
+  }
+  const n = (o.stamps || []).length;
+  if (n) h += `<div class="sumrow"><button class="sumk" data-tab="stamp">アクセサリー</button><span class="sumv">${n}こ</span><button class="sumx" data-stampclear="1" title="追加アクセサリーを ぜんぶ けす">✕</button></div>`;
+  if (h !== sumLast) { el.innerHTML = h; sumLast = h; }
+}
 function render() {
+  renderSummary();
   drawPic();
   stampOverlay();
   if (state.step === 1) { eng.preview(state.o, 640, 960); clearTimeout(sizeT); sizeT = setTimeout(showSize, 300); } // ドラッグ中は大きさの計算を後回し
@@ -6668,7 +6743,7 @@ function groupHTML0(key, kind, label, todo) {
     return `<div class="grp"><h3>パターン（${F3_OPTIONS[part].items[state.o[part]]}）</h3><div class="opts">` + vs.map((n, i) => {
       if (part === 'top' && state.o.top === 'swim' && state.o.gender === 'girl' && i === 0) return ''; // 女の子は海パンなし（男の子は海パンだけなので、パターンの欄を出さない）
       const tk = part === 'hat' ? 'head' : 'opt';
-      todo.push([`t_${key}_${i}`, { ...state.o, [key]: i, ...(part === 'top' && F3_ANIMALS[state.o.top] ? { hat: 'none' } : {}) }, tk]);
+      todo.push([`t_${key}_${i}`, { ...state.o, ...((((PICK_VAR[part] || {})[state.o[part]]) || [])[i] || {}), [key]: i, ...(part === 'top' && F3_ANIMALS[state.o.top] ? { hat: 'none' } : {}) }, tk]);
       return `<button data-var="${key}" data-val="${i}" class="${(+state.o[key] || 0) === i ? 'on' : ''}"><span id="t_${key}_${i}" class="ph ph-${tk}"></span>${n}</button>`;
     }).join('') + `</div>${part === 'top' && F3_ANIMALS[state.o.top] ? '<p class="note">帽子をえらぶと、フードのかわりに帽子になります。</p>' : ''}${part === 'top' && state.o.top === 'kyudo' ? '<p class="note">かたはだぬぎは、弓を持つ うで（画面の右）の そでを ぬいだ形です。むねあて は女の子だけです。</p>' : ''}${part === 'item' && state.o.item === 'yumi' ? '<p class="note">「ひいている」は、つるを 画面左の手まで引いて 矢をつがえます。えらぶと ポーズも「弓をひく」になります。</p>' : ''}</div>`;
   }
@@ -6729,7 +6804,8 @@ function groupHTML0(key, kind, label, todo) {
   const note = key === 'bottom' && F3_SET.includes(state.o.top) ? (F3_ANIMALS[state.o.top] ? ' <small>（着ぐるみは上下セットです。下も「服の色」になります）</small>' : ' <small>（いまの服は上下セットです。色は「下の色」でかえられます）</small>') : '';
   const btn = ([k, v]) => {
     const ov = { ...state.o, [key]: k }; if (F3_VARS[key]) ov[key + 'Var'] = 0;
-    if (key === 'top' && F3_ANIMALS[k]) Object.assign(ov, PICK_COLORS.top[k], { hat: 'none' }); // 着ぐるみは、その動物の色とフードで見せる
+    if (['top', 'hat', 'outer', 'item'].includes(key)) Object.assign(ov, (PICK_COLORS[key] || {})[k] || {}); // えらぶと なる色で 見せる（2026-12-07）
+    if (key === 'top' && F3_ANIMALS[k]) ov.hat = 'none'; // 着ぐるみは、その動物の色とフードで見せる
     if (kind !== 'text') todo.push([`t_${key}_${k}`, ov, kind]);
     const tag = (key === 'top' && F3_UNI_NUM[k]) || (key === 'hat' && k === 'cap') ? '<i class="tagT">文字入れ</i>' : varCount(key, k) > 1 ? `<i class="tagT tagV">${varCount(key, k)}パターン</i>` : '';
     return `<button data-set="${key}" data-val="${k}" class="${state.o[key] === k ? 'on' : ''}">${tag}${kind !== 'text' ? `<span id="t_${key}_${k}" class="ph ph-${kind}"></span>` : ''}${v}</button>`;
@@ -6970,7 +7046,7 @@ document.addEventListener('click', e => {
     const k = b.dataset.set, val = (k === 'hat' || k === 'item') && state.o[k] === b.dataset.val ? 'none' : b.dataset.val; // 帽子・持ち物は えらんでいる物を もう一度 おすと「なし」（2026-12-06）
     const itemNew = k === 'item' && state.o.item !== val;
     if ((k === 'hat' || k === 'item') && state.o[k] !== val) for (const a of (k === 'hat' ? F3_HAT_ADJ.concat(F3_EAR_ADJ) : F3_ITEM_ADJ)) state.o[a] = F3_DEFAULT[a]; // 別の物にかえたら調整は元にもどす
-    if (['hat', 'top', 'item', 'outer'].includes(k) && state.o[k] !== val) { state.o[k + 'Var'] = 0; Object.assign(state.o, (PICK_COLORS[k] || {})[val] || {}); if (k === 'top' && F3_ANIMALS[val]) state.o.hat = 'none'; } // パターンは1つめ・それらしい色に（着ぐるみはフードが見えるよう帽子なしに）
+    if (['hat', 'top', 'item', 'outer'].includes(k) && state.o[k] !== val) { state.o[k + 'Var'] = 0; const pc = (PICK_COLORS[k] || {})[val] || {}; if (k === 'top' && pc.hat && pc.hat !== state.o.hat) resetHatAdj(); Object.assign(state.o, pc); /* 服によっては 帽子・ズボンも セット（2026-12-07） */ if (k === 'top' && val === 'suit') state.o.bottomColor = state.o.topColor; /* スーツの ズボンは 上と 同じ色 */ if (k === 'top' && F3_ANIMALS[val]) state.o.hat = 'none'; } // パターンは1つめ・それらしい色に（着ぐるみはフードが見えるよう帽子なしに）
     if (k === 'extra' && state.o.extra !== val) for (const a of F3_EXTRA_ADJ) state.o[a] = F3_DEFAULT[a];
     if (k === 'beard' && state.o.beard !== val) state.o.beardS = 100; // ひげをかえたら 大きさは元に
     if (k === 'cheek' && state.o.cheek !== val) state.o.cheekColor = 'auto'; // まるピンク ⇔ そばかす は、それらしい色にもどす
@@ -6981,7 +7057,8 @@ document.addEventListener('click', e => {
     renderPanel();
     if (itemNew && F3_ITEM_POSE[state.o.item]) askPose(F3_ITEM_POSE[state.o.item]); // 持ち物の ポーズ：かえるか 聞く（2026-12-06。前は 自動で かえていた）
   }
-  else if (b.dataset.var) { state.o[b.dataset.var] = +b.dataset.val; if (b.dataset.var === 'topVar' && !+b.dataset.val && F3_ANIMALS[state.o.top]) state.o.hat = 'none';
+  else if (b.dataset.var) { if (b.dataset.var === 'topVar' && (PICK_VAR.top[state.o.top] || [])[+b.dataset.val] !== undefined) { const pv = PICK_VAR.top[state.o.top][+b.dataset.val] || PICK_COLORS.top[state.o.top] || {}; if (pv.hat && pv.hat !== state.o.hat) resetHatAdj(); Object.assign(state.o, pv); } /* パターンで 色・帽子も かわる */
+    state.o[b.dataset.var] = +b.dataset.val; if (b.dataset.var === 'topVar' && !+b.dataset.val && F3_ANIMALS[state.o.top]) state.o.hat = 'none';
     renderPanel();
     if (b.dataset.var === 'itemVar' && state.o.item === 'yumi' && +b.dataset.val === 1) askPose('kyudo'); } // 弓「ひいている」は ポーズ「弓をひく」に かえるか 聞く（2026-12-06） // 着ぐるみの「フードをかぶる」は帽子なしに
   else if (b.dataset.markadd) { addMark(b.dataset.markadd); renderPanel(); }
