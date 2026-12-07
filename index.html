@@ -6394,7 +6394,8 @@ const PICK_COLORS = {
   item: { snare: { itemColor: 'red' }, bassdrum: { itemColor: 'navy' }, kenhamo: { itemColor: 'blue' }, swordshield: { itemColor: 'blue' }, boxglove: { itemColor: 'red' }, pompom: { itemColor: 'yellow' }, icecream: { itemColor: 'white' }, wand: { itemColor: 'pink' }, skateboard: { itemColor: 'orange' }, hoop: { itemColor: 'pink' }, ribbon: { itemColor: 'rose' } },
 };
 // サムネイル：別のエンジンで、少しずつ描く（同じ物は覚えておく）
-const engT = F3Engine(document.createElement('canvas'));
+const engT = afEngine(document.createElement('canvas')); // 小さい絵も アニメ版の エンジンで（2026-12-07。前は ドット版の 絵だった）
+const thumbTmp = document.createElement('canvas');
 const thumbCache = new Map();
 let thumbGen = 0;
 const THUMB_SIZE = { head: [70, 70], face: [68, 56], mouth: [68, 56], opt: [48, 72] };
@@ -6674,12 +6675,12 @@ function thumb(o, kind) {
 }
 function thumbDraw(o, kind) {
   if (kind === 'face' || kind === 'mouth') return afFaceIcon({ ...o, flip: false }, 68, 56, 2, kind); // 顔のパーツはアニメの顔で見せる（口・ひげは口のまわりを大きく）
-  const k = engT.pixelize({ ...o, flip: false }), c = document.createElement('canvas');
-  // 身長や向きで顔の位置が変わるので、顔・頭のまんなかに合わせて切り出す
-  const crop = (cx, cy, w, h) => [Math.round(Math.max(0, Math.min(F3_W - w, cx - w / 2))), Math.round(Math.max(0, Math.min(F3_H - h, cy - h / 2))), w, h];
-  if (kind === 'head') { cgDrawToCanvas(k, c, 1, null, crop(k.meta.head.x, k.meta.head.y - 4, 56, 56)); c.style.width = '70px'; c.style.height = '70px'; }
-  else if (kind === 'face') { cgDrawToCanvas(k, c, 1, null, crop(k.meta.face.x, k.meta.face.y, 34, 28)); c.style.width = '68px'; c.style.height = '56px'; }
-  else { cgDrawToCanvas(k, c, 1, null); c.style.width = '48px'; c.style.height = '72px'; }
+  const r = engT.render({ ...o, flip: false }, AF_OPT), c = document.createElement('canvas');
+  afDraw(r.img, AF_W, AF_H, thumbTmp);
+  // 身長や向きで顔の位置が変わるので、頭のまんなかに合わせて切り出す（アニメ絵の 400×600 の中で）
+  const cut = (cx, cy, w, h, W2, H2) => { const sx = Math.round(Math.max(0, Math.min(AF_W - w, cx - w / 2))), sy = Math.round(Math.max(0, Math.min(AF_H - h, cy - h / 2))); c.width = W2; c.height = H2; c.getContext('2d').drawImage(thumbTmp, sx, sy, w, h, 0, 0, W2, H2); };
+  if (kind === 'head') { const sz = 56 * AF_S; cut(r.meta.head.x, r.meta.head.y - 4 * AF_S, sz, sz, 140, 140); c.style.width = '70px'; c.style.height = '70px'; }
+  else { c.width = 96; c.height = 144; c.getContext('2d').drawImage(thumbTmp, 0, 0, AF_W, AF_H, 0, 0, 96, 144); c.style.width = '48px'; c.style.height = '72px'; }
   return c;
 }
 const unitOf = k => (k === 'stS' || k === 'mkS') ? '%' : (k === 'mkR' || k === 'stR') ? '°' : (k === 'yaw' || k === 'elev') ? '°' : (k === 'uniNumK' || k === 'capK') ? '倍' : (F3_SLIDERS[k] ? F3_SLIDERS[k][3] : '');
