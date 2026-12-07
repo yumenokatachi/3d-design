@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ja" class="cute">
 <head>
 <!-- 自動生成ファイル: 編集は anime-figure/src/anime3d.src.html と src/*.js（と pixel-figure/src/*.js）で行い、node tools/build.js を実行 -->
 <meta charset="utf-8">
@@ -72,14 +72,18 @@ textarea{width:100%;font-family:ui-monospace,monospace;font-size:12px;border:1px
 .summary .sumrow{display:flex;align-items:center;gap:4px;padding:3px 0;border-bottom:1px dashed var(--line)}
 .summary .sumk{flex:0 0 auto;border:0;background:none;padding:2px 4px;border-radius:6px;color:var(--sub);font-size:11px;min-width:58px;text-align:left}
 .summary .sumk:hover{background:#f3eee4;color:var(--ink)}
-.summary .sumv{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.summary .sumv{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;border:0;background:none;padding:2px 4px;border-radius:6px;text-align:left;font-size:12px;color:var(--ink)} /* 値（ショート・なし）も おせる（2026-12-07） */
+.summary .sumv:hover{background:#f3eee4}
 .summary .sumx{flex:0 0 auto;padding:0 7px;font-size:11px;line-height:20px;color:#b0402c;border-color:#e6c4bb}
 .summary .sumx:hover{border-color:#b0402c}
 .stage:not([data-step="1"]) .summary{display:none}
 @media (min-width:981px){
   .stage{display:grid;grid-template-columns:auto 190px;column-gap:14px;justify-items:center;align-content:start}
   .stage > *{grid-column:1}
-  .stage > .summary{grid-column:2;grid-row:1 / span 8;align-self:start;justify-self:stretch;max-height:calc(100vh - 60px);overflow:auto}
+  .stage[data-step="1"] > .views{grid-row:1 / span 9}
+  .stage[data-step="1"] > .hist{grid-column:2;grid-row:1;align-self:start;justify-self:stretch;flex-wrap:nowrap;gap:4px;margin-bottom:6px}
+  .stage[data-step="1"] > .hist button{padding:4px 8px;font-size:12px;white-space:nowrap}
+  .stage > .summary{grid-column:2;grid-row:2 / span 8;align-self:start;justify-self:stretch;max-height:calc(100vh - 60px);overflow:auto}
   .stage:not([data-step="1"]){grid-template-columns:auto}
 }
 details summary{cursor:pointer;font-size:13px;color:var(--sub);margin:6px 0}
@@ -286,6 +290,25 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
   .summary .sumv{max-width:7em}
   .summary .sumx{line-height:16px;padding:0 5px}
 }
+/* スマホ（2026-12-07）：絵の下に「1つもどす・すすむ」→ いまの設定 → タブ の じゅん */
+@media (max-width:980px){
+  .stage > .hist{order:3;flex:0 0 100%;justify-content:center;margin:0}
+  .stage > .summary{order:4}
+  .stage > .tabs{order:5;flex:0 0 100%;width:0;min-width:100%;box-sizing:border-box;margin:0;padding:3px 0 2px;border-top:1px solid var(--line)}
+}
+/* はじめて アクセサリーを ふやした 時の ふきだし（2026-12-07）：絵の 上を さす */
+#stampTip{position:fixed;z-index:61;transform:translateX(-50%);width:max-content;max-width:min(260px,88vw);background:var(--accent);color:#fff;font-size:14px;line-height:1.45;padding:10px 14px;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.2);text-align:center;animation:stTip .5s ease-out;transition:opacity .35s}
+#stampTip b{display:block}
+#stampTip small{display:block;font-size:11px;opacity:.85;margin-top:2px}
+#stampTip:before{content:"";position:absolute;left:var(--ax,50%);top:-9px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:var(--accent)}
+#stampTip.out{opacity:0}
+@keyframes stTip{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.frame.stampPing{animation:stPing 1s ease-in-out 4}
+@keyframes stPing{50%{box-shadow:0 0 0 8px rgba(31,174,149,.35)}}
+/* いまの設定から とんだ 欄を 1回 ひからせる（PC。2026-12-07） */
+.grp.gkFlash{animation:gkFlash 1.2s ease-out}
+@keyframes gkFlash{0%,40%{background:rgba(31,174,149,.16);box-shadow:0 0 0 6px rgba(31,174,149,.16)}100%{background:transparent;box-shadow:0 0 0 6px transparent}}
+.grp{border-radius:8px}
 /* スマホ：横に すべる 行の 合図（2026-12-07）。まだ 見えていない がわの はしを ぼかす・はじめは お知らせ */
 .sw-r:not(.sw-l){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 34px),transparent)}
 .sw-l:not(.sw-r){-webkit-mask-image:linear-gradient(to right,transparent,#000 34px);mask-image:linear-gradient(to right,transparent,#000 34px)}
@@ -293,6 +316,42 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
 #swipeTip{position:fixed;z-index:60;transform:translateX(-50%);background:rgba(40,30,20,.88);color:#fff;font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px;pointer-events:none;white-space:nowrap;animation:swTip .9s ease-in-out infinite alternate;transition:opacity .4s}
 #swipeTip.out{opacity:0}
 @keyframes swTip{from{transform:translateX(calc(-50% - 12px))}to{transform:translateX(calc(-50% + 12px))}}
+/* かわいい デザイン（2026-12-07）：<html class="cute"> の時だけ。ミント・空色・きいろ（男の子も 女の子も）。2026-12-07 ピンク → この色。もとにもどす時は html の class="cute" を けす（または backup/2026-12-07-before-dark） */
+html.cute{--bg:#f2fbf8;--card:#fff;--ink:#36495a;--sub:#7d8c99;--line:#cfe9e2;--accent:#1fae95;--sel:#1fae95;--soft:#eaf8f4;--mint:#ffb547}
+html.cute body{background-color:var(--bg);background-image:radial-gradient(#ffe7a3 2.2px,transparent 2.6px),radial-gradient(#cdeaf8 2.2px,transparent 2.6px);background-size:36px 36px;background-position:0 0,18px 18px}
+html.cute header h1{color:var(--accent);font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;letter-spacing:.08em}
+html.cute header h1:before{content:"⭐ "}
+html.cute .card{border:2px solid var(--line);border-radius:22px;box-shadow:0 4px 0 #dcefe9}
+html.cute button{border-color:var(--line)}
+html.cute button:hover{border-color:var(--accent)}
+html.cute button.primary,html.cute .btns button.on,html.cute .secs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+html.cute .steps button{background:#fff;border:2px solid var(--line)}
+html.cute .steps button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+html.cute .steps button.on b{color:var(--accent)}
+html.cute .steps button.done b{background:var(--mint)}
+html.cute .tabs button[data-tab]{border-color:#bfe3da;background:var(--soft);box-shadow:0 2px 0 #d3ece5}
+html.cute .tabs button[data-tab].on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:none}
+html.cute .tabs button.tpl{border-color:#ffb547;color:#d98200;background:#fff6e5;box-shadow:0 2px 0 #ffe2b0}
+html.cute .tabs button.tpl.on{background:#ffb547;border-color:#ffb547;color:#fff}
+html.cute .opts button{border-radius:14px}
+html.cute .opts button canvas{background:#f7fcfb}
+html.cute .inline-detail,html.cute .subbox{background:#f6fcfa;border-radius:16px}
+html.cute .frame{background:#f7fcfb;border-color:var(--line);border-radius:18px}
+html.cute .frame.chk,html.cute #view{background:repeating-conic-gradient(#e9f6f2 0 25%,#fff 0 50%) 0 0/16px 16px}
+html.cute .ph{background:#eaf8f4}
+html.cute .summary .sumk:hover,html.cute .summary .sumv:hover{background:var(--soft)}
+html.cute .rotbtn{background:rgba(255,255,255,.95)}
+html.cute .grp h3{color:var(--ink)}
+@media (max-width:980px){
+  html.cute .stage{box-shadow:0 6px 14px rgba(31,174,149,.12)}
+  html.cute .subsecs button{background:var(--soft)}
+  html.cute .subsecs button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  html.cute .tabs button[data-tab]{background:none;box-shadow:none}
+  html.cute .tabs button[data-tab].on{background:#dff4ee;color:var(--accent)}
+  html.cute .tabs button.tpl{background:none}
+  html.cute .tabs button.tpl.on{background:#fff0d6;color:#d98200}
+  html.cute #panel .grp:has(>h4.cat):not(:has(>p))>h4.cat{background:#dff4ee;color:var(--accent)}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=M+PLUS+Rounded+1c:wght@800&family=Noto+Sans+JP:wght@900&family=Pacifico&family=Yusei+Magic&family=Zen+Kurenaido&display=swap" rel="stylesheet">
@@ -302,14 +361,13 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
 <div class="steps" id="steps"></div>
 <div class="wrap">
   <div class="card stage">
-    <div class="btns hist"><button id="undo" title="ひとつ前の状態にもどします（Ctrl+Z）">↶ 1つもどす</button><button id="redo" title="もどしたのを、また進めます（Ctrl+Y）">↷ 1つすすむ</button></div>
     <div class="views">
       <figure id="fig3d" class="vf live"><figcaption>基準3Dモデル</figcaption>
         <div class="frame"><canvas id="c3d" width="640" height="960"></canvas><canvas id="hint3d" width="640" height="960" aria-hidden="true"></canvas><span class="touch">✋ 顔・腕・足を動かせます</span><button id="rotBtn" class="rotbtn" type="button" title="おしたまま 左右に動かすと 回ります（タップで 45°）" aria-label="回す">⟳</button></div></figure>
-      <figure id="figView" class="vf"><figcaption>出来上がりアニメ絵(表)</figcaption>
+      <figure id="figView" class="vf"><figcaption>アニメ絵(表)</figcaption>
         <div class="frame chk"><canvas id="view" width="400" height="600"></canvas></div>
         <p class="hint"></p>
-        <div class="vcap">出来上がりアニメ絵(裏)</div>
+        <div class="vcap">アニメ絵(裏)</div>
         <div class="frame chk"><canvas id="viewBack" width="400" height="600"></canvas></div>
         </figure>
       <figure id="figFront" class="vf" style="display:none"><figcaption>表</figcaption>
@@ -323,10 +381,9 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
         <div class="btns" style="gap:4px"><button data-prodview="front">表</button><button data-prodview="side">ななめ</button><button data-prodview="back">うら</button><button data-prodzoom="1.4" title="大きくする" class="zbtn">＋</button><button data-prodzoom="0.7143" title="小さくする" class="zbtn">−</button></div>
         <p class="hint">ドラッグで回す。2本の指・マウスのホイール・＋で大きく</p></figure>
     </div>
+    <!-- 2026-12-07：1つもどす・すすむ は いまの設定の 上。スマホは その下に タブ（placeTabs が #tabs を ここへ うつす） -->
+    <div class="btns hist"><button id="undo" title="ひとつ前の状態にもどします（Ctrl+Z）">↶ 1つもどす</button><button id="redo" title="もどしたのを、また進めます（Ctrl+Y）">↷ 1つすすむ</button></div>
     <div id="summary" class="summary" aria-label="いまの設定"></div>
-    <div class="btns">
-      <button id="tplBtn" title="お店で作った見本のキャラから えらびます">📋 テンプレートモデル</button>
-    </div>
     <div class="btns">
       <button id="saveBig">大きい画像で保存</button>
     </div>
@@ -6474,17 +6531,18 @@ function renderSummary() {
   const el = $('#summary'); if (!el) return;
   const o = state.o, esc = t => String(t).replace(/[<>&"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
   let h = '<h4>いまの設定</h4>';
-  for (const [k, label] of SUM_ITEMS) {
+  const tOrd = Object.keys(TABS); /* ならびは 下の タブと 同じ（からだ → かお → かみ → ふく → 帽子・持ち物）2026-12-07 */
+  for (const [k, label] of SUM_ITEMS.slice().sort((a, b) => tOrd.indexOf(sumTab(a[0])) - tOrd.indexOf(sumTab(b[0])))) {
     const op = F3_OPTIONS[k]; if (!op) continue;
     const v = o[k] || (op.items.none ? 'none' : Object.keys(op.items)[0]);
     let name = k === 'bottom' && F3_SET.includes(o.top) ? '（上とセット）' : (op.items[v] || v);
     if (k === 'top' && F3_VARS.top && F3_VARS.top[v] && +o.topVar) name += '・' + F3_VARS.top[v][+o.topVar];
     if (k === 'hat' && F3_VARS.hat && F3_VARS.hat[v] && +o.hatVar) name += '・' + F3_VARS.hat[v][+o.hatVar];
     const del = op.items.none && v !== 'none' ? `<button class="sumx" data-set="${k}" data-val="none" title="${label}を なしに">✕</button>` : '';
-    h += `<div class="sumrow"><button class="sumk" data-tab="${sumTab(k)}" title="${label}を かえる">${label}</button><span class="sumv" title="${esc(name)}">${esc(name)}</span>${del}</div>`;
+    h += `<div class="sumrow"><button class="sumk" data-tab="${sumTab(k)}" data-gk="${k}" title="${label}を かえる">${label}</button><button class="sumv" data-tab="${sumTab(k)}" data-gk="${k}" title="${esc(name)}（おすと かえられます）">${esc(name)}</button>${del}</div>`;
   }
   const n = (o.stamps || []).length;
-  if (n) h += `<div class="sumrow"><button class="sumk" data-tab="stamp">アクセサリー</button><span class="sumv">${n}こ</span><button class="sumx" data-stampclear="1" title="追加アクセサリーを ぜんぶ けす">✕</button></div>`;
+  if (n) h += `<div class="sumrow"><button class="sumk" data-tab="stamp">アクセサリー</button><button class="sumv" data-tab="stamp">${n}こ</button><button class="sumx" data-stampclear="1" title="追加アクセサリーを ぜんぶ けす">✕</button></div>`;
   if (h !== sumLast) { el.innerHTML = h; sumLast = h; }
 }
 function render() {
@@ -6624,8 +6682,7 @@ function renderSteps() {
   $('#figFront').style.display = state.step === 1 ? 'none' : ''; $('#figBack').style.display = state.step === 1 ? 'none' : '';
   $('#figProd').style.display = state.step === 1 ? 'none' : '';
   $('#tabs').style.display = state.step === 1 ? '' : 'none';
-  // テンプレートモデルは人物デザインだけ、大きい画像の保存は注文のときだけ
-  $('#tplBtn').parentElement.style.display = state.step === 1 ? '' : 'none';
+  // 大きい画像の保存は注文のときだけ（テンプレートモデルの ボタンは 2026-12-07 に けした。タブの「テンプレート」から）
   $('#saveBig').style.display = state.step === 3 ? '' : 'none';
   $('.stage').dataset.step = state.step; // スマホの 名前・リング／注文コード の 絵のならび（CSS の .stage[data-step]）
 }
@@ -6724,7 +6781,8 @@ const varCount = (part, k) => { const vs = F3_VARS[part] && F3_VARS[part][k]; if
 // 1つの欄（えらぶボタン・パターン・スライダーなど）の HTML。出さないときは ''
 // えらんでも絵に出ない組み合わせは、その欄の見出しのすぐ下に お知らせ（f3Notes。2026-12-05）
 function groupHTML(key, kind, label, todo) {
-  const h = groupHTML0(key, kind, label, todo), n = h && f3Notes(state.o)[key];
+  let h = groupHTML0(key, kind, label, todo); const n = h && f3Notes(state.o)[key];
+  if (h) h = h.replace(/^(\s*)<div class="grp/, `$1<div data-gk="${key}" class="grp`); /* いまの設定から その 欄へ とぶ 目じるし（2026-12-07） */
   return n ? h.replace('</h3>', `</h3><p class="note warnline">⚠ ${n}</p>`) : h;
 }
 // 文字の色（背番号・キャップの文字）：はじめの色か、色をえらぶ
@@ -6988,6 +7046,22 @@ function addStamp(t) {
   ss.push({ t, c: F3_STAMPS[t].c, x: Math.max(4, Math.min(F3_W - 5, side ? edge + 1 : edge - 1)), y, s: 1 });
   state.stampSel = ss.length - 1;
 }
+// はじめて アクセサリーを ふやした 時だけ「上の 絵で 動かせます」の ふきだし（2026-12-07。1回 出したら localStorage af_stampTip）
+function stampTipOnce() {
+  try { if (localStorage.getItem('af_stampTip') === '1') return; localStorage.setItem('af_stampTip', '1'); } catch (e) { return; }
+  setTimeout(() => {
+    const fr = $('#view').parentElement, r = fr.getBoundingClientRect(); if (!r.width) return;
+    const tip = document.createElement('div'); tip.id = 'stampTip';
+    tip.innerHTML = '<b>👆 この絵の上で アクセサリーを ドラッグすると、位置を 動かせます</b><small>（タップで とじる）</small>';
+    document.body.appendChild(tip);
+    const w = tip.offsetWidth, cx = Math.max(w / 2 + 6, Math.min(innerWidth - w / 2 - 6, r.left + r.width / 2));
+    tip.style.left = cx + 'px'; tip.style.top = Math.min(innerHeight - tip.offsetHeight - 6, r.bottom + 10) + 'px'; /* 絵の すぐ下（アクセサリーを かくさない） */
+    tip.style.setProperty('--ax', (r.left + r.width / 2 - cx + w / 2) + 'px');
+    fr.classList.add('stampPing');
+    let done = false; const close = () => { if (done) return; done = true; tip.classList.add('out'); fr.classList.remove('stampPing'); setTimeout(() => tip.remove(), 400); document.removeEventListener('pointerdown', close, true); };
+    setTimeout(() => document.addEventListener('pointerdown', close, true), 300); setTimeout(close, 7000);
+  }, 250);
+}
 // えらんでいるアクセサリーの枠・はなれたアクセサリーのお知らせ
 function stampOverlay() {
   const fr = $('#view').parentElement, fig = $('#figView'), on = state.tab === 'stamp' && state.step === 1;
@@ -7049,7 +7123,7 @@ document.addEventListener('click', e => {
   if (b.id === 'openCode') { $('#codeFile').click(); return; }
   if (b.id === 'copyCode') { const t = $('#code'); navigator.clipboard.writeText(t.value).then(() => { $('#copied').textContent = 'コピーしました！'; }, () => { t.select(); document.execCommand('copy'); $('#copied').textContent = 'コピーしました！'; }); return; }
   if (b.id === 'flipBtn') { state.o.flip = !state.o.flip; b.classList.toggle('on', state.o.flip); render(); }
-  else if (b.dataset.tab) { state.tab = b.dataset.tab; renderPanel(); }
+  else if (b.dataset.tab) { state.tab = b.dataset.tab; renderPanel(); if (b.dataset.gk) jumpGroup(b.dataset.gk); }
   else if (b.dataset.set) {
     const k = b.dataset.set, val = (k === 'hat' || k === 'item') && state.o[k] === b.dataset.val ? 'none' : b.dataset.val; // 帽子・持ち物は えらんでいる物を もう一度 おすと「なし」（2026-12-06）
     const itemNew = k === 'item' && state.o.item !== val;
@@ -7077,7 +7151,7 @@ document.addEventListener('click', e => {
     else { ms.splice(i, 1); state.markSel = Math.min(i, ms.length - 1); }
     renderPanel();
   }
-  else if (b.dataset.stampadd) { addStamp(b.dataset.stampadd); renderPanel(); }
+  else if (b.dataset.stampadd) { addStamp(b.dataset.stampadd); renderPanel(); stampTipOnce(); }
   else if (b.dataset.stampsel !== undefined) { state.stampSel = +b.dataset.stampsel; renderPanel(); }
   else if (b.dataset.stampclear) { state.o.stamps = []; state.stampSel = -1; renderPanel(); }
   else if (b.dataset.stampcol) { const s = (state.o.stamps || [])[state.stampSel]; if (s) { s.c = b.dataset.stampcol; renderPanel(); } }
@@ -7095,7 +7169,6 @@ document.addEventListener('click', e => {
   else if (b.dataset.drag) { state.drag = b.dataset.drag; document.querySelectorAll('[data-drag]').forEach(x => x.classList.toggle('on', x === b)); }
   else if (b.dataset.reset) { for (const k of ({ hatAdj: F3_HAT_ADJ, earAdj: F3_EAR_ADJ, extraAdj: F3_EXTRA_ADJ, eyeAdj: F3_EYE_ADJ, browAdj: F3_BROW_ADJ, mouthAdj: F3_MOUTH_ADJ, cheekAdj: F3_CHEEK_ADJ, beardAdj: ['beardS'], hairAccAdj: F3_HAIRACC_ADJ, hairTailAdj: F3_HAIRTAIL_ADJ, spikeAdj: ['spikeS'], partAdj: F3_PART_ADJ }[b.dataset.reset] || F3_ITEM_ADJ)) state.o[k] = F3_DEFAULT[k]; renderPanel(); }
   else if (b.dataset.yaw !== undefined) { state.o.yaw = +b.dataset.yaw; syncSliders(); render(); }
-  else if (b.id === 'tplBtn') { state.tab = 'tpl'; renderPanel(); if (window.innerWidth <= 980) $('#tabs').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else if (b.dataset.tpltheme !== undefined) { state.tplTheme = b.dataset.tpltheme; renderPanel(); }
   else if (b.dataset.tpl !== undefined) { const t = tplChars[+b.dataset.tpl]; if (!t) return; state.o = JSON.parse(JSON.stringify(t)); state.tplSel = +b.dataset.tpl; state.markSel = -1; state.stampSel = -1; renderPanel(); }
   else if (b.id === 'saveBig') savePng(2, 'animechara_big.png');
@@ -7448,6 +7521,20 @@ function phoneSections() {
   }
 }
 state.subOf = {};
+/* いまの設定の「まゆげ」などを おした時：その 欄へ（スマホは 上の 行の その セクション、PC は そこまで スクロール）2026-12-07 */
+function jumpGroup(gk) {
+  const g = $(`#panel [data-gk="${gk}"]`); if (!g) return;
+  if (PHONE_MQ.matches) {
+    phoneSections(); /* タブを かえた すぐ後は セクションの 一覧が まだ 古い */
+    const s = (phoneSections.secs || []).find(x => x.top === g); if (!s) return;
+    state.secOf[state.tab + '/' + state.step] = s.key;
+    phoneSections(); $('#panel').scrollTop = 0; optsScroll(null); placeInlineDetails();
+    $('#secs').querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  } else {
+    setTimeout(() => { const y = g.getBoundingClientRect().top + scrollY - ($('#tabs').offsetHeight || 60) - 14; /* 上に くっつく タブの 下に 見出しが 出るように */ if (Math.abs(y - scrollY) > 40) scrollTo(0, Math.max(0, y)); }, 80); /* なめらかに すると 絵の 一覧の 横スクロールで 止まる */
+    g.classList.remove('gkFlash'); void g.offsetWidth; g.classList.add('gkFlash');
+  }
+}
 function secName(h) { let t = ''; for (const n of h.childNodes) if (n.nodeType === 3) t += n.textContent; t = t.trim() || h.textContent.trim(); return t.replace(/（([^）]*)）?.*$/, (m, c) => c.length > 8 ? '' : m).slice(0, 16) || '…'; } // かっこの中が 長い説明なら 外す
 $('#subsecs').addEventListener('click', e => {
   const b = e.target.closest('button[data-sub]'); if (!b) return;
@@ -7464,7 +7551,14 @@ $('#secs').addEventListener('click', e => {
   b.scrollIntoView && $('#secs').querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 });
 new MutationObserver(() => phoneSections()).observe($('#panel'), { childList: true });
-(PHONE_MQ.addEventListener ? PHONE_MQ.addEventListener('change', () => { phoneSections(); placeInlineDetails(); }) : 0);
+/* スマホは タブ（#tabs）を いまの設定の 下（.stage の中）へ、PC は もとの 右の カードの 上へ（2026-12-07） */
+function placeTabs() {
+  const t = $('#tabs'), card = $('#secs').parentElement;
+  if (PHONE_MQ.matches) { if (t.parentElement !== $('.stage')) $('#summary').after(t); }
+  else if (t.parentElement !== card) card.prepend(t);
+}
+placeTabs();
+(PHONE_MQ.addEventListener ? PHONE_MQ.addEventListener('change', () => { placeTabs(); phoneSections(); placeInlineDetails(); }) : 0);
 phoneSections();
 
 // ===== スマホ：スライダーの 誤操作ふせぎ（2026-12-06） =====
