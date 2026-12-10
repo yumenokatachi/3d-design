@@ -381,6 +381,23 @@ html.cute .grp h3{color:var(--ink)}
 .orderTip::after{content:"";position:absolute;left:22px;bottom:-9px;border:8px solid transparent;border-top-color:var(--accent,#1fae95);border-bottom:0}
 .opts button.ngx{opacity:.45;position:relative;cursor:pointer} /* おすと 女の子に かえるか 聞く（2026-12-11） */
 .opts button.ngx::after{content:"×";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;color:#e5484d;pointer-events:none}
+/* ？（つかいかた）は 上の 枠の 右上の かど（2026-12-11） */
+.stage > .helpbtn{position:absolute;top:10px;right:10px;margin:0;grid-area:auto;z-index:6;width:28px;height:28px;font-size:15px}
+@media (min-width:981px){ .stage[data-step="1"] > .hist{margin-right:30px} }
+@media (max-width:980px){ .stage > .helpbtn{top:5px;right:auto;left:5px;width:24px;height:24px;font-size:13px} } /* スマホ：右上は アニメ絵の 字に かさなるので 左上の かど */ /* PC：右上の もどす・すすむ に かさならない */
+/* 追加アクセサリー（2026-12-11）：3D を かくして、アニメ絵の 表・裏 を よこに 大きく（アクセサリーを 動かしやすく） */
+.stage.stampwide #fig3d{display:none}
+@media (min-width:981px){
+  .stage.stampwide #figView{width:calc(var(--vw) * 2.4)}
+  .stage.stampwide #figView .frame{width:calc((var(--vw) * 2.4 - 14px) / 2);height:calc((var(--vw) * 2.4 - 14px) / 2)}
+}
+@media (max-width:980px){
+  .stage.stampwide #figView{display:grid;grid-template-columns:1fr 1fr;column-gap:8px;row-gap:2px;width:min(calc(100vw - 32px),calc(76vh + 8px));justify-items:center}
+  .stage.stampwide #figView > figcaption,.stage.stampwide #figView > .vcap{grid-row:1;width:auto;margin:0;align-self:end}
+  .stage.stampwide #figView > figcaption{grid-column:1} .stage.stampwide #figView > .vcap{grid-column:2}
+  .stage.stampwide #figView > .frame:nth-of-type(1){grid-column:1;grid-row:2} .stage.stampwide #figView > .frame:nth-of-type(2){grid-column:2;grid-row:2} .stage.stampwide #figView > .hint{grid-column:1 / span 2;grid-row:3}
+  .stage.stampwide[data-step="1"] #figView .frame{width:min(calc((100vw - 40px) / 2),38vh);height:min(calc((100vw - 40px) / 2),38vh)}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=M+PLUS+Rounded+1c:wght@800&family=Noto+Sans+JP:wght@900&family=Pacifico&family=Yusei+Magic&family=Zen+Kurenaido&display=swap" rel="stylesheet">
@@ -392,10 +409,11 @@ html.cute .grp h3{color:var(--ink)}
 <div class="steps" id="steps"></div>
 <div class="wrap">
   <div class="card stage">
+    <button id="helpBtn" class="helpbtn" type="button" title="つかいかた" aria-label="つかいかた">？</button>
     <div class="views">
       <figure id="fig3d" class="vf live"><figcaption>基準3Dモデル</figcaption>
-        <div class="frame"><canvas id="c3d" width="960" height="960"></canvas><canvas id="hint3d" width="960" height="960" aria-hidden="true"></canvas><span class="touch">✋ 顔・腕・足を動かせます</span><button id="rotBtn" class="rotbtn" type="button" title="おしたまま 左右に動かすと 回ります（タップで 45°）" aria-label="回す">⟳</button></div></figure>
-      <figure id="figView" class="vf"><figcaption>アニメ絵(表)<button id="helpBtn" class="helpbtn" type="button" title="つかいかた" aria-label="つかいかた">？</button></figcaption>
+        <div class="frame"><canvas id="c3d" width="960" height="960"></canvas><canvas id="hint3d" width="960" height="960" aria-hidden="true"></canvas><span class="touch">✋ 顔・腕・足を動かせます</span><button id="rotBtn" class="rotbtn" type="button" title="おしたまま 上下左右に動かすと 回ります（タップで 45°）" aria-label="回す">⟳</button></div></figure>
+      <figure id="figView" class="vf"><figcaption>アニメ絵(表)</figcaption>
         <div class="frame chk"><canvas id="view" width="600" height="600"></canvas></div>
         <p class="hint"></p>
         <div class="vcap">アニメ絵(裏)</div>
@@ -6775,6 +6793,8 @@ async function afLetters(g, b, boldMM = 0.15) {
 </script>
 <script>
 // ---- anime3d.js ----
+var ELEV_MIN = -30, ELEV_MAX = 60; /* 見下ろす角度（上下の 回転）の はんい。2026-12-11：前は 0〜30 */
+function clampElev(v) { return Math.max(ELEV_MIN, Math.min(ELEV_MAX, Math.round(v))); }
 // ===== アニメキャラメーカー 画面 =====
 // pixel-figure の maker3d.js をもとにした版：3D人形・ポーズ・ドラッグ・スライダーは同じ。絵は afengine.js のアニメぬり（400×600）
 const $ = s => document.querySelector(s);
@@ -7372,7 +7392,7 @@ function renderPanel() {
   let h = ''; const todo = [];
   if (state.tab === 'tpl') h += panelTemplates(todo);
   else if (state.tab === 'pose') {
-    h += `<div class="grp"><h3>向き・カメラ</h3>${slider('yaw', '体の向き', -180, 180, state.o.yaw, 'data-o')}${slider('elev', '見下ろす角度', 0, 30, state.o.elev, 'data-o')}
+    h += `<div class="grp"><h3>向き・カメラ</h3>${slider('yaw', '体の向き', -180, 180, state.o.yaw, 'data-o')}${slider('elev', '見下ろす角度', ELEV_MIN, ELEV_MAX, state.o.elev, 'data-o')}
       <div class="btns" style="justify-content:flex-start;margin-top:6px">${[[-90, '左向き'], [-35, 'ななめ左'], [0, '正面'], [35, 'ななめ右'], [90, '右向き'], [180, 'うしろ']].map(([d, n]) => `<button data-yaw="${d}" style="font-size:12px;padding:4px 10px">${n}</button>`).join('')}</div></div>`;
     h += `<div class="grp"><h3>顔の向き</h3>` + [['headYaw', '顔を左右に', -70, 70], ['headPitch', '顔を上・下に', -35, 35], ['headTilt', '首をかしげる', -30, 30]].map(([k, n, a, b]) => slider(k, n, a, b, state.o.j[k] || 0, 'data-j')).join('') +
       `<div class="btns" style="justify-content:flex-start;margin-top:6px"><button data-headreset="1" style="font-size:12px;padding:4px 10px">顔を正面にもどす</button></div></div>`;
@@ -7472,7 +7492,7 @@ function stampTipOnce() {
 // えらんでいるアクセサリーの枠・はなれたアクセサリーのお知らせ
 function stampOverlay() {
   const fr = $('#view').parentElement, fig = $('#figView'), on = state.tab === 'stamp' && state.step === 1;
-  fig.classList.toggle('stampmode', on);
+  fig.classList.toggle('stampmode', on); $('.stage').classList.toggle('stampwide', on); /* 3D を かくして 表・裏を 大きく（2026-12-11） */
   const hint = fig.querySelector('.hint'); if (hint) hint.innerHTML = on ? '✋ アクセサリーをドラッグして動かせます' : ''; // ふだんは なし（2026-12-05）
   let box = $('#stampBox'); if (!box) { box = document.createElement('div'); box.id = 'stampBox'; fr.appendChild(box); }
   const s = on && state.o.stamps && state.o.stamps[state.stampSel];
@@ -7632,8 +7652,8 @@ document.addEventListener('pointerup', slideEnd, true); document.addEventListene
 document.addEventListener('change', e => { if (e.target.classList && e.target.classList.contains('vnum')) numToRange(e.target, true); }); // 数字の箱：確定
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('vnum')) e.target.blur(); });
 document.addEventListener('change', e => { const k = e.target.dataset && e.target.dataset.o; if (k && F3_SLIDERS[k] && !F3_LOOK_ONLY.includes(k)) renderPanel(); });
-function syncSliders() { const s = document.querySelector('[data-o="yaw"]'); if (s) { s.value = state.o.yaw; setV('yaw', state.o.yaw); } }
-// 絵をドラッグ：つかんだ所が頭・腕・足ならそこを動かし、それ以外（体・空間）は全体を回す
+function syncSliders() { for (const k of ['yaw', 'elev']) { const s = document.querySelector('[data-o="' + k + '"]'); if (s) { s.value = state.o[k]; setV(k, state.o[k]); } } }
+// 絵をドラッグ：つかんだ所が頭・腕・足ならそこを動かし、体なら 全体を 回す（左右＋上下。2026-12-11）。何もない 所は 動かない
 const PART_NAME = { head: '頭', rHand: '腕', lHand: '腕', rFoot: '足', lFoot: '足' };
 for (const el of [$('#c3d')]) { // アニメ絵は見るだけ
   let drag = null, raf = 0, last = null;
@@ -7645,17 +7665,18 @@ for (const el of [$('#c3d')]) { // アニメ絵は見るだけ
     return eng.pick(state.o, nx, ny);
   };
   el.addEventListener('pointerdown', e => {
+    const p = partAt(e); if (!p) return; // 何もない 所（2026-12-11）
     el.setPointerCapture(e.pointerId);
     state.dragging = true;
-    const p = partAt(e), mode = p && p !== 'body' ? p : 'rot';
-    drag = { x: e.clientX, y: e.clientY, yaw: state.o.yaw, mode, k: el.getBoundingClientRect().width / F3_W, sg: mirrored() ? -1 : 1 };
+    const mode = p !== 'body' ? p : 'rot';
+    drag = { x: e.clientX, y: e.clientY, yaw: state.o.yaw, elev: +state.o.elev || 0, mode, k: el.getBoundingClientRect().width / F3_W, sg: mirrored() ? -1 : 1 };
     if (mode === 'head') drag.h0 = { y: state.o.j.headYaw || 0, p: state.o.j.headPitch || 0 };
     else if (mode !== 'rot') { drag.p0 = eng.effector(state.o, mode).clone(); drag.ax = eng.camAxes(); }
-    el.style.cursor = mode === 'rot' ? 'ew-resize' : 'grabbing';
+    el.style.cursor = mode === 'rot' ? 'move' : 'grabbing';
   });
   el.addEventListener('pointermove', e => {
     if (!drag) { // つかめる所の上ではカーソルを手の形に
-      const p = partAt(e); el.style.cursor = p && p !== 'body' ? 'grab' : 'ew-resize'; el.title = p && PART_NAME[p] ? PART_NAME[p] + 'を動かす' : '体を回す';
+      const p = partAt(e); el.style.cursor = !p ? 'default' : p !== 'body' ? 'grab' : 'move'; el.title = !p ? '' : PART_NAME[p] ? PART_NAME[p] + 'を動かす' : '体を回す';
       return;
     }
     last = e;
@@ -7666,7 +7687,7 @@ for (const el of [$('#c3d')]) { // アニメ絵は見るだけ
     {
       if (drag.mode === 'rot') {
         let y = drag.yaw + Math.round((ev.clientX - drag.x) * 0.8) * drag.sg; y = ((y + 180) % 360 + 360) % 360 - 180;
-        state.o.yaw = y; syncSliders();
+        state.o.yaw = y; state.o.elev = clampElev(drag.elev + (ev.clientY - drag.y) * 0.4); syncSliders();
       } else if (drag.mode === 'head') {
         const c = (v, a, b) => Math.max(a, Math.min(b, Math.round(v)));
         state.o.j = { ...F3_ZERO, ...state.o.j, headYaw: c(drag.h0.y + (ev.clientX - drag.x) / drag.k * 3 * drag.sg, -70, 70), headPitch: c(drag.h0.p - (ev.clientY - drag.y) / drag.k * 3, -35, 35) };
@@ -7908,10 +7929,10 @@ window.addEventListener('resize', () => { if (state.step > 1) drawFront(); });
 (() => {
   const b = $('#rotBtn'); if (!b) return; let d = null;
   const wrapYaw = y => ((y + 180) % 360 + 360) % 360 - 180;
-  b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch (err) {} d = { x: e.clientX, yaw: state.o.yaw || 0, moved: false }; state.dragging = true; b.classList.add('on'); });
+  b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); try { b.setPointerCapture(e.pointerId); } catch (err) {} d = { x: e.clientX, y: e.clientY, yaw: state.o.yaw || 0, elev: +state.o.elev || 0, moved: false }; state.dragging = true; b.classList.add('on'); });
   b.addEventListener('pointermove', e => {
-    if (!d) return; const dx = e.clientX - d.x; if (Math.abs(dx) > 4) d.moved = true; if (!d.moved) return;
-    state.o.yaw = wrapYaw(d.yaw + Math.round(dx * 0.8)); syncSliders(); render();
+    if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (Math.abs(dx) > 4 || Math.abs(dy) > 4) d.moved = true; if (!d.moved) return;
+    state.o.yaw = wrapYaw(d.yaw + Math.round(dx * 0.8)); state.o.elev = clampElev(d.elev + dy * 0.4); syncSliders(); render(); /* 上下にも（2026-12-11） */
   });
   const end = () => {
     if (!d) return; const moved = d.moved; d = null; state.dragging = false; b.classList.remove('on');
