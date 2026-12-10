@@ -384,6 +384,8 @@ html.cute .grp h3{color:var(--ink)}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=M+PLUS+Rounded+1c:wght@800&family=Noto+Sans+JP:wght@900&family=Pacifico&family=Yusei+Magic&family=Zen+Kurenaido&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WGJ9JC5GY9"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-WGJ9JC5GY9");</script>
 </head>
 <body>
 <header><h1>アニメキャラメーカー</h1><span>3Dの人形をポーズさせて、アニメのような絵にします。絵はそのまま3Dプリントのキーホルダーになります（3Dの頭・腕・足をドラッグしてポーズ、ほかの所をドラッグすると回せます）</span></header>
@@ -1554,7 +1556,7 @@ const F3_OPTIONS = {
     oni: 'おにのつの', devil: 'あくまのつの', angel: '天使のわ', party: 'パーティー', santa: 'サンタ帽', sotsugyo: '卒業の帽子' } },
   backItem: { name: '持ち物（せなか）', items: { none: 'なし', randoseru: 'ランドセル', backpack: 'リュック' } }, // 2026-12-07：せなかの 持ち物（手の 持ち物と いっしょに 持てる）
   item: { name: '持ち物（手）', items: { none: 'なし',
-    bag: 'かばん', randoseru: 'ランドセル', backpack: 'リュック', balloon: 'ふうせん', flower: 'はな', umbrella: 'かさ', book: 'ほん', pencil: 'えんぴつ',
+    bag: 'かばん', randoseru: 'ランドセル', backpack: 'リュック', balloon: 'ふうせん', flower: 'はな', umbrella: 'かさ', book: 'ほん', pencil: 'えんぴつ', fude: 'ふで',
     bear: 'くま', rabbitdoll: 'うさぎ', catdoll: 'ねこ', dogdoll: 'いぬ', pandadoll: 'パンダ', penguindoll: 'ペンギン', elephantdoll: 'ぞう', chickdoll: 'ひよこ',
     icecream: 'アイス', lollipop: 'キャンディ', onigiri: 'おにぎり', okashi: 'おかし', cake: 'ケーキ', present: 'プレゼント', pumpkin: 'かぼちゃ', uchiwa: 'うちわ',
     net: 'むしとりあみ', mushikago: 'むしかご', kendama: 'けん玉', swimring: 'うきわ', mic: 'マイク',
@@ -1589,7 +1591,7 @@ const F3_CATS = {
   hat: [['', ['none']], ['ふだん', ['cap', 'knit', 'bucket', 'beret', 'mugi', 'visor', 'enbo']], ['スポーツ・部活', ['helmet', 'hachimaki', 'swimcap', 'kendomen', 'football', 'bike', 'fencemask', 'shako']],
     ['おしごと', ['police', 'chef', 'fire', 'kouji', 'nurse']], ['ぼうけん・おはなし', ['kabuto', 'mkabuto', 'wizard', 'crown', 'tiara', 'flowerhair', 'pirate']],
     ['どうぶつ', ['catears', 'usamimi', 'kumamimi', 'inumimi', 'kitsune', 'tonakai']], ['行事・イベント', ['oni', 'devil', 'angel', 'party', 'santa', 'sotsugyo']]],
-  item: [['', ['none']], ['ふだん', ['bag', 'randoseru', 'backpack', 'balloon', 'flower', 'umbrella', 'book', 'pencil']], ['ぬいぐるみ', F3_PLUSH], ['おもちゃ', F3_TOYS], ['おやつ・行事', ['icecream', 'lollipop', 'onigiri', 'okashi', 'cake', 'present', 'pumpkin', 'uchiwa']],
+  item: [['', ['none']], ['ふだん', ['bag', 'randoseru', 'backpack', 'balloon', 'flower', 'umbrella', 'book', 'pencil', 'fude']], ['ぬいぐるみ', F3_PLUSH], ['おもちゃ', F3_TOYS], ['おやつ・行事', ['icecream', 'lollipop', 'onigiri', 'okashi', 'cake', 'present', 'pumpkin', 'uchiwa']],
     ['あそび', ['net', 'mushikago', 'kendama', 'swimring', 'mic']], ['ぼうけん', ['sword', 'swordshield', 'spear', 'katana', 'shuriken', 'staff', 'wand', 'crystal']],
     ['球技', ['ball', 'basketball', 'volleyball', 'rugbyball', 'football', 'baseball', 'bat', 'glove', 'racket', 'golf']],
     ['スポーツ', ['pompom', 'boxglove', 'ribbon', 'hoop', 'shinai', 'yumi', 'foil', 'baton', 'flag', 'skateboard']], ['吹奏楽・がっき', ['trumpet', 'trombone', 'horn', 'tuba', 'euphonium', 'sax', 'clarinet', 'flute', 'piccolo', 'recorder', 'snare', 'bassdrum', 'drums', 'cymbals', 'tambourine', 'kenhamo', 'takuto']], ['遊具', ['ichirin', 'takeuma', 'tobibako', 'tetsubo', 'buranko', 'noboribo']], ['ごほうび', ['trophy', 'medal']]],
@@ -1622,6 +1624,7 @@ const F3_VARS = {
   item: {
     sword: ['つるぎ', '大きい剣', '光の剣', '木の剣'], swordshield: ['まるいたて', 'もんしょうのたて'], wand: ['星', 'ハート', '月'], racket: ['テニス', 'バドミントン', '卓球'],
     icecream: ['ソフトクリーム', 'アイスキャンディー'], umbrella: ['ひらく', 'とじる'], yumi: ['ふつう', 'ひいている'],
+    fude: ['絵の筆', '習字の筆'], // 2026-12-11
   },
 };
 // 耳・つの（間かく・大きさ・かたむきを調整できる）
@@ -1646,7 +1649,7 @@ const F3_SLIDERS = {
   cheekS: ['ほっぺの大きさ', 50, 200, '%'], cheekGap: ['ほっぺの間かく（はなす＋）', -6, 6, ''], cheekY: ['ほっぺの高さ（上へ＋）', -6, 6, ''],
   itemS: ['持ち物の大きさ', 40, 200, '%'], itemX: ['持ち物の位置 左右', -40, 40, ''], itemY: ['持ち物の位置 上下', -40, 40, ''], itemZ: ['持ち物の位置 前後', -40, 40, ''],
   itemRX: ['持ち物の回転 前後にたおす', -180, 180, '°'], itemRY: ['持ち物の回転 たての軸でひねる', -180, 180, '°'], itemRZ: ['持ち物の回転 正面から見て右・左に回す', -180, 180, '°'],
-  hairVol: ['髪の厚み', 80, 130, '%'], hairAmt: ['髪の量（上）', 0, 100, '%'], hairAmtS: ['髪の量（横）', 0, 100, '%'], skirtY: ['スカートの広がりの位置（上へ＋）', -12, 8, ''], skirtW: ['スカートの すその広さ', 50, 300, '%'], hairTop: ['髪のてっぺんの高さ', 0, 100, '%'], hairSide: ['髪の横のふくらみ', 0, 100, '%'], hairJag: ['毛先のギザギザ', 0, 100, '%'],
+  hairVol: ['髪の厚み', 80, 130, '%'], backItemK: ['せなかの 持ち物の 大きさ', 50, 150, '%'], hairAmt: ['髪の量（上）', 0, 100, '%'], hairAmtS: ['髪の量（横）', 0, 100, '%'], skirtY: ['スカートの広がりの位置（上へ＋）', -12, 8, ''], skirtW: ['スカートの すその広さ', 50, 300, '%'], hairTop: ['髪のてっぺんの高さ', 0, 100, '%'], hairSide: ['髪の横のふくらみ', 0, 100, '%'], hairJag: ['毛先のギザギザ', 0, 100, '%'],
   // 2026-12-06：しっぽ・おだんご・ロング の調整、ツンツンの大きさ、前髪の分け目
   hairTailX: ['結ぶ位置 よこ', -40, 40, '°'], hairTailY: ['結ぶ位置 たて（上へ＋）', -30, 30, ''], hairTailA: ['角度（外へ＋）', -60, 60, '°'], hairTailS: ['太さ・大きさ', 50, 160, '%'], hairTailL: ['長さ', 40, 160, '%'],
   spikeS: ['ツンツンの大きさ', 50, 180, '%'], partW: ['分け目のはば', 30, 200, '%'], partX: ['分け目の位置（右へ＋）', -100, 100, ''], partD: ['分け目の深さ（奥へ）', 0, 150, '%'],
@@ -1775,7 +1778,7 @@ const F3_DEFAULT = {
   mouthS: 100, mouthX: 0, mouthY: 0, mouthTilt: 0, cheekS: 100, cheekGap: 0, cheekY: 0, faceMarks: [], cheekColor: 'auto', glassRim: 'full', glassLens: 'clear', glassColor: 'black',
   outer: 'none', outerVar: 0, outerColor: 'navy', // 上着（2026-12-06）
   top: 'tshirt', topVar: 0, topColor: 'red', bottom: 'shorts', bottomColor: 'brown', accentColor: 'white', armorColor: 'gray', shoes: 'sneaker', shoeColor: 'red',
-  hat: 'none', hatVar: 0, hatColor: 'yellow', item: 'none', itemVar: 0, itemColor: 'red', backItem: 'none', backItemColor: 'red', uniNum: null, capText: '', uniNumK: 1, capK: 1, uniNumColor: 'auto', uniChar: null, uniBackK: null, hairMesh: 'none', hairMeshColor: 'yellow', skirtLine: 'none', capTextColor: 'auto',
+  hat: 'none', hatVar: 0, hatColor: 'yellow', item: 'none', itemVar: 0, itemColor: 'red', backItem: 'none', backItemColor: 'red', backItemK: 100, uniNum: null, capText: '', uniNumK: 1, capK: 1, uniNumColor: 'auto', uniChar: null, uniBackK: null, hairMesh: 'none', hairMeshColor: 'yellow', skirtLine: 'none', capTextColor: 'auto',
   hatS: 100, hatW: 100, hatH: 100, hatD: 100, hatY: 0, earGap: 100, earS: 100, earTilt: 0, itemS: 100, itemX: 0, itemY: 0, itemZ: 0, itemRX: 0, itemRY: 0, itemRZ: 0, stamps: [],
   yaw: 0, elev: 8, flip: false, pose: 'stand', chair: 'none', j: { ...F3_ZERO, ...F3_POSES.stand.j }, // chair：いす（'on' で出す。ポーズ「いすにすわる」。2026-12-05）
 };
@@ -2942,6 +2945,7 @@ function F3Engine(canvas3d) {
       const backR = ramp('backItemColor'); rig.ramps.item = backR;
       buildItem({ ...o, item: o.backItem, itemVar: 0, itemColor: o.backItemColor }, { itemP: P(backR, { hl: true }), gold, wood, brown, white, red, dark, skin, top, gray }, backR, ua, fa);
       rig.backAdj = rig.itemAdj; rig.backFix = rig.itemFix; rig.ramps.item = itemR;
+      rig.backAdj.scale.setScalar((+o.backItemK || 100) / 100); // 2026-12-11：ランドセル・リュックの 大きさ（せなかに ついた まま。肩ベルトは そのまま）
     }
     buildItem(o, { itemP, gold, wood, brown, white, red, dark, skin, top, gray }, itemR, ua, fa);
   }
@@ -3626,7 +3630,7 @@ function F3Engine(canvas3d) {
   // 持ち物の基本の大きさ（ドット絵で形がわかるよう、実物よりかなり大きめ。長い物は絵の外に出ないよう少しだけ）
   const ITEM_K = {
     ball: 1.9, basketball: 2, volleyball: 2, rugbyball: 2, football: 2, baseball: 1.8, glove: 1.6,
-    bag: 1.7, bear: 1.9, balloon: 1.4, flower: 2, umbrella: 1.6, book: 2.6, pencil: 2.2,
+    bag: 1.7, bear: 1.9, balloon: 1.4, flower: 2, umbrella: 1.6, book: 2.6, pencil: 2.2, fude: 2,
     icecream: 2.4, lollipop: 2.2, onigiri: 2.6, okashi: 2, cake: 2.2, present: 2.2, pumpkin: 1.9, uchiwa: 2,
     net: 1.3, mushikago: 2, kendama: 2.2, mic: 2.2, trophy: 2, medal: 1.8,
     sword: 1.5, swordshield: 1.5, spear: 1.25, katana: 1.4, shuriken: 2.6, staff: 1.25, wand: 1.8, crystal: 2.3,
@@ -3640,7 +3644,7 @@ function F3Engine(canvas3d) {
     const grp = new T3.Group(); h.add(grp);
     let adj = new T3.Group(); grp.add(adj); rig.itemAdj = adj; // 大きさ・位置・回転の調整用
     // いつも上向きの物
-    const UP = ['staff', 'flower', 'balloon', 'trophy', 'racket', 'bear', 'bag', 'bat', 'spear', 'wand', 'crystal', 'flag', 'kendama', 'net', 'mushikago', 'umbrella', 'uchiwa', 'mic', 'pencil',
+    const UP = ['staff', 'flower', 'balloon', 'trophy', 'racket', 'bear', 'bag', 'bat', 'spear', 'wand', 'crystal', 'flag', 'kendama', 'net', 'mushikago', 'umbrella', 'uchiwa', 'mic', 'pencil', 'fude',
       'icecream', 'lollipop', 'yumi', 'skateboard', 'ribbon', 'hoop', 'pumpkin', 'cake', 'present', 'onigiri', 'okashi', 'book', 'shinai', 'tambourine', ...F3_PLUSH, ...F3_TOYS];
     if (UP.includes(it)) rig.upright = grp;
     const P2 = name => P(CG_COLORS[name].ramp, { hl: true });
@@ -3783,6 +3787,15 @@ function F3Engine(canvas3d) {
         cyl(g, ids.itemP, Th / 2 + T, Th / 2 + T, Hh + 0.1, [-W / 2 + 0.15, 0, 0], [0.55, 1, 1]);
         box(g, pg, W - 0.5, Hh - 0.6, Th, [0.1, 0, 0]);
         box(g, lab, W * 0.6, 1.9, 0.08, [0.35, 1.9, Th / 2 + T + 0.04]); break; }
+      case 'fude': { // ふで（2026-12-11）：0 絵の筆（色の え・銀の 金具・毛の 先に 絵の具）、1 習字の筆（竹の え・白い 毛の 先に すみ・おしりに ひもの わ）
+        if (iv === 1) {
+          cyl(adj, ids.wood, 1.05, 1.05, 18, [0, 4, 0]); cyl(adj, ids.itemP, 1.15, 1.15, 1.4, [0, -5, 0]); torus(adj, ids.itemP, 1.1, 0.28, [0, -6.9, 0]); cyl(adj, ids.dark, 1.12, 1.12, 0.6, [0, 12.7, 0]);
+          lathe(adj, ids.white, [[0, 12.9], [1.05, 12.9], [1.45, 14.4], [1.5, 15.5], [1.2, 17], [0, 20.2]]); lathe(adj, ids.dark, [[1.34, 16.8], [1.05, 18.2], [0.55, 19.4], [0, 20.5]]);
+        } else {
+          lathe(adj, ids.itemP, [[0, -7.5], [0.5, -7.5], [0.65, -4], [0.95, 7], [0.85, 11.6], [0, 11.6]]); cyl(adj, ids.gray, 0.85, 0.95, 3.5, [0, 13.2, 0]);
+          lathe(adj, ids.wood, [[0, 14.8], [0.85, 14.8], [1.2, 16.2], [1.05, 18], [0.4, 19.8], [0, 20.4]]); lathe(adj, ids.red, [[0.66, 19.2], [0.45, 19.9], [0, 20.6]]);
+        }
+        break; }
       case 'pencil': cyl(adj, P2('yellow'), 1.2, 1.2, 16, [0, 7, 0], [1, 1, 1], [0, 0, 0], 6); cone(adj, ids.wood, 1.2, 3.5, [0, 16.75, 0], [0, 0, 0], 6); cone(adj, ids.dark, 0.45, 1.2, [0, 18.2, 0]); cyl(adj, ids.gray, 1.25, 1.25, 1.2, [0, -1.4, 0]); cyl(adj, P2('pink'), 1.2, 1.2, 2, [0, -3, 0]); break;
       case 'icecream':
         if (iv === 1) { box(adj, ids.itemP, 4, 7, 2.2, [0, 6.5, 0.5]); cyl(adj, ids.wood, 0.5, 0.5, 4, [0, 1.6, 0.5]); }
@@ -6779,7 +6792,7 @@ const TABS = {
   hair: { name: 'かみ', icon: '💇', groups: [['hair', 'head'], ['bangs', 'head'], ['hairColor', 'color', '髪の色'], ['hairShine', 'text'], ['hairMesh', 'text'], ['hairMeshColor', 'color', 'メッシュの色'], ['hairVol', 'slider'], ['hairAmt', 'slider'], ['hairAmtS', 'slider'], ['hairTop', 'slider'], ['hairSide', 'slider'], ['hairJag', 'slider'], ['hairTailAdj', 'adjg'], ['tieColor', 'tiecolor', 'ゴムの色'], ['spikeAdj', 'adjg'], ['partAdj', 'adjg'], ['ahoge', 'head'], ['hairAcc', 'head'], ['hairAccColor', 'haccolor', '髪かざりの色'], ['hairAccAdj', 'adjg']] },
   clothes: { name: 'ふく', icon: '👕', groups: [['top', 'opt'], ['topVar', 'var'], ['uniNum', 'uninum'], ['topColor', 'color', '服の色'], ['armorColor', 'color', 'よろい・胴の色'], ['outer', 'opt'], ['outerVar', 'var'], ['outerColor', 'color', '上着の色'], ['bottom', 'opt'], ['bottomColor', 'color', '下の色'], ['skirtY', 'slider'], ['skirtW', 'slider'], ['skirtLine', 'text'], ['accentColor', 'color', 'アクセントの色（えり・番号・ソックス・帯など）'], ['shoes', 'opt'], ['shoeColor', 'color', 'くつの色']] },
   goods: { name: '帽子', icon: '🧢', groups: [['hat', 'head'], ['hatVar', 'var'], ['capText', 'captext'], ['earAdj', 'ears'], ['hatAdj', 'adj'], ['hatColor', 'color', '帽子・みみの色']] }, // 2026-12-07 帽子 と 持ち物 を べつの タブに
-  items: { name: '持ち物', icon: '🎒', groups: [['backItem', 'opt'], ['backItemColor', 'color', 'せなかの 持ち物の色'], ['item', 'opt'], ['itemVar', 'var'], ['itemAdj', 'adj'], ['itemColor', 'color', '持ち物の色']] },
+  items: { name: '持ち物', icon: '🎒', groups: [['backItem', 'opt'], ['backItemK', 'slider'], ['backItemColor', 'color', 'せなかの 持ち物の色'], ['item', 'opt'], ['itemVar', 'var'], ['itemAdj', 'adj'], ['itemColor', 'color', '持ち物の色']] },
   pose: { name: 'ポーズ(詳細)', icon: '🤸' }, // 2026-12-05：帽子・持ち物 の あと。持ち物の ポーズは 持ち物を えらぶと 自動で入る
   stamp: { name: '追加アクセサリー', icon: '💎', groups: [['stamps', 'stamps']] }, // 2026-12-03：帽子・持ち物 の あとに（タブのならびは このキーの順）
 };
@@ -7241,6 +7254,7 @@ function groupHTML0(key, kind, label, todo) {
       ks.map(k => { const [n, a, b] = F3_SLIDERS[k]; return slider(k, n.replace(/^(帽子の|持ち物の)/, ''), a, b, state.o[k], 'data-o'); }).join('') +
       `<div class="btns" style="justify-content:flex-start;margin-top:6px"><button data-reset="${key}" style="font-size:12px;padding:4px 10px">元にもどす</button></div></div>`;
   }
+  if (kind === 'slider' && key === 'backItemK' && state.o.backItem === 'none') return ''; // せなかの 持ち物が ない 時は 大きさを 出さない
   if (kind === 'slider') { const [n, a, b] = F3_SLIDERS[key]; return `<div class="grp">${slider(key, n, a, b, state.o[key], 'data-o')}</div>`; }
   if (kind === 'skin') return `<div class="grp"><h3>はだの色</h3><div class="sw skin">` + Object.entries(CG_SKINS).map(([k, v]) => `<button title="${v.name}" data-set="skin" data-val="${k}" class="${(CG_SKINS[state.o.skin] ? state.o.skin : 'normal') === k ? 'on' : ''}"><span>${swatch(v.ramp)}</span><b>${v.name}</b></button>`).join('') + `</div><p class="note">はだ色・小麦色は薄茶、褐色・こげ茶は茶色のフィラメントをうすく重ねて作ります。</p></div>`;
   if (kind === 'eye') return `<div class="grp"><h3>目の色</h3><div class="sw">` + Object.entries(CG_EYE_COLORS).map(([k, v]) => `<button title="${v.name}" data-set="eyeColor" data-val="${k}" class="${state.o.eyeColor === k ? 'on' : ''}"><i style="background:${PF_BY_KEY[v.key].hex}"></i></button>`).join('') + `</div></div>`;
@@ -8067,7 +8081,8 @@ swLater(1200);
   <h4>💡 作成のコツ</h4>
   <div class="htip">いちから 作るより、<b>テンプレートから えらんで 少しずつ かえる</b>のが かんたんです。<br>にている テンプレートを えらんで、髪の色・服の色・持ち物 などを かえてみてください。まちがえたら「↶ 1つもどす」で もどせます。
     <img src="help/7-tip.png" alt="テンプレートから かえる れい" loading="lazy"></div>
-  <div class="btns"><button class="primary" id="helpClose" type="button">とじる</button></div>
+  <p class="gaNote" style="text-align:center;font-size:11px;color:#8a9a96;margin:18px 8px 10px">このサイトでは、アクセス数を しらべるために Google アナリティクスを つかっています。Google アナリティクスは クッキーを つかって 情報を あつめますが、名前など 個人を 特定する 情報は ふくみません。くわしくは <a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のページ</a>を ごらんください。</p>
+<div class="btns"><button class="primary" id="helpClose" type="button">とじる</button></div>
 </div></div>
 </body>
 </html>
