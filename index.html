@@ -7117,6 +7117,7 @@ let sizeT = 0;
 const offFront = document.createElement('canvas'), offBack = document.createElement('canvas');
 let backNo = 0;
 function drawFront() {
+  textDragLook();
   drawFrontBody(); withRuler('#front', offFront, false);
 }
 function drawBack() {
@@ -7124,6 +7125,26 @@ function drawBack() {
   drawBackBody(null); withRuler('#back', offBack, true);
   afLetters(G.g, backEff(), 0.15).then(L => { if (my !== backNo) return; drawBackBody(L); withRuler('#back', offBack, true); }, e => console.error(e));
 }
+// 文字を 表・うらの絵の 上で ドラッグして 動かす（2026-12-11）。入れた 側の 絵だけ。右・上が＋（うらは うらから 見た 向き＝画面の まま）
+const textDragSide = cv => { const b = state.back; if (state.step !== 2 || !b.textOn || !String(b.text || '').trim()) return false; return cv.id === (b.side === 'front' ? 'front' : 'back'); };
+function textDragLook() { for (const id of ['#front', '#back']) { const cv = $(id); if (!cv) continue; const on = textDragSide(cv); cv.style.cursor = on ? 'move' : ''; cv.style.touchAction = on ? 'none' : ''; cv.title = on ? 'ドラッグで 文字を 動かせます' : ''; } }
+let tdrag = null, tdragRaf = 0;
+document.addEventListener('pointerdown', e => {
+  const cv = e.target; if (!cv || (cv.id !== 'front' && cv.id !== 'back') || !textDragSide(cv)) return;
+  const r = cv.getBoundingClientRect(), k = Math.min(r.width / cv.width, r.height / cv.height); if (!(k > 0)) return;
+  tdrag = { id: e.pointerId, cx: e.clientX, cy: e.clientY, x: +state.back.x || 0, y: +state.back.y || 0, mm: 1 / (k * PXMM) };
+  try { cv.setPointerCapture(e.pointerId); } catch (err) { } e.preventDefault();
+});
+document.addEventListener('pointermove', e => {
+  if (!tdrag || e.pointerId !== tdrag.id) return;
+  const fl = state.back.side === 'front' || state.back.bfree, XR = fl ? 24 : 12, YR = fl ? 25 : 15, q = v => Math.round(v * 2) / 2;
+  state.back.x = Math.max(-XR, Math.min(XR, q(tdrag.x + (e.clientX - tdrag.cx) * tdrag.mm)));
+  state.back.y = Math.max(-YR, Math.min(YR, q(tdrag.y - (e.clientY - tdrag.cy) * tdrag.mm)));
+  for (const [id, v] of [['backX', state.back.x], ['backY', state.back.y]]) { const s = document.querySelector(`input[data-backn="${id}"]`); if (s) s.value = v; setV(id, v); }
+  if (!tdragRaf) tdragRaf = requestAnimationFrame(() => { tdragRaf = 0; drawFront(); drawBack(); });
+});
+const tdragEnd = e => { if (!tdrag || e.pointerId !== tdrag.id) return; tdrag = null; drawFront(); drawBack(); prodLater(); };
+document.addEventListener('pointerup', tdragEnd); document.addEventListener('pointercancel', tdragEnd);
 // うらの文字：「キャラのうしろ姿」の時は 文字なし（2026-12-06：文字の入力は「白（文字）」の時だけ。入れた文字は のこしておき、白にもどすと また出る）
 const backEff = () => afBackTextOf(state.back); // 2026-12-10：文字「あり」で「裏」の ときだけ（うらの絵 ありでも 中に 入る）
 // うらの絵（キャラのうしろ姿。2026-12-05 テスト）：うしろから見た絵（f3BackView）→ 体の形の中の 色の地図（afBackMap。文字も 中に入れる）
@@ -7222,7 +7243,7 @@ function panelBack() {
     `</div><p class="note">筆記体は英字むけです。</p></div>
     <div class="grp"><h3>文字の大きさ・位置</h3>${slider('backSize', '大きさ（mm）', 4, 14, b.size, 'data-backn')}${slider('backX', '左右（mm）', -XR, XR, b.x, 'data-backn')}${slider('backY', '上下（mm）', -YR, YR, b.y, 'data-backn')}
       <div class="btns" style="justify-content:flex-start;margin-top:6px"><button data-backreset="1" style="font-size:12px;padding:4px 10px">位置を もとに もどす</button></div>
-      <p class="note">${fr ? '左右・上下は、表から見た向きです（右・上が＋）。' : fl ? '左右・上下は、うらから見た向きです（右・上が＋）。' : '左右・上下は、うらから見た向きです（右・上が＋）。入りきらない大きさのときは自動で小さくなります。'}</p></div>
+      <p class="note">${'表・うらの 絵の 上で 文字を ドラッグしても 動かせます。'}${fr ? '左右・上下は、表から見た向きです（右・上が＋）。' : fl ? '左右・上下は、うらから見た向きです（右・上が＋）。' : '左右・上下は、うらから見た向きです（右・上が＋）。入りきらない大きさのときは自動で小さくなります。'}</p></div>
     <div class="grp"><h3>文字の色</h3><div class="sw">` + Object.entries(PF_BACK_COLORS).map(([k, n]) => `<button title="${n}" data-back="color" data-val="${k}" class="${b.color === k ? 'on' : ''}"><i style="background:${PF_BY_KEY[k + '5'].hex}"></i></button>`).join('') + `</div></div>
     <div class="grp"><h3>文字の向き</h3>${slider('backRot', '回転', -180, 180, b.rot, 'data-backrot')}
       <div class="btns" style="justify-content:flex-start;margin-top:6px">${[-90, -45, 0, 45, 90].map(d => `<button data-back="rot" data-val="${d}" style="font-size:12px;padding:4px 10px">${d}°</button>`).join('')}</div></div>`) + `
