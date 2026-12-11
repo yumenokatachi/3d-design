@@ -1658,6 +1658,7 @@ const f3UsesArmor = o => (o.top === 'hero' && +o.topVar >= 1) || o.top === 'samu
 const F3_SLIDERS = {
   height: ['身長', 60, 115, '%'], bodyW: ['体のはば', 80, 140, '%'], belly: ['おなか', 0, 100, '%'], armT: ['腕の太さ', 70, 150, '%'], armL: ['腕の長さ', 90, 140, '%'], legT: ['脚の太さ', 70, 150, '%'], faceW: ['顔の横はば', 85, 115, '%'], faceH: ['顔のたての長さ', 85, 115, '%'], chin: ['あごのとがり', 0, 150, '%'], square: ['角ばり', 0, 100, '%'],
   hatS: ['帽子の大きさ', 50, 200, '%'], hatW: ['帽子の横はば', 60, 160, '%'], hatH: ['帽子の高さ', 60, 160, '%'], hatD: ['帽子の奥行き', 60, 160, '%'], hatY: ['帽子の上下の位置', -8, 8, ''],
+  hatRX: ['帽子の回転 前後にたおす（前へ＋）', -90, 90, '°'], hatRY: ['帽子の回転 たての軸でひねる', -180, 180, '°'], hatRZ: ['帽子の回転 左右にかたむける', -90, 90, '°'], // 2026-12-11
   earGap: ['左右の間かく', 40, 160, '%'], earS: ['大きさ', 50, 150, '%'], earTilt: ['かたむき（外へ＋）', -30, 30, '°'],
   extraS: ['大きさ', 60, 200, '%'], extraX: ['位置 左右', -8, 8, ''], extraY: ['位置 上下', -8, 8, ''], beardS: ['大きさ', 60, 200, '%'],
   hairAccX: ['よこの位置', -110, 110, '°'], hairAccY: ['たての位置', -45, 40, ''], hairAccS: ['大きさ', 50, 200, '%'],
@@ -1798,12 +1799,12 @@ const F3_DEFAULT = {
   outer: 'none', outerVar: 0, outerColor: 'navy', // 上着（2026-12-06）
   top: 'tshirt', topVar: 0, topColor: 'red', bottom: 'shorts', bottomColor: 'brown', accentColor: 'white', armorColor: 'gray', shoes: 'sneaker', shoeColor: 'red',
   hat: 'none', hatVar: 0, hatColor: 'yellow', item: 'none', itemVar: 0, itemColor: 'red', backItem: 'none', backItemColor: 'red', backItemK: 100, backItemVar: 0, uniNum: null, capText: '', uniNumK: 1, capK: 1, uniNumColor: 'auto', uniChar: null, uniBackK: null, hairMesh: 'none', hairMeshColor: 'yellow', skirtLine: 'none', capTextColor: 'auto',
-  hatS: 100, hatW: 100, hatH: 100, hatD: 100, hatY: 0, earGap: 100, earS: 100, earTilt: 0, itemS: 100, itemX: 0, itemY: 0, itemZ: 0, itemRX: 0, itemRY: 0, itemRZ: 0, stamps: [],
+  hatS: 100, hatW: 100, hatH: 100, hatD: 100, hatY: 0, hatRX: 0, hatRY: 0, hatRZ: 0, earGap: 100, earS: 100, earTilt: 0, itemS: 100, itemX: 0, itemY: 0, itemZ: 0, itemRX: 0, itemRY: 0, itemRZ: 0, stamps: [],
   yaw: 0, elev: 8, flip: false, pose: 'stand', chair: 'none', j: { ...F3_ZERO, ...F3_POSES.stand.j }, // chair：いす（'on' で出す。ポーズ「いすにすわる」。2026-12-05）
 };
 // 見た目だけ（3Dを作り直さなくてよい）項目
 const F3_LOOK_ONLY = ['yaw', 'elev', 'flip', 'pose', 'j', 'stamps', 'eyes', 'eyeSide', 'eyeColor', 'brows', 'nose', 'mouth', 'cheek', 'extra', 'extraS', 'extraX', 'extraY', 'gaze', 'eyeS', 'eyeY', 'eyeGap', 'eyeTilt', 'browS', 'browY', 'browGap', 'browTilt',
-  'hatS', 'hatW', 'hatH', 'hatD', 'hatY', 'itemS', 'itemX', 'itemY', 'itemZ', 'itemRX', 'itemRY', 'itemRZ',
+  'hatS', 'hatW', 'hatH', 'hatD', 'hatY', 'hatRX', 'hatRY', 'hatRZ', 'itemS', 'itemX', 'itemY', 'itemZ', 'itemRX', 'itemRY', 'itemRZ',
   'mouthS', 'mouthX', 'mouthY', 'mouthTilt', 'cheekS', 'cheekGap', 'cheekY', 'faceMarks', 'cheekColor', 'glassRim', 'glassLens', 'glassColor', 'hairShine'];
 const F3_EXTRA_ADJ = ['extraS', 'extraX', 'extraY']; // 顔の小物（めがね・ひげ・しわ）
 // 髪を帽子の中にしまう帽子・白い服・はだしの服（2026-12-05 エンジンの中から外へ。お知らせ f3Notes でも使う）
@@ -1913,7 +1914,7 @@ function f3Upgrade(o) {
   if (o.extra === 'mustache') { if (!o.beard || o.beard === 'none') { o.beard = 'mustache'; o.beardS = +o.extraS || 100; } o.extra = 'none'; o.extraS = 100; o.extraX = 0; o.extraY = 0; } // 顔の小物の「ひげ」→ ひげの欄（2026-12-05）
   return o;
 }
-const F3_HAT_ADJ = ['hatS', 'hatW', 'hatH', 'hatD', 'hatY'], F3_ITEM_ADJ = ['itemS', 'itemX', 'itemY', 'itemZ', 'itemRX', 'itemRY', 'itemRZ'];
+const F3_HAT_ADJ = ['hatS', 'hatW', 'hatH', 'hatD', 'hatY', 'hatRX', 'hatRY', 'hatRZ'], F3_ITEM_ADJ = ['itemS', 'itemX', 'itemY', 'itemZ', 'itemRX', 'itemRY', 'itemRZ'];
 // 文字が黒になる明るい帽子の色
 const F3_LIGHT_COLS = ['white', 'cream', 'yellow', 'beige', 'lightbrown', 'lime', 'pink', 'gray', 'sky', 'lavender', 'peach', 'clear']; // clear = むかしの注文コード（いまは水色）
 
@@ -1946,8 +1947,37 @@ const F3_TINY = {
   U: ['K.K', 'K.K', 'K.K', 'K.K', 'KKK'], V: ['K.K', 'K.K', 'K.K', 'K.K', '.K.'], W: ['K.K', 'K.K', 'KKK', 'KKK', 'K.K'], X: ['K.K', 'K.K', '.K.', 'K.K', 'K.K'], Y: ['K.K', 'K.K', '.K.', '.K.', '.K.'],
   Z: ['KKK', '..K', '.K.', 'K..', 'KKK'], '-': ['...', '...', 'KKK', '...', '...'], ' ': ['..', '..', '..', '..', '..'],
 };
+// ひらがな・カタカナ（2026-12-11）：小さい ドット文字（F3_TINY）に ない 字が あると、文字ぜんぶを 丸ゴシックで キャンバスに かいて ドットに する
+//   1ます = ドットの 半分（rows.rk = 0.5）。アニメ版は この こまかい 絵（ra）、ドット版は 半分に へらした 絵（f3HalfArt）
+//   高さ：半ドットで max(14, 10k)（＝英字と 同じ 高さ。いちばん 小さくても 7ドット＝線が 印刷で きえない）
+const F3_KANA_RE = /[ぁ-ゖァ-ヺー・ヽヾゝゞ]/;
+const F3_KANA_FONT = px => `800 ${px}px "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif`;
+const f3TextClean = (s, n) => [...String(s || '').normalize('NFKC').toUpperCase()].filter(c => /[A-Z0-9 \-]/.test(c) || F3_KANA_RE.test(c)).slice(0, n).join('');
+const f3HalfArt = rows => { const out = []; for (let r = 0; r < rows.length; r += 2) { let s = ''; for (let c = 0; c < rows[r].length; c += 2) { const pick = [rows[r][c], rows[r][c + 1], (rows[r + 1] || '')[c], (rows[r + 1] || '')[c + 1]].find(x => x && x !== '.'); s += pick || '.'; } out.push(s); } return out; };
+const f3FontAsked = {}; var f3FontGen = 0; // フォントが とどくたびに ふえる（3D を 作りなおす しるし）
+function f3KanaArt(str, k = 1) {
+  const s = String(str); if (typeof document === 'undefined' && typeof OffscreenCanvas === 'undefined') return [];
+  const H = Math.max(14, Math.round(10 * k)), SS = 4, cv = typeof document !== 'undefined' ? document.createElement('canvas') : new OffscreenCanvas(1, 1), x = cv.getContext('2d', { willReadFrequently: true });
+  let px = H * SS; const f = p => F3_KANA_FONT(p.toFixed(1));
+  try { if (typeof document !== 'undefined' && document.fonts && !document.fonts.check(f(40), s) && !f3FontAsked[s]) { f3FontAsked[s] = 1; document.fonts.load(f(40), s).then(() => { f3FontGen++; if (typeof f3OnFont === 'function') f3OnFont(); }, () => { }); } } catch (e) { }
+  x.font = f(px); const ref = x.measureText('あ'), ih = (ref.actualBoundingBoxAscent + ref.actualBoundingBoxDescent) || px * 0.85;
+  px *= H * SS * 0.9 / ih; x.font = f(px); // 「あ」の 高さが ますの 90%
+  const ch = [...s], gap = 2 * SS, ws = ch.map(c => c === ' ' ? px * 0.35 : x.measureText(c).width);
+  cv.width = Math.ceil((ws.reduce((a, b) => a + b, 0) + gap * ch.length + SS * 2) / SS) * SS; cv.height = H * SS;
+  x.font = f(px); x.fillStyle = '#000'; x.textBaseline = 'alphabetic';
+  const r2 = x.measureText('あ'), by = H * SS / 2 + (r2.actualBoundingBoxAscent - r2.actualBoundingBoxDescent) / 2; // 「あ」を たての まんなかに
+  let cx = SS; ch.forEach((c, i) => { x.fillText(c, cx, by); cx += ws[i] + gap; });
+  const thin = Math.max(0, (0.16 * px / SS - 2.3) / 2); // 大きい 文字は 線が 太く なりすぎて「あ」などが つぶれる → まわりを けずって 線の はばを 約2ます（1ドット）に
+  if (thin > 0.05) { x.globalCompositeOperation = 'destination-out'; x.lineWidth = thin * 2 * SS; x.lineJoin = 'round'; x.strokeStyle = '#000'; cx = SS; ch.forEach((c, i) => { x.strokeText(c, cx, by); cx += ws[i] + gap; }); x.globalCompositeOperation = 'source-over'; }
+  const d = x.getImageData(0, 0, cv.width, cv.height).data, Wc = cv.width / SS;
+  let rows = Array.from({ length: H }, (_, r) => Array.from({ length: Wc }, (_, c) => { let a = 0; for (let yy = 0; yy < SS; yy++) for (let xx = 0; xx < SS; xx++) a += d[((r * SS + yy) * cv.width + c * SS + xx) * 4 + 3]; return a / (SS * SS * 255) > 0.4 ? 'K' : '.'; }).join(''));
+  let l = Wc, rr = -1; rows.forEach(r => { const a = r.indexOf('K'), b = r.lastIndexOf('K'); if (a >= 0) { l = Math.min(l, a); rr = Math.max(rr, b); } });
+  if (rr < 0) return [];
+  rows = rows.map(r => r.slice(l, rr + 1)); rows.rk = 0.5; return rows;
+}
 // 文字列 → ドット絵の行（k 倍に拡大）
 function f3TextArt(str, k = 1) {
+  if ([...String(str)].some(c => F3_KANA_RE.test(c))) return f3KanaArt(str, k); // ひらがな・カタカナ（2026-12-11）
   const cs = [...String(str).toUpperCase()].map(c => F3_TINY[c]).filter(Boolean);
   if (!cs.length) return [];
   const rows = Array.from({ length: 5 }, (_, r) => cs.map(c => c[r]).join('.'));
@@ -1958,8 +1988,8 @@ function f3TextArt(str, k = 1) {
 // 背番号（null = ユニフォームごとのいつもの番号）
 const F3_UNI_NUM = { soccer: '10', basket: '23', baseball: '18', volley: '1', rugby: '9', amefuto: '22', rikujo: '25' };
 const f3UniNum = o => String(o.uniNum ?? F3_UNI_NUM[o.top] ?? '').replace(/[^0-9]/g, '').slice(0, 2);
-const f3UniChar = o => o.uniChar == null ? null : String(o.uniChar).toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 1); // 野球の 服の 前の 文字（null＝はじめの もよう）
-const f3CapText = o => String(o.capText || '').toUpperCase().replace(/[^A-Z0-9 -]/g, '').slice(0, 6);
+const f3UniChar = o => o.uniChar == null ? null : f3TextClean(String(o.uniChar).replace(/[ \-]/g, ''), 1); // 野球の 服の 前の 文字（null＝はじめの もよう）
+const f3CapText = o => f3TextClean(o.capText, 6); // ひらがな・カタカナも（2026-12-11）
 const F3_DIG = { 1: ['.K.', 'KK.', '.K.', '.K.', 'KKK'], 0: ['KKK', 'K.K', 'K.K', 'K.K', 'KKK'], 2: ['KKK', '..K', 'KKK', 'K..', 'KKK'], 3: ['KKK', '..K', '.KK', '..K', 'KKK'] };
 
 // ===== スタンプ（ハート・星・音符など。いくつでもおける） =====
@@ -2562,14 +2592,14 @@ function F3Engine(canvas3d) {
     // 肩からななめのたすき。ramp：色。アニメ版は「もよう」（ふちに黒い線なし）・はば 2.8（2026-12-05。前は はば2.2 で、両がわの黒い線で色がぜんぶかくれて黒い帯になっていた）
     const sash = (ramp, s = 1) => cyl(spine, P(ramp, { deco: true }), tR * 1.04, tR * 1.04, 2.8, [0, torsoH * 0.52, 0], [1, 1, tD * 1.15], [0, 0, s * 0.72], 24, true);
     // 服の上の絵（ドット絵）。an = { ra: アニメ版の絵, rk: その1ますの大きさ（ドット）, av: アニメ版の絵の上のはしの高さ }：アニメ版だけ別の絵にする時（ra: [] でアニメ版はなし）
-    const D = (u, v, rows, cmap, ids = [top], an) => rig.decals.push({ u, v, rows, cmap, ids, ...(an || {}) });
+    const D = (u, v, rows, cmap, ids = [top], an) => rig.decals.push({ u, v, rows: rows.rk ? f3HalfArt(rows) : rows, cmap, ids, ...(rows.rk && !an ? { ra: rows, rk: rows.rk, av: v } : {}), ...(an || {}) }); // rows.rk：かなの こまかい 絵（2026-12-11）
     // アニメ版だけの細かい絵（1ます = ドットの半分）。f(x, y) → 色の文字（cmap のキー）か null。x：まんなか 0・右が＋、y：上のはし 0・下が＋（どちらもドット）
     //   アニメ版は 1ドット = 0.5mm。ドット1つの点・ななめの細い線は「いちばん細いはば」より細く、印刷用の整理で消えてしまうので、太い形で描く（2026-12-05）
     const fine = (w, h, f) => ({ rk: 0.5, ra: Array.from({ length: Math.round(h * 2) }, (_, r) => Array.from({ length: Math.round(w * 2) }, (_, c) => f((c + 0.5) / 2 - w / 2, (r + 0.5) / 2) || '.').join('')) });
     const tk = topR[2], ak = accR[1];
     // 背番号：表は小さく（u,v の所）、うらは大きく（せなかのまんなか）
     const numIds = () => [top, acc, ...decoOf.values()]; // 番号は しま・帯（アクセント）の上にも かく＝いちばん手前（2026-12-06：ラグビーで しまの所が 消えていた）
-    const padArt = (rows, on) => !on || !rows.length ? rows : [rows[0].replace(/./g, 'B') + 'BB', ...rows.map(r => 'B' + r.replace(/\./g, 'B') + 'B'), rows[0].replace(/./g, 'B') + 'BB']; // たてじまの 上の 文字は 服の色の 四角の 上に（2026-12-10）
+    const padArt = (rows, on) => { if (!on || !rows.length) return rows; const p = rows.rk ? 2 : 1, e = 'B'.repeat(p), t = rows[0].replace(/./g, 'B') + e + e, out = [...Array(p).fill(t), ...rows.map(r => e + r.replace(/\./g, 'B') + e), ...Array(p).fill(t)]; out.rk = rows.rk; return out; }; // たてじまの 上の 文字は 服の色の 四角の 上に（2026-12-10）
     const uniNums = (u, v, kk, backOnly) => {
       const n = f3UniNum(o); if (!n) return;
       const k = kk || Math.max(1, Math.min(3, +o.uniNumK || 1));
@@ -3379,7 +3409,7 @@ function F3Engine(canvas3d) {
     // ドームの上のすじ（yEnd より下には出さない）
     const ridge = (pid, x, w, k, yEnd) => add(tgt, G(new T3.SphereGeometry(1, 10, 16, 0, Math.PI * 2, 0, Math.acos(clamp((yEnd - yb) / (H * k), -1, 1)))), pid, [x, yb, 0], [w, H * k, Dz * k]);
     const domeZ = y => Dz * Math.sqrt(Math.max(0, 1 - ((y - yb) / H) ** 2)); // ドームの前の面
-    const art = (pt, nrm, rows, cmap, idsA) => rig.hatArts.push({ pt, n: nrm.normalize(), rows, cmap, ids: idsA });
+    const art = (pt, nrm, rows, cmap, idsA) => rig.hatArts.push({ pt, n: nrm.normalize(), rows: rows.rk ? f3HalfArt(rows) : rows, ...(rows.rk ? { ra: rows, rk: rows.rk } : {}), cmap, ids: idsA }); // rows.rk：かな（2026-12-11）
     const P2 = name => P(CG_COLORS[name].ramp, { hl: true });
     const goggles = y => { // おでこのゴーグル
       const lens = P2('sky'), zf = domeZ(y);
@@ -4307,6 +4337,7 @@ function F3Engine(canvas3d) {
     // 帽子・持ち物の調整
     const hs = (+o.hatS || 100) / 100; // 帽子ぜんたいの大きさ（2026-12-03）
     rig.hatG.scale.set(hs * (+o.hatW || 100) / 100, hs * (+o.hatH || 100) / 100, hs * (+o.hatD || 100) / 100); rig.hatG.position.y = rig.hatPiv + (+o.hatY || 0);
+    rig.hatG.rotation.set(rad(+o.hatRX || 0), rad(+o.hatRY || 0), rad(+o.hatRZ || 0), 'ZXY'); // 帽子の 回転（2026-12-11）
     rig.itemAdj.quaternion.identity(); if (rig.itemAdj2) rig.itemAdj2.quaternion.identity();
     if (rig.shield) { // たて：うでの 向きに かかわらず 体の 正面（すこし 外がわ）を むく（2026-12-10）
       const pq = new T3.Quaternion(), rq = new T3.Quaternion(); rig.lEl.getWorldQuaternion(pq); root.getWorldQuaternion(rq);
@@ -4378,7 +4409,7 @@ function F3Engine(canvas3d) {
 
   const setMats = kind => root.traverse(m => { if (m.isMesh) m.material = parts[m.userData.pid][kind]; });
   function ensure(o) {
-    const s = JSON.stringify(Object.keys(o).filter(k => !F3_LOOK_ONLY.includes(k)).sort().map(k => [k, o[k]])) + (['chin', 'full', 'goatee'].includes(f3Beard(o)) ? JSON.stringify([o.mouth, o.mouthS, o.mouthX, o.mouthY]) : ''); // 3Dのひげは口の位置・大きさに合わせる
+    const s = JSON.stringify(Object.keys(o).filter(k => !F3_LOOK_ONLY.includes(k)).sort().map(k => [k, o[k]])) + (['chin', 'full', 'goatee'].includes(f3Beard(o)) ? JSON.stringify([o.mouth, o.mouthS, o.mouthX, o.mouthY]) : '') + '|' + f3FontGen; // 3Dのひげは口の位置・大きさに合わせる。f3FontGen：かなの フォント（2026-12-11）
     if (s !== sig || !root) { build(o); sig = s; }
   }
   // 3D表示（なめらか）
@@ -4829,7 +4860,7 @@ function F3Engine(canvas3d) {
         const ok = gs.map((g, i) => !lbs[i].isEmpty()); if (!ok.some(Boolean)) return out;
         const G2 = gs.filter((g, i) => ok[i]), L2 = lbs.filter((b, i) => ok[i]);
         const lim = F3_SLIDERS[key], v = +(o2[key] ?? F3_DEFAULT[key]) || 0, set = x => { o2[key] = x; applyPose(o2); };
-        if (/^itemR/.test(key)) { // 回転：はしの点の道すじ（120°ぶん）
+        if (/^(item|hat)R/.test(key)) { // 回転：はしの点の道すじ（120°ぶん）
           const [a, b] = span(v, lim[1], lim[2], 120);
           sweepPath(set, v, a, b, G2.flatMap((g, i) => [0, 1, 2, 3, 4, 5].map(j => () => boxPts(g, L2[i], 'x')[j])));
           return out;
@@ -6346,9 +6377,10 @@ function afEngine(canvas3d) {
       if (!a.rows.length) continue;
       const n = a.n.clone().transformDirection(rig.hatG.matrixWorld).transformDirection(cam.matrixWorldInverse);
       if (n.z < 0.3) continue;
-      const cp = I.toPix(rig.hatG.localToWorld(a.pt.clone())), fx = Math.max(0.35, n.z), w = Math.max(...a.rows.map(r => r.length));
+      const rows = a.ra || a.rows, rk = a.ra ? (a.rk || 1) : 1; // ra：かなの こまかい 絵（2026-12-11）
+      const cp = I.toPix(rig.hatG.localToWorld(a.pt.clone())), fx = Math.max(0.35, n.z), w = Math.max(...rows.map(r => r.length));
       const list = [];
-      a.rows.forEach((row, r) => { for (let i = 0; i < row.length; i++) { const k = a.cmap[row[i]]; if (k) list.push([(cp.x + (i - w / 2) * fx) * S, (cp.y - a.rows.length / 2 + r) * S, fx * S, S, afC(k)]); } });
+      rows.forEach((row, r) => { for (let i = 0; i < row.length; i++) { const k = a.cmap[row[i]]; if (k) list.push([(cp.x + (i - w / 2) * rk * fx) * S, (cp.y + (r - rows.length / 2) * rk) * S, fx * S * rk, S * rk, afC(k)]); } });
       out.push({ list, ok: new Set(a.ids) });
     }
     return out;
@@ -6815,7 +6847,7 @@ async function afTextBitmap(b, maxWmm, maxHmm, res = 0.04, boldMM = 0.15) {
 }
 // 表の文字（2026-12-10）：アニメ絵（色の番号）に 文字を 書きこむ。文字の色＋まわりに 黒い線。キャラの そとに 出ても 白いふちごと 形に なる
 const afFrontOn = b => !!(b && b.textOn && b.side === 'front' && String(b.text || '').trim());
-const afBackTextOf = b => (b && b.textOn && b.side !== 'front') ? { ...b, vert: false } : { ...b, text: '' }; // たて書きは 表だけ // うらに 入れる 文字（なし・表 の ときは 空）
+const afBackTextOf = b => (b && b.textOn && b.side !== 'front' && !b.bfree) ? { ...b, vert: false } : { ...b, text: '' }; // たて書きは 表だけ // うらに 入れる 文字（なし・表 の ときは 空）
 async function afFrontText(img, b, heightMM = PF_STD.heightMM, lineMM = 0.4) {
   if (!afFrontOn(b)) return img;
   const c = afMMperPx(heightMM), W = AF_W, H = AF_H;
@@ -6832,6 +6864,21 @@ async function afFrontText(img, b, heightMM = PF_STD.heightMM, lineMM = 0.4) {
   }
   return out;
 }
+// うらの文字（新しい しくみ 2026-12-11。b.bfree）：表と 同じ 書き方（文字の色＋黒い線、たて書き、キャラの 外にも 置ける）
+//   bfree の ない 前の コードは 前の まま（体の 形の 中に 文字の 穴＝afLetters）
+const afBackFreeOn = b => !!(b && b.textOn && b.side !== 'front' && b.bfree && String(b.text || '').trim());
+// 表の文字と うらの文字を 絵に する。戻り値 { img: 表の絵（表の文字＋うらの文字が はみ出す所は 白で 体を のばす）, bp: うらの文字の 絵（表と 同じ 向き＝左右反対ずみ、なし＝null） }
+async function afTextPics(img, b, heightMM = PF_STD.heightMM, lineMM = 0.4) {
+  let out = await afFrontText(img, b, heightMM, lineMM), bp = null;
+  if (afBackFreeOn(b)) {
+    const W = AF_W, H = AF_H, raw = await afFrontText(new Uint8Array(W * H), { ...b, side: 'front' }, heightMM, lineMM), WH = afC('W'); // うらから 見た 向きで 書いて…
+    bp = new Uint8Array(W * H); if (out === img) out = img.slice();
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = raw[y * W + W - 1 - x]; if (!v) continue; const q = y * W + x; bp[q] = v; if (!out[q]) out[q] = WH; } // …左右反対に
+  }
+  return { img: out, bp };
+}
+// うらの絵に うらの文字を かさねる（base なし＝白い うら）
+const afBackWithText = (base, bp) => { const r = base ? base.slice() : new Uint8Array(AF_W * AF_H); if (bp) for (let q = 0; q < bp.length; q++) if (bp[q]) r[q] = bp[q]; return r; };
 // うらの文字のループ（mm・鏡像）を作る。g = afPrepare の結果
 async function afLetters(g, b, boldMM = 0.15) {
   if (!b || !String(b.text || '').trim()) return { loops: [], clipped: 0, scale: 1 };
@@ -6851,7 +6898,7 @@ function clampElev(v) { return Math.max(ELEV_MIN, Math.min(ELEV_MAX, Math.round(
 // pixel-figure の maker3d.js をもとにした版：3D人形・ポーズ・ドラッグ・スライダーは同じ。絵は afengine.js のアニメぬり（400×600）
 const $ = s => document.querySelector(s);
 const eng = afEngine($('#c3d'));
-const state = { o: JSON.parse(JSON.stringify(F3_DEFAULT)), tab: F3_TEMPLATES.length ? 'tpl' : 'face', drag: 'rot', step: 1, back: { ...PF_BACK_DEFAULT, rot: 90, chara: true } }; // うらの絵は はじめから「キャラのうしろ姿」（2026-12-06）。うらの名前は はじめから 90°（よこのままだと入らないことが多い。2026-12-05）。注文コードの基準 PF_BACK_DEFAULT は 0° のまま＝前のコードはそのまま読める
+const state = { o: JSON.parse(JSON.stringify(F3_DEFAULT)), tab: F3_TEMPLATES.length ? 'tpl' : 'face', drag: 'rot', step: 1, back: { ...PF_BACK_DEFAULT, rot: 0, chara: true, bfree: true } }; // うらの絵は はじめから「キャラのうしろ姿」（2026-12-06）。うらの名前は はじめから 90°（よこのままだと入らないことが多い。2026-12-05）。注文コードの基準 PF_BACK_DEFAULT は 0° のまま＝前のコードはそのまま読める
 // 制作の流れ
 const STEPS = [[1, '人物デザイン'], [2, '名前・リング'], [3, '注文コード']];
 // [キー, 種類, 見出し]  種類: opt(全身) / head(頭) / face(顔) / text / slider / skin / eye / color
@@ -6860,7 +6907,7 @@ const STEPS = [[1, '人物デザイン'], [2, '名前・リング'], [3, '注文
 const TABS = {
   tpl: { name: 'テンプレート', icon: '📋' }, // テンプレートモデル（templates3d.js。2026-12-05「おまかせ」のかわり）
   base: { name: 'からだ', icon: '🧍', groups: [['gender', 'text'], ['height', 'slider'], ['bodyW', 'slider'], ['belly', 'slider'], ['armT', 'slider'], ['armL', 'slider'], ['legT', 'slider'], ['skin', 'skin']] },
-  face: { name: 'かお', icon: '😊', groups: [['faceW', 'slider'], ['faceH', 'slider'], ['chin', 'slider'], ['square', 'slider'], ['eyes', 'face'], ['eyeSide', 'face'], ['eyeColor', 'eye'], ['eyeAdj', 'adjg'], ['brows', 'face'], ['browAdj', 'adjg'], ['mouth', 'mouth'], ['mouthAdj', 'adjg'], ['cheek', 'face'], ['cheekColor', 'kcolor', 'ほっぺの色'], ['cheekAdj', 'adjg'], ['extra', 'face'], ['glassRim', 'face'], ['glassLens', 'face'], ['glassColor', 'kcolor', 'めがねのフレームの色'], ['extraAdj', 'adjg'], ['beard', 'mouth'], ['beardColor', 'beardcolor', 'ひげの色'], ['beardAdj', 'adjg'], ['faceMarks', 'marks'], ['gaze', 'text']] },
+  face: { name: 'かお', icon: '😊', groups: [['faceW', 'slider'], ['faceH', 'slider'], ['chin', 'slider'], ['square', 'slider'], ['eyes', 'face'], ['eyeSide', 'face'], ['eyeColor', 'eye'], ['gaze', 'text'], ['eyeAdj', 'adjg'], ['brows', 'face'], ['browAdj', 'adjg'], ['mouth', 'mouth'], ['mouthAdj', 'adjg'], ['cheek', 'face'], ['cheekColor', 'kcolor', 'ほっぺの色'], ['cheekAdj', 'adjg'], ['extra', 'face'], ['glassRim', 'face'], ['glassLens', 'face'], ['glassColor', 'kcolor', 'めがねのフレームの色'], ['extraAdj', 'adjg'], ['beard', 'mouth'], ['beardColor', 'beardcolor', 'ひげの色'], ['beardAdj', 'adjg'], ['faceMarks', 'marks']] },
   hair: { name: 'かみ', icon: '💇', groups: [['hair', 'head'], ['bangs', 'head'], ['hairColor', 'color', '髪の色'], ['hairShine', 'text'], ['hairMesh', 'text'], ['hairMeshColor', 'color', 'メッシュの色'], ['hairVol', 'slider'], ['hairAmt', 'slider'], ['hairAmtS', 'slider'], ['hairTop', 'slider'], ['hairSide', 'slider'], ['hairJag', 'slider'], ['hairTailAdj', 'adjg'], ['tieColor', 'tiecolor', 'ゴムの色'], ['spikeAdj', 'adjg'], ['partAdj', 'adjg'], ['ahoge', 'head'], ['hairAcc', 'head'], ['hairAccColor', 'haccolor', '髪かざりの色'], ['hairAccAdj', 'adjg']] },
   clothes: { name: 'ふく', icon: '👕', groups: [['top', 'opt'], ['topVar', 'var'], ['uniNum', 'uninum'], ['topColor', 'color', '服の色'], ['armorColor', 'color', 'よろい・胴の色'], ['outer', 'opt'], ['outerVar', 'var'], ['outerColor', 'color', '上着の色'], ['bottom', 'opt'], ['bottomColor', 'color', '下の色'], ['skirtY', 'slider'], ['skirtW', 'slider'], ['skirtLine', 'text'], ['accentColor', 'color', 'アクセントの色（えり・番号・ソックス・帯など）'], ['shoes', 'opt'], ['shoeColor', 'color', 'くつの色']] },
   goods: { name: '帽子', icon: '🧢', groups: [['hat', 'head'], ['hatVar', 'var'], ['capText', 'captext'], ['earAdj', 'ears'], ['hatAdj', 'adj'], ['hatColor', 'color', '帽子・みみの色']] }, // 2026-12-07 帽子 と 持ち物 を べつの タブに
@@ -7038,12 +7085,15 @@ const PXMM = 8; // 表・うらの絵：1mm = 8px
 let geoCache = null;
 function picHash(a) { let h = 2166136261; for (let i = 0; i < a.length; i++) { h ^= a[i]; h = Math.imul(h, 16777619); } return h >>> 0; }
 // 表の文字を 書きこんだ 絵（2026-12-10）。文字は フォントを まつので あとから できる（それまでは 文字なしの 絵）
-let ftCache = { key: '', img: null }, ftWant = '';
+// 2026-12-11：うらの文字（bfree）も ここで 作る（ftCache.bp）。はみ出す所は 表の絵に 白を 足して 体を のばす
+let ftCache = { key: '', img: null, bp: null }, ftWant = '';
+const ftKey = () => { const b = state.back; return picHash(state.pic) + '|' + JSON.stringify([b.text, b.font, b.size, b.x, b.y, b.rot, b.color, !!b.vert, b.side, !!b.textOn, !!b.bfree]); };
+const backPaint = () => afBackFreeOn(state.back) && state.pic && ftCache.key === ftKey() ? ftCache.bp : null;
 function frontPic() {
-  const b = state.back; if (!afFrontOn(b) || !state.pic) return state.pic;
-  const key = picHash(state.pic) + '|' + JSON.stringify([b.text, b.font, b.size, b.x, b.y, b.rot, b.color, !!b.vert]);
+  const b = state.back; if (!(afFrontOn(b) || afBackFreeOn(b)) || !state.pic) return state.pic;
+  const key = ftKey();
   if (ftCache.key === key) return ftCache.img;
-  if (ftWant !== key) { ftWant = key; afFrontText(state.pic, b).then(img => { if (ftWant !== key) return; ftCache = { key, img }; if (state.step > 1) { drawFront(); drawBack(); showSize(); prodLater(); } }, e => console.error(e)); }
+  if (ftWant !== key) { ftWant = key; afTextPics(state.pic, b).then(r => { if (ftWant !== key) return; ftCache = { key, img: r.img, bp: r.bp }; if (state.step > 1) { drawFront(); drawBack(); showSize(); prodLater(); } }, e => console.error(e)); }
   return state.pic;
 }
 function bodyGeom() {
@@ -7084,8 +7134,8 @@ function backImg() {
   return backImgCache.img;
 }
 function backMapOf(L) {
-  const G = bodyGeom(), img = backImg(), key = G.key + '|' + backImgCache.key + '|' + (L ? JSON.stringify(backEff()) : '-');
-  if (!backMapCache || backMapCache.key !== key) backMapCache = { key, B: afBackMap(G.g, img, { noClean: true, letters: L ? L.loops : [], letterCode: afC(state.back.color + '5') }) };
+  const G = bodyGeom(), bp = backPaint(), base = state.back.chara ? backImg() : null, key = G.key + '|' + (base ? backImgCache.key : '-') + '|' + (L ? JSON.stringify(backEff()) : '-') + '|' + (bp ? ftCache.key : '');
+  if (!backMapCache || backMapCache.key !== key) backMapCache = { key, B: afBackMap(G.g, bp ? afBackWithText(base, bp) : base, { noClean: true, letters: L ? L.loops : [], letterCode: afC(state.back.color + '5') }) };
   return backMapCache.B;
 }
 // 定規：上によこ、左にたて（1mmごとに目盛、5mmで長め、10mmで数字、端に全体の長さを赤で）
@@ -7131,7 +7181,7 @@ function placeSizeLabels(cv, cxCanvas, cyCanvas, wmm, hmm) {
 function drawFrontBody() { afDrawVector(bodyGeom().g, offFront, PXMM, { stroke: '#cfc7b8' }); }
 // うら：左右反対の本体・リング・文字（変換ツールと同じ afLetters で置いた文字）
 function drawBackBody(L) {
-  if (state.back.chara) { afDrawBack(bodyGeom().g, backMapOf(L), offBack, PXMM, { stroke: '#cfc7b8' }); return; } // うらの絵（文字も 中に入っている）
+  if (state.back.chara || backPaint()) { afDrawBack(bodyGeom().g, backMapOf(L), offBack, PXMM, { stroke: '#cfc7b8' }); return; } // うらの絵（文字も 中に入っている）
   const G = bodyGeom(), g = G.g, K = PXMM, Wmm = g.GW * g.c, Hmm = g.v.sizeMM[1], cv = offBack, b = state.back;
   cv.width = Math.ceil(Wmm * K); cv.height = Math.ceil(Hmm * K);
   const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height);
@@ -7158,21 +7208,21 @@ function renderSteps() {
 }
 const navBtns = (prev, next) => `<div class="nav">${prev ? `<button data-step="${state.step - 1}">← ${prev}</button>` : '<span></span>'}${next ? `<button class="primary" data-step="${state.step + 1}">次へ：${next} →</button>` : ''}</div>`;
 function panelBack() {
-  const b = state.back, on = !!b.textOn, fr = b.side === 'front';
+  const b = state.back, on = !!b.textOn, fr = b.side === 'front', fl = fr || !!b.bfree; // fl：表と 同じ しくみ（2026-12-11 うらも）
   const bb = (k, v, label, cur) => `<button data-back="${k}" data-val="${v}" class="${cur ? 'on' : ''}">${label}</button>`;
   // 2026-12-10：文字（あり／なし。はじめは なし）→ 入れる所（表／裏）→ 文字の 入力。うらの絵は あり／なし
-  const XR = fr ? 24 : 12, YR = fr ? 25 : 15;
+  const XR = fl ? 24 : 12, YR = fl ? 25 : 15;
   return `<div class="grp"><h3>文字</h3><div class="btns" style="justify-content:flex-start">${bb('textOn', '1', 'あり', on)}${bb('textOn', '0', 'なし', !on)}</div></div>` + (!on ? '' : `
     <div class="grp"><h3>文字を 入れる 所</h3><div class="btns" style="justify-content:flex-start">${bb('side', 'front', '表', fr)}${bb('side', 'back', '裏', !fr)}</div>
-      <p class="note">${fr ? '表は キャラの そとにも 文字を 置けます。はなれた所に 置いても、白いふちを のばして 体と つなげます。' : '裏は キャラの 形の 中に 文字を 入れます。'}</p></div>
+      <p class="note">${fl ? (fr ? '表' : '裏') + 'は キャラの そとにも 文字を 置けます。はなれた所に 置いても、白いふちを のばして 体と つなげます。' + (fr ? '' : '（はみ出した 所は、表からは 白く 見えます）') : '裏は キャラの 形の 中に 文字を 入れます。'}</p></div>
     <div class="grp"><h3>${fr ? '表' : 'うら'}に入れる文字</h3><input type="text" id="backText" maxlength="20" placeholder="例：ゆうと" style="font-size:18px;width:100%;box-sizing:border-box;padding:6px 10px" value="${b.text.replace(/\n/g, ' ').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}">
-</div>${fr ? `<div class="grp"><h3>書きかた</h3><div class="btns" style="justify-content:flex-start">${bb('vert', '0', '横書き', !b.vert)}${bb('vert', '1', '縦書き', !!b.vert)}</div></div>` : ''}
+</div>${fl ? `<div class="grp"><h3>書きかた</h3><div class="btns" style="justify-content:flex-start">${bb('vert', '0', '横書き', !b.vert)}${bb('vert', '1', '縦書き', !!b.vert)}</div></div>` : ''}
     <div class="grp"><h3>書体</h3><div class="btns" style="justify-content:flex-start">` +
       Object.entries(PF_BACK_FONTS).map(([k, f]) => `<button class="fontbtn ${b.font === k ? 'on' : ''}" data-back="font" data-val="${k}" title="${f.name}" style='font:${f.css.replace('{px}', '18')}'>${/^cursive/.test(k) ? 'Yuto' : 'ゆうと'}</button>`).join('') +
     `</div><p class="note">筆記体は英字むけです。</p></div>
     <div class="grp"><h3>文字の大きさ・位置</h3>${slider('backSize', '大きさ（mm）', 4, 14, b.size, 'data-backn')}${slider('backX', '左右（mm）', -XR, XR, b.x, 'data-backn')}${slider('backY', '上下（mm）', -YR, YR, b.y, 'data-backn')}
       <div class="btns" style="justify-content:flex-start;margin-top:6px"><button data-backreset="1" style="font-size:12px;padding:4px 10px">位置を もとに もどす</button></div>
-      <p class="note">${fr ? '左右・上下は、表から見た向きです（右・上が＋）。' : '左右・上下は、うらから見た向きです（右・上が＋）。入りきらない大きさのときは自動で小さくなります。'}</p></div>
+      <p class="note">${fr ? '左右・上下は、表から見た向きです（右・上が＋）。' : fl ? '左右・上下は、うらから見た向きです（右・上が＋）。' : '左右・上下は、うらから見た向きです（右・上が＋）。入りきらない大きさのときは自動で小さくなります。'}</p></div>
     <div class="grp"><h3>文字の色</h3><div class="sw">` + Object.entries(PF_BACK_COLORS).map(([k, n]) => `<button title="${n}" data-back="color" data-val="${k}" class="${b.color === k ? 'on' : ''}"><i style="background:${PF_BY_KEY[k + '5'].hex}"></i></button>`).join('') + `</div></div>
     <div class="grp"><h3>文字の向き</h3>${slider('backRot', '回転', -180, 180, b.rot, 'data-backrot')}
       <div class="btns" style="justify-content:flex-start;margin-top:6px">${[-90, -45, 0, 45, 90].map(d => `<button data-back="rot" data-val="${d}" style="font-size:12px;padding:4px 10px">${d}°</button>`).join('')}</div></div>`) + `
@@ -7259,7 +7309,7 @@ function groupHTML0(key, kind, label, todo) {
   if (kind === 'uninum') { // サッカー・バスケ・野球の背番号
     if (!F3_UNI_NUM[state.o.top]) return '';
     return `<div class="grp txtin"><h3>✏️ 背番号（0〜99）</h3><input id="uniNum" inputmode="numeric" maxlength="2" value="${f3UniNum(state.o)}" placeholder="例：10">
-        ${state.o.top === 'baseball' ? `<h4 class="cat">前の 文字（英字・数字 1文字）</h4><input id="uniChar" maxlength="1" value="${f3UniChar(state.o) ?? ''}" placeholder="例：G" style="text-transform:uppercase">` : ''}
+        ${state.o.top === 'baseball' ? `<h4 class="cat">前の 文字（英字・数字・ひらがな・カタカナ 1文字）</h4><input id="uniChar" value="${f3UniChar(state.o) ?? ''}" placeholder="例：G" style="text-transform:uppercase">` : ''}
         ${slider('uniNumK', state.o.top === 'baseball' ? '前の 文字の 大きさ' : '前の 番号の 大きさ', 1, 3, state.o.uniNumK || 1, 'data-txtk')}
         ${slider('uniBackK', 'せなかの 番号の 大きさ', 1, 4, state.o.uniBackK ?? Math.min(4, (+state.o.uniNumK || 1) * 2), 'data-txtk')}
         ${textColorRow('uniNumColor')}
@@ -7268,10 +7318,10 @@ function groupHTML0(key, kind, label, todo) {
   if (kind === 'captext') { // キャップの英字
     if (!F3_TEXT_HATS.includes(state.o.hat)) return ''; // キャップ・えんぼう・ヘルメット（2026-12-11）
     const hn = { enbo: 'えんぼう', helmet: 'ヘルメット' }[state.o.hat] || 'キャップ';
-    return `<div class="grp txtin"><h3>✏️ ${hn}の文字（英字・数字 6文字まで）</h3><input id="capText" maxlength="6" value="${f3CapText(state.o)}" placeholder="例：YUTO" style="text-transform:uppercase">
+    return `<div class="grp txtin"><h3>✏️ ${hn}の文字（英字・数字・ひらがな・カタカナ 6文字まで）</h3><input id="capText" value="${f3CapText(state.o)}" placeholder="例：YUTO・ゆうと" style="text-transform:uppercase">
         ${slider('capK', '文字の大きさ', 1, 2.5, state.o.capK || 1, 'data-txtk')}
         ${textColorRow('capTextColor')}
-        <p class="note">${hn}の おでこの所に入ります。大きくすると、入りきらない文字は帽子のはしで切れます。</p></div>`;
+        <p class="note">${hn}の おでこの所に入ります。大きくすると、入りきらない文字は帽子のはしで切れます。ひらがな・カタカナは 英字より 大きいので、3〜4文字が めやすです。</p></div>`;
   }
   if (kind === 'var') { // ひとつの帽子・服・持ち物の中のパターン
     const part = key.replace('Var', ''), vs = F3_VARS[part] && F3_VARS[part][state.o[part]];
@@ -7602,13 +7652,13 @@ document.addEventListener('click', e => {
     const k = b.dataset.back, v = b.dataset.val;
     state.back[k] = (k === 'ring' || k === 'chara' || k === 'textOn' || k === 'vert') ? v === '1' : k === 'rot' ? +v : v;
     if (k === 'textOn' && v === '1' && !state.back.text) state.back.text = 'あいうえお'; /* 文字「あり」で はじめの 文字（2026-12-10） */
-    if (k === 'side') { state.back.x = 0; state.back.y = v === 'front' ? -20 : 0; if (v === 'front') { state.back.rot = 0; state.back.vert = false; } } /* 表は 足もと・よこ書き、裏は まんなか（2026-12-10） */
+    if (k === 'side') { state.back.x = 0; state.back.y = v === 'front' || state.back.bfree ? -20 : 0; if (v === 'front' || state.back.bfree) { state.back.rot = 0; state.back.vert = false; } } /* 2026-12-11 うら（bfree）も 表と 同じ 足もと */ /* 表は 足もと・よこ書き、裏は まんなか（2026-12-10） */
     if (k === 'vert') { state.back.rot = 0; state.back.x = v === '1' ? 16 : 0; state.back.y = v === '1' ? -4 : -20; } /* たて書きは 右の あいている 所、横書きは 足もと（2026-12-11） */
     if (k === 'textOn' || k === 'side' || k === 'vert') { drawFront(); drawBack(); showSize(); prodLater(); }
     if (k === 'font') document.fonts.load(PF_BACK_FONTS[v].css.replace('{px}', '40'), state.back.text || 'あA').then(() => { drawFront(); drawBack(); prod.key = ''; prodLater(); }, drawBack);
     renderPanel(); return;
   }
-  if (b.dataset.backreset) { state.back.x = 0; state.back.y = state.back.side === 'front' ? (state.back.vert ? -4 : -20) : 0; if (state.back.side === 'front' && state.back.vert) state.back.x = 16; renderPanel(); drawFront(); drawBack(); prodLater(); return; }
+  if (b.dataset.backreset) { const fl = state.back.side === 'front' || state.back.bfree; state.back.x = 0; state.back.y = fl ? (state.back.vert ? -4 : -20) : 0; if (fl && state.back.vert) state.back.x = 16; renderPanel(); drawFront(); drawBack(); prodLater(); return; }
   if (b.id === 'saveCode') { saveCodeTxt(); return; }
   if (b.id === 'openCode') { $('#codeFile').click(); return; }
   if (b.id === 'copyCode') { const t = $('#code'); navigator.clipboard.writeText(t.value).then(() => { $('#copied').textContent = 'コピーしました！'; }, () => { t.select(); document.execCommand('copy'); $('#copied').textContent = 'コピーしました！'; }); return; }
@@ -7673,9 +7723,11 @@ document.addEventListener('click', e => {
   else if (b.id === 'saveBig') savePng(2, 'animechara_big.png');
   else if (b.id === 'loadCode') {
     const v = $('#codeIn').value;
-    afUnpack(v).then(r => { state.o = backItemUp(r.o); state.back = r.back; renderPanel(); }, () => { try { decodeCode(v); renderPanel(); } catch (err) { alert('コードが読めませんでした'); } });
+    afUnpack(v).then(r => { state.o = backItemUp(r.o); state.back = { ...r.back, bfree: true }; renderPanel(); }, () => { try { decodeCode(v); renderPanel(); } catch (err) { alert('コードが読めませんでした'); } });
   }
 });
+document.addEventListener('compositionend', e => { if (e.target.id === 'uniChar' || e.target.id === 'capText') e.target.dispatchEvent(new Event('input', { bubbles: true })); });
+window.f3OnFont = () => render(); // かなの フォントが とどいたら かきなおす（2026-12-11）
 document.addEventListener('input', e => {
   if (e.target.classList && e.target.classList.contains('vnum')) { numToRange(e.target, false); return; } // スライダーの横の数字の箱
   if (e.target.dataset && e.target.dataset.mk) { // えらんでいる ばんそうこう・ほくろ の位置・回転・大きさ
@@ -7692,8 +7744,9 @@ document.addEventListener('input', e => {
   }
   if (e.target.dataset && e.target.dataset.txtk) { const k = e.target.dataset.txtk; state.o[k] = +e.target.value; setV(k, e.target.value); render(); return; }
   if (e.target.id === 'uniNum') { const v = e.target.value.replace(/[^0-9]/g, '').slice(0, 2); e.target.value = v; state.o.uniNum = v; render(); return; }
-  if (e.target.id === 'uniChar') { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 1); e.target.value = v; state.o.uniChar = v; render(); return; }
-  if (e.target.id === 'capText') { const v = e.target.value.toUpperCase().replace(/[^A-Z0-9 -]/g, '').slice(0, 6); e.target.value = v; state.o.capText = v; render(); return; }
+  if ((e.target.id === 'uniChar' || e.target.id === 'capText') && e.isComposing) return; // かなの 変換中は まつ（compositionend で もう一度）
+  if (e.target.id === 'uniChar') { const v = f3TextClean(e.target.value.replace(/[ \-]/g, ''), 1); if (e.target.value !== v) e.target.value = v; state.o.uniChar = v; render(); return; }
+  if (e.target.id === 'capText') { const v = f3TextClean(e.target.value, 6); if (e.target.value !== v) e.target.value = v; state.o.capText = v; render(); return; }
   if (e.target.id === 'backText') { state.back.text = e.target.value.replace(/\n/g, ' '); drawFront(); /* 1行だけ（2026-12-11） */ drawBack(); prodLater(); return; } // 仕上がり3D も（2026-12-05）
   if (e.target.dataset && e.target.dataset.backn !== undefined) {
     const k = { backSize: 'size', backX: 'x', backY: 'y' }[e.target.dataset.backn]; state.back[k] = +e.target.value;
@@ -7776,7 +7829,7 @@ function savePng(scale, name) {
 // とちゅうの 状態を のこす（2026-12-10：スマホで ほかの アプリから もどると ページが 読みなおされ、はじめの 状態に もどっていた）。localStorage af_autosave
 try {
   const sv = JSON.parse(localStorage.getItem('af_autosave') || 'null');
-  if (sv && sv.o) { state.o = backItemUp(f3Upgrade({ ...JSON.parse(JSON.stringify(F3_DEFAULT)), ...sv.o, j: { ...F3_ZERO, ...(sv.o.j || {}) } }) || sv.o); if (sv.back) state.back = { ...state.back, ...sv.back }; if (sv.tab && TABS[sv.tab]) state.tab = sv.tab; }
+  if (sv && sv.o) { state.o = backItemUp(f3Upgrade({ ...JSON.parse(JSON.stringify(F3_DEFAULT)), ...sv.o, j: { ...F3_ZERO, ...(sv.o.j || {}) } }) || sv.o); if (sv.back) state.back = { ...state.back, ...sv.back, bfree: true }; if (sv.tab && TABS[sv.tab]) state.tab = sv.tab; }
 } catch (e) { /* 読めない時は はじめから */ }
 const autoSave = () => { try { localStorage.setItem('af_autosave', JSON.stringify({ o: state.o, back: state.back, tab: state.tab })); } catch (e) { /* いっぱいの 時は のこさない */ } };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') autoSave(); });
@@ -7957,12 +8010,12 @@ function prodLater() { clearTimeout(prod.t); prod.t = setTimeout(prodBuild, 250)
 async function prodBuild() {
   if (state.step === 1 || typeof earcut === 'undefined') return;
   prodInit();
-  const b = backEff(), G = bodyGeom(), key = G.key + JSON.stringify(b) + (b.chara ? JSON.stringify(state.o) : '');
+  const b = backEff(), G = bodyGeom(), key = G.key + JSON.stringify(b) + (b.chara ? JSON.stringify(state.o) : '') + (backPaint() ? ftCache.key : '');
   if (key === prod.key) { prodDraw(); return; }
   const my = ++prod.no;
   const L = await afLetters(G.g, b, 0.15);
   if (my !== prod.no) return;
-  const meshes = afMeshes(G.g, { totalMM: PF_STD.totalMM, initMM: PF_STD.initMM, initFil: b.color, back: b.chara ? backMapOf(L) : null }, L.loops);
+  const meshes = afMeshes(G.g, { totalMM: PF_STD.totalMM, initMM: PF_STD.initMM, initFil: b.color, back: b.chara || backPaint() ? backMapOf(L) : null }, L.loops);
   // 表面の絵（上面）用の画像：なめらかな輪郭の絵
   const tc = afDrawVector(G.g, document.createElement('canvas'), 12, { bg: PF_BY_KEY.W.hex });
   const tex = new THREE.CanvasTexture(tc); tex.anisotropy = 4;
