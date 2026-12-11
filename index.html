@@ -6877,6 +6877,9 @@ async function afTextPics(img, b, heightMM = PF_STD.heightMM, lineMM = 0.4) {
   }
   return { img: out, bp };
 }
+// うらの絵の 設定（2026-12-11）：追加アクセサリーも うらに 出す。位置は 表と 同じ（プレートの 同じ 所）。
+//   前／うしろ は 反対：表で「うしろ」の ものは うらでは 体の 手前（ぜんぶ 見える）、表で 前の ものは 体の うしろ（体に かくれる）
+const afBackViewO = o => ({ ...f3BackView(o), stamps: (Array.isArray(o.stamps) ? o.stamps : []).map(s => ({ ...s, b: s.b ? 0 : 1 })) });
 // うらの絵に うらの文字を かさねる（base なし＝白い うら）
 const afBackWithText = (base, bp) => { const r = base ? base.slice() : new Uint8Array(AF_W * AF_H); if (bp) for (let q = 0; q < bp.length; q++) if (bp[q]) r[q] = bp[q]; return r; };
 // うらの文字のループ（mm・鏡像）を作る。g = afPrepare の結果
@@ -7151,7 +7154,7 @@ const backEff = () => afBackTextOf(state.back); // 2026-12-10：文字「あり�
 let backImgCache = null, backMapCache = null;
 function backImg() {
   const key = JSON.stringify(state.o);
-  if (!backImgCache || backImgCache.key !== key) { const r = eng.render(f3BackView(state.o), AF_OPT); backImgCache = { key, img: afClean(r.img, AF_W, AF_H, r.meta.minPx).img }; } // 3D の表示は preview が ポーズを かけなおす
+  if (!backImgCache || backImgCache.key !== key) { const r = eng.render(afBackViewO(state.o), AF_OPT); backImgCache = { key, img: afClean(r.img, AF_W, AF_H, r.meta.minPx).img }; } // 3D の表示は preview が ポーズを かけなおす
   return backImgCache.img;
 }
 function backMapOf(L) {
