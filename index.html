@@ -139,6 +139,7 @@ html{--vw:230px} /* せまい・低い画面では下の :root の指定が優�
 .hint{margin:0;font-size:13px;color:var(--sub);text-align:center;line-height:1.45}
 .vf.live .hint{color:var(--accent);font-weight:700}
 #figProd .btns button{font-size:13px;padding:4px 12px}
+#figProd .frame{background:radial-gradient(circle at 50% 40%,#b4c0d0,#74849b)} /* 2026-12-12 白い フレームが 見えるように 青い 灰色 */
 /* 表の全体寸法（赤）は枠の外：よこは枠の上、たては枠の左 */
 #figFront{width:auto;padding-left:62px}
 .fwrap{position:relative;margin-top:26px}
@@ -173,7 +174,9 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
 .sicon{display:flex;align-items:center;justify-content:center;min-height:30px}.sicon canvas{display:block}
 #stampBox{position:absolute;border:2px dashed var(--accent);border-radius:4px;pointer-events:none;display:none;z-index:2}
 .vf.stampmode .frame{border:3px solid var(--accent);box-shadow:0 0 0 4px rgba(200,28,40,.12);cursor:grab;touch-action:none}
-.vf.stampmode .hint{color:var(--accent);font-weight:700}
+.vf.stampmode .hint{color:#fff;background:var(--accent);font-weight:800;font-size:15px!important;padding:6px 14px;border-radius:999px;animation:touchPulse 2.2s ease-in-out infinite} /* 2026-12-12 めだつように */
+.frame.textlive{border:3px solid var(--accent);box-shadow:0 0 0 4px rgba(200,28,40,.12)}
+.dragtip{background:#ffecec;border-color:var(--accent);font-weight:700}
 .warnline{color:#c81c28!important;font-weight:700}
 .ph-opt{width:48px;height:72px}.ph-head{width:70px;height:70px}.ph-face{width:68px;height:56px}.ph-mouth{width:68px;height:56px}
 .txtin input{font:inherit;font-size:20px;letter-spacing:.1em;border:2px solid var(--accent);border-radius:10px;padding:6px 12px;width:12em}
@@ -215,10 +218,10 @@ h4.cat{margin:10px 0 5px;font-size:12px;color:var(--ink);font-weight:700;border-
 /* スマホの 名前・リング／注文コード（2026-12-05）：左に 大きい仕上がり3D、右に 表・うら を たてに2つ。
    前は 3つの絵が2行になって、上に止まる部分が 約650px（411×800）あった。ここは ほかの指定より あとに書く（同じ強さなら あとが勝つ） */
 @media (max-width:980px){
-  .stage[data-step="2"] .views,.stage[data-step="3"] .views{display:grid;grid-template-columns:auto auto;column-gap:14px;row-gap:8px;justify-content:center;align-items:start}
-  #figProd{grid-column:1;grid-row:1 / span 2;--vw:var(--v3)}
-  #figFront{grid-column:2;grid-row:1;--vw:calc(var(--v3) * .5);padding-left:0}
-  #figBack{grid-column:2;grid-row:2;--vw:calc(var(--v3) * .5)}
+  /* 2026-12-12：仕上がり3D・表・うら を 同じ 大きさで よこに 3つ */
+  .stage[data-step="2"] .views,.stage[data-step="3"] .views{display:flex;flex-wrap:nowrap;gap:8px;justify-content:center;align-items:start}
+  #figProd,#figFront,#figBack{--vw:min(calc((100vw - 60px) / 3),calc(52vh / 1.5),280px)}
+  #figProd{order:-1} #figFront{padding-left:0}
   .fwrap,#figBack .frame,#figProd .frame{margin-top:0}
   .szlbl{display:none} /* 表の たて・よこ の寸法（スマホでは出さない） */
   #figFront .hint,#figBack .hint,#figProd .hint{display:none}
@@ -1572,7 +1575,7 @@ const F3_OPTIONS = {
     kabuto: '勇者のかぶと', mkabuto: '武者かぶと', wizard: 'まほう帽子', crown: 'かんむり', tiara: 'ティアラ', flowerhair: 'フラワーヘア', pirate: 'かいぞく',
     catears: 'ねこみみ', usamimi: 'うさみみ', kumamimi: 'くまみみ', inumimi: 'いぬみみ', kitsune: 'きつねみみ', tonakai: 'トナカイ',
     oni: 'おにのつの', devil: 'あくまのつの', angel: '天使のわ', party: 'パーティー', santa: 'サンタ帽', sotsugyo: '卒業の帽子' } },
-  backItem: { name: '持ち物（せなか）', items: { none: 'なし', randoseru: 'ランドセル', backpack: 'リュック' } }, // 2026-12-07：せなかの 持ち物（手の 持ち物と いっしょに 持てる）
+  backItem: { name: '持ち物（せなか）', items: { none: 'なし', randoseru: 'ランドセル', backpack: 'リュック', schoolbag: 'スクールバッグ①', schoolbag2: 'スクールバッグ②' } }, // 2026-12-12：スクールバッグ①（せなか・かたかけ）②（かたかけ） // 2026-12-07：せなかの 持ち物（手の 持ち物と いっしょに 持てる）
   item: { name: '持ち物（手）', items: { none: 'なし',
     bag: 'かばん', randoseru: 'ランドセル', backpack: 'リュック', balloon: 'ふうせん', flower: 'はな', umbrella: 'かさ', book: 'ほん', pencil: 'えんぴつ', fude: 'ふで',
     bear: 'くま', rabbitdoll: 'うさぎ', catdoll: 'ねこ', dogdoll: 'いぬ', pandadoll: 'パンダ', penguindoll: 'ペンギン', elephantdoll: 'ぞう', chickdoll: 'ひよこ',
@@ -1616,7 +1619,7 @@ const F3_CATS = {
 };
 // ひとつの帽子・服・持ち物の中のパターン（o.hatVar / o.topVar / o.itemVar に番号）
 // せなかの 持ち物（2026-12-07）。手の 持ち物が これの時は、手の 持ち物の ほうだけ 作る（前の コード）
-const F3_BACK_ITEMS = ['randoseru', 'backpack'];
+const F3_BACK_ITEMS = ['randoseru', 'backpack', 'schoolbag', 'schoolbag2'];
 // 女の子だけの 服（2026-12-10）。男の子の 時は えらべない
 const F3_GIRL_TOPS = ['sailor'];
 const F3_GIRL_HATS = ['nurse']; // 女の子だけの 帽子（ナースキャップ。2026-12-11）
@@ -1639,10 +1642,10 @@ const F3_VARS = {
   outer: { // 上着（2026-12-06）：前を あける・しめる
     ...Object.fromEntries(['cardigan', 'jacket', 'blouson', 'down', 'parka', 'vest', 'coat'].map(k => [k, ['前をあける', '前をしめる']])),
   },
-  backItem: { randoseru: ['ふつう', 'かぶせが 長い（銀の ボタン）'] }, // 2026-12-11
+  backItem: { randoseru: ['ふつう', 'かぶせが 長い（銀の ボタン）'], schoolbag: ['せなか', 'かたかけ（ショルダー）'] }, // 2026-12-11・12
   item: {
     sword: ['つるぎ', '大きい剣', '光の剣', '木の剣'], swordshield: ['まるいたて', 'もんしょうのたて'], wand: ['星', 'ハート', '月'], racket: ['テニス', 'バドミントン', '卓球'],
-    icecream: ['ソフトクリーム', 'アイスキャンディー'], umbrella: ['ひらく', 'とじる'], yumi: ['ふつう', 'ひいている'],
+    icecream: ['ソフトクリーム', 'アイスキャンディー'], umbrella: ['ひらく', 'とじる'], yumi: ['ふつう', 'ひいている', '取弓の姿勢'],
     fude: ['絵の筆', '習字の筆'], // 2026-12-11
   },
 };
@@ -1669,7 +1672,7 @@ const F3_SLIDERS = {
   cheekS: ['ほっぺの大きさ', 50, 200, '%'], cheekGap: ['ほっぺの間かく（はなす＋）', -6, 6, ''], cheekY: ['ほっぺの高さ（上へ＋）', -6, 6, ''],
   itemS: ['持ち物の大きさ', 40, 200, '%'], itemX: ['持ち物の位置 左右', -40, 40, ''], itemY: ['持ち物の位置 上下', -40, 40, ''], itemZ: ['持ち物の位置 前後', -40, 40, ''],
   itemRX: ['持ち物の回転 前後にたおす', -180, 180, '°'], itemRY: ['持ち物の回転 たての軸でひねる', -180, 180, '°'], itemRZ: ['持ち物の回転 正面から見て右・左に回す', -180, 180, '°'],
-  hairVol: ['髪の厚み', 80, 130, '%'], backItemK: ['せなかの 持ち物の 大きさ', 50, 150, '%'], hairAmt: ['髪の量（上）', 0, 100, '%'], hairAmtS: ['髪の量（横）', 0, 100, '%'], skirtY: ['スカートの広がりの位置（上へ＋）', -12, 8, ''], skirtW: ['スカートの すその広さ', 50, 300, '%'], hairTop: ['髪のてっぺんの高さ', 0, 100, '%'], hairSide: ['髪の横のふくらみ', 0, 100, '%'], hairJag: ['毛先のギザギザ', 0, 100, '%'],
+  hairVol: ['髪の厚み', 80, 130, '%'], backItemK: ['せなかの 持ち物の 大きさ', 50, 150, '%'], hairAmt: ['髪の量（上）', 0, 100, '%'], hairAmtS: ['髪の量（横）', 0, 100, '%'], skirtY: ['スカートの広がりの位置（上へ＋）', -12, 15, ''], skirtW: ['スカートの すその広さ', 50, 300, '%'], hairTop: ['髪のてっぺんの高さ', 0, 100, '%'], hairSide: ['髪の横のふくらみ', 0, 100, '%'], hairJag: ['毛先のギザギザ', 0, 100, '%'],
   // 2026-12-06：しっぽ・おだんご・ロング の調整、ツンツンの大きさ、前髪の分け目
   hairTailX: ['結ぶ位置 よこ', -40, 40, '°'], hairTailY: ['結ぶ位置 たて（上へ＋）', -30, 30, ''], hairTailA: ['角度（外へ＋）', -60, 60, '°'], hairTailB: ['角度（手前へ＋）', -60, 60, '°'], hairTailS: ['太さ・大きさ', 50, 160, '%'], hairTailL: ['長さ', 40, 160, '%'],
   spikeS: ['ツンツンの大きさ', 50, 180, '%'], partW: ['分け目のはば', 30, 200, '%'], partX: ['分け目の位置（右へ＋）', -100, 100, ''], partD: ['分け目の深さ（奥へ）', 0, 150, '%'],
@@ -1681,8 +1684,8 @@ const F3_SET = ['nurse', 'dress', 'yukata', 'robe', 'overall', 'baseball', 'socc
 // 横に上げる は 2026-12-06 から －40（体の前で 内へ よせる。楽器を まんなかで 持つため）まで
 const F3_JOINTS = [
   ['からだ', [['lean', '前かがみ', -20, 50], ['headYaw', '顔を横に', -70, 70], ['headPitch', '顔を上・下', -35, 35], ['headTilt', '首をかしげる', -30, 30], ['jump', 'ジャンプの高さ', 0, 20]]],
-  ['画面の右の腕（持ち物はこちら）', [['rRaise', '横に上げる（－で 内へ）', -40, 180], ['rFwd', '前・うしろ', -90, 120], ['rTwist', 'ひねる', -90, 90], ['rElb', 'ひじを曲げる', 0, 150]]],
-  ['画面の左の腕', [['lRaise', '横に上げる（－で 内へ）', -40, 180], ['lFwd', '前・うしろ', -90, 120], ['lTwist', 'ひねる', -90, 90], ['lElb', 'ひじを曲げる', 0, 150]]],
+  ['画面の右の腕（持ち物はこちら）', [['rRaise', '横に上げる（－で 内へ）', -60, 180], ['rFwd', '前・うしろ', -120, 180], ['rTwist', 'ひねる', -180, 180], ['rElb', 'ひじを曲げる', 0, 150]]],
+  ['画面の左の腕', [['lRaise', '横に上げる（－で 内へ）', -60, 180], ['lFwd', '前・うしろ', -120, 180], ['lTwist', 'ひねる', -180, 180], ['lElb', 'ひじを曲げる', 0, 150]]],
   ['画面の右の足', [['rLift', '前に上げる', -60, 120], ['rOut', '横に開く', 0, 90], ['rKnee', 'ひざを曲げる', 0, 160], ['rRot', 'ひねる（つま先を外へ＋）', -90, 90], ['rAnk', '足首（つま先を下へ＋）', -40, 90]]],
   ['画面の左の足', [['lLift', '前に上げる', -60, 120], ['lOut', '横に開く', 0, 90], ['lKnee', 'ひざを曲げる', 0, 160], ['lRot', 'ひねる（つま先を外へ＋）', -90, 90], ['lAnk', '足首（つま先を下へ＋）', -40, 90]]],
 ];
@@ -1720,6 +1723,7 @@ const F3_POSES = {
   catcher: { label: 'キャッチャー', j: { lean: 12, rLift: 95, lLift: 95, rOut: 28, lOut: 28, rKnee: 125, lKnee: 125, lRaise: 25, lFwd: 60, lElb: 45, lTwist: -40, rRaise: 20, rFwd: 25, rElb: 60 } },
   shiko: { label: 'しこ', j: { lean: -4, rOut: 82, rLift: 32, rKnee: 18, lOut: 24, lKnee: 42, rRaise: 40, lRaise: 40, rElb: 20, lElb: 20, rFwd: 10, lFwd: 10 } },
   shikiri: { label: 'しきり', j: { lean: 30, rOut: 38, lOut: 38, rLift: 45, lLift: 45, rKnee: 75, lKnee: 75, rRaise: 14, lRaise: 14, rFwd: 70, lFwd: 70, rElb: 15, lElb: 15 } },
+  torikyu: { label: '取弓の姿勢', j: { rRaise: 14, rFwd: 8, rElb: 28, rTwist: -80, rOut: 4, lRaise: 14, lFwd: 8, lElb: 28, lTwist: -80, lOut: 4 } }, // 2026-12-12 弓道の きほん：両こぶしを こしに（弓は 画面右の手＝左手、矢は 画面左の手＝右手）
   kyudo: { label: '弓をひく', j: { rRaise: 88, rElb: 4, rTwist: -10, rFwd: 14, lRaise: 14, lFwd: 68, lElb: 107, lTwist: -58, headYaw: 40, rOut: 14, lOut: 14 } }, // 2026-12-05：引く手を胸の前へ（前は肩の横で、ひいた弓の矢・つるが腕にかくれた）
   chudan: { label: 'かまえる（剣道）', j: { rRaise: 8, rFwd: 48, rElb: 62, rTwist: -45, lRaise: 8, lFwd: 42, lElb: 72, lTwist: -45, rLift: 12, lLift: -10, rKnee: 10, lKnee: 12 } },
   tsuki: { label: 'つき（空手）', j: { rRaise: 10, rFwd: 86, rElb: 0, rTwist: -80, lRaise: 18, lFwd: -15, lElb: 125, lTwist: -60, rLift: 22, rKnee: 25, lLift: -15, lKnee: 8, rOut: 12, lOut: 12 } },
@@ -1771,7 +1775,7 @@ const F3_POSES = {
 const F3_POSE_CATS = [['きほん', ['stand', 'walk', 'wave', 'banzai', 'out', 'hips', 'hipwave', 'guts', 'cheer', 'salute', 'clasp', 'behind', 'think', 'kneeup', 'bow', 'yell']],
   ['すわる', ['taiiku', 'girlsit', 'seiza', 'chairsit', 'agura']], // 2026-12-05
   ['うごき・スポーツ', ['run', 'kick', 'jump', 'pitch', 'batter', 'shoot', 'spike', 'receive', 'swing', 'golf', 'dive', 'skate', 'balance', 'catcher']],
-  ['武道・かくとう', ['shiko', 'shikiri', 'kyudo', 'chudan', 'tsuki', 'guard']], ['ごっこあそび', ['magic', 'ninja']], ['持ち物のポーズ（持ち物をえらぶと 自動で入ります）', ['lick', 'eat', 'netrun', 'kago', 'ukiwa', 'sing', 'hero', 'ready', 'spear', 'katana', 'shuriken']], ['がっき', ['blow', 'trombone', 'horn', 'tuba', 'sax', 'clarinet', 'flute', 'kenhamo', 'drum', 'drumkit', 'bassdrum', 'cymbal', 'tambourine', 'conduct']], ['遊具', ['unicycle', 'stilts', 'vault', 'bar', 'swing', 'climb']]];
+  ['武道・かくとう', ['shiko', 'shikiri', 'torikyu', 'kyudo', 'chudan', 'tsuki', 'guard']], ['ごっこあそび', ['magic', 'ninja']], ['持ち物のポーズ（持ち物をえらぶと 自動で入ります）', ['lick', 'eat', 'netrun', 'kago', 'ukiwa', 'sing', 'hero', 'ready', 'spear', 'katana', 'shuriken']], ['がっき', ['blow', 'trombone', 'horn', 'tuba', 'sax', 'clarinet', 'flute', 'kenhamo', 'drum', 'drumkit', 'bassdrum', 'cymbal', 'tambourine', 'conduct']], ['遊具', ['unicycle', 'stilts', 'vault', 'bar', 'swing', 'climb']]];
 // うらの絵（キャラのうしろ姿。2026-12-05 テスト）用の o：180°まわす・見下ろす角度を反対・左右反転・スタンプなし
 //   これで かいた絵は、表の絵と ぴったり同じ形（ためした：ちがう画素 0）で、向きは モデルの座標（表と同じ）。うらから見ると 左右が反対に見える
 //   （同じ角度にすると 上から見た絵になるが 形が少しちがう（8° で 約1.4%）。ためして ユーザーの希望で こちらに もどした 2026-12-05）
@@ -2001,6 +2005,8 @@ const F3_STAMPS = {
   // おんぷ（2026-12-05 大きく。前は 6×7・7×7 で 黒いふちに うまって つぶれていた。玉に 白いひかり）
   note: { name: 'おんぷ', c: 'black', art: ['...##...', '...###..', '...#.##.', '...#..##', '...#...#', '...#....', '.###....', '####....', '#o##....', '.##.....'] },
   notes: { name: 'おんぷ2', c: 'black', art: ['...#######', '...#######', '...#.....#', '...#.....#', '...#.....#', '.###...###', '####..####', '#o##..#o##', '.##....##.'] },
+  gclef: { name: 'ト音記号', c: 'black', art: ['...##..', '..#..#.', '..#.#..', '..##...', '.##....', '#.#....', '#.###..', '#.#.#..', '.###...', '..#....', '#.#....', '.##....'] }, // 2026-12-12
+  fclef: { name: 'ヘ音記号', c: 'black', art: ['.####....', '#....#..#', '##...#...', '##...#..#', '....#....', '..##.....', '##.......'] }, // 2026-12-12
   sparkle: { name: 'キラキラ', c: 'yellow', art: ['...#...', '...#...', '..###..', '###o###', '..###..', '...#...', '...#...'] },
   flower: { name: 'はな', c: 'pink', art: ['.##.##.', '#######', '.##y##.', '#######', '.##.##.'] },
   clover: { name: 'クローバー', c: 'green', art: ['.##.##.', '#######', '.#####.', '#######', '.##.##.', '....#..', '.....#.'] },
@@ -2087,6 +2093,8 @@ const f3Leaf = (cx, cy, s, ang) => { const t = ang * Math.PI / 180, k = s / 33, 
 // 太い線（点を むすぶ。はし・かどは まるく）→ パスの ならび
 const f3Line = (P, w) => { const out = []; for (let i = 0; i < P.length; i++) { out.push(f3E(P[i][0], P[i][1], w / 2, w / 2)); if (i) { const [ax, ay] = P[i - 1], [bx, by] = P[i], L = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / L * w / 2, ny = (bx - ax) / L * w / 2; out.push(f3Poly([[ax + nx, ay + ny], [bx + nx, by + ny], [bx - nx, by - ny], [ax - nx, ay - ny]])); } } return out; };
 const f3Curve = (fn, t0, t1, n) => Array.from({ length: n + 1 }, (_, i) => fn(t0 + (t1 - t0) * i / n));
+// 点を なめらかに つなぐ（Catmull-Rom。2026-12-12 ト音記号・ヘ音記号）
+const f3CR = (P, n = 6) => { const o = []; for (let i = 0; i < P.length - 1; i++) { const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)]; for (let k = 0; k < n; k++) { const t = k / n, t2 = t * t, t3 = t2 * t; o.push([0, 1].map(j => 0.5 * (2 * p1[j] + (p2[j] - p0[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (3 * p1[j] - p0[j] - 3 * p2[j] + p3[j]) * t3))); } } o.push(P[P.length - 1]); return o; };
 // その目の形（right＝画面の右の目）。ウインクは とじた目＝'winkC'（2026-12-06：どちらの目か えらべる）
 const f3EyeAt = (o, right) => { const t = o.eyes || 'normal', sd = o.eyeSide || 'both'; if (t === 'wink') return (sd === 'R') === right ? 'winkC' : 'normal'; if (t === 'gyu' && sd !== 'both') return (sd === 'R') === right ? 'gyu' : 'normal'; return t; };
 // 2026-12-07 道具：f3Pl = パスを s 倍・ang 度 まわして、もとの (cx, cy) を (ox, oy) へ（M・L・C・Z の パスだけ）
@@ -2129,6 +2137,8 @@ const F3_STAMP_VEC = {
   pun: { vb: [70, 50], line: 1, L: [['#', ...f3Line(f3Curve(t => [8 + 4.3 * t - 11 * Math.sin(t), 25 - 11 * Math.cos(t)], 0, 4 * Math.PI, 60), 4)]] },
   heart: { vb: [70, 60], L: [['#', F3_HEART_D], ['o', f3E(17, 15, 7, 5.5, -35)]] },
   star: { vb: [70, 80], L: [['#', f3Star(35, 44, 36, 15.5)], ['o', f3E(27, 41, 5.5, 5.5)]] },
+  gclef: { vb: [60, 100], line: 1, L: [['#', f3E(19, 87, 7, 7), ...f3Line(f3CR([[19, 87], [26, 94], [33, 87], [32, 70], [30, 50], [27, 30], [27, 15], [31, 6], [38, 5], [41, 12], [38, 22], [30, 32], [20, 42], [12, 54], [12, 66], [18, 75], [30, 78], [40, 73], [44, 63], [40, 54], [31, 51], [23, 55], [21, 63], [26, 68]]), 6)]] }, // 2026-12-12
+  fclef: { vb: [76, 70], line: 1, L: [['#', f3E(15, 24, 9, 9), ...f3Line(f3CR([[11, 20], [13, 11], [23, 5], [37, 4], [49, 10], [54, 22], [51, 36], [42, 48], [28, 58], [10, 66]]), 7), f3E(68, 18, 4.5, 4.5), f3E(68, 38, 4.5, 4.5)]] }, // 2026-12-12
   note: { vb: [80, 100], L: [['#', f3E(21, 80, 19, 14, -25), 'M31 80L31 4L40 4L40 80Z', 'M40 4C48 14 74 24 74 48C74 58 70 66 64 72C67 58 63 44 40 36Z'], ['o', f3E(14, 78, 5, 3.5, -25)]] },
   notes: { vb: [100, 90], L: [['#', f3E(18, 72, 17, 13, -25), f3E(78, 70, 17, 13, -25), 'M27 72L27 8L35 8L35 72Z', 'M87 70L87 2L95 2L95 70Z', 'M27 8L95 0L95 18L27 26Z'], ['o', f3E(11, 70, 4.5, 3.2, -25), f3E(71, 68, 4.5, 3.2, -25)]] },
   sparkle: { vb: [70, 70], L: [['#', 'M35 0C38 24 46 32 70 35C46 38 38 46 35 70C32 46 24 38 0 35C24 32 32 24 35 0Z'], ['o', f3E(35, 35, 6, 6)]] },
@@ -2551,7 +2561,7 @@ function F3Engine(canvas3d) {
       parts[skirt.pid].matte = true; // 2026-12-11：スカートの 布に つやの 反射を 出さない（アニメ版）
       const skG = new T3.Group(); skG.position.y = 3; spine.add(skG); rig.skirtG = skG; rig.skirtLen = skirt.len;
       // 広がりの はじまり（2026-12-06 skirtY）：0 は こし。下へ（－）は 上の所を まっすぐにして 下から広げる、上へ（＋）は こしより上から 広げる。すその 位置と 広さは かわらない
-      const skU = clamp(+(o.skirtY || 0), -skirt.len * 0.75, 8), skR0 = wR * 1.02, skR1 = wR + skirt.flare * clamp(+(o.skirtW ?? 100), 50, 300) / 100, skL = skirt.len + skU;
+      const skU = clamp(+(o.skirtY || 0), -skirt.len * 0.75, 15), skR0 = wR * 1.02, skR1 = wR + skirt.flare * clamp(+(o.skirtW ?? 100), 50, 300) / 100, skL = skirt.len + skU;
       const skRAt = y => y >= skU ? skR0 : skR0 + (skR1 - skR0) * (skU - y) / skL; // skG の中の 高さ y（0＝こし、－skirt.len＝すそ）での はんけい
       if (skU < 0) cyl(skG, skirt.pid, skR0, skR0, -skU, [0, skU / 2, 0], [1, 1, 0.85], [0, 0, 0], skirt.seg);
       cyl(skG, skirt.pid, skR0, skR1, skL, [0, skU - skL / 2, 0], [1, 1, 0.85], [0, 0, 0], skirt.seg);
@@ -2977,8 +2987,8 @@ function F3Engine(canvas3d) {
       const seat = box(cg, wood, Ws, 1.6, Ds, [0, 0, 0]);
       const legs = [], posts = [];
       for (const sx of [1, -1]) for (const sz of [1, -1]) { const m = box(cg, wood, 1.7, 1, 1.7, [0, 0, 0]); m.userData.cx = sx * (Ws / 2 - 1.1); m.userData.cz = sz * (Ds / 2 - 1.1); legs.push(m); }
-      for (const sx of [1, -1]) { const m = box(cg, wood, 1.7, 1, 1.7, [0, 0, 0]); m.userData.cx = sx * (Ws / 2 - 1.1); posts.push(m); }
-      const rail = box(cg, wood, Ws, 3.2, 1.3, [0, 0, 0]);
+      for (const sx of [1, -1]) { const m = box(cg, wood, 2.8, 1, 1.7, [0, 0, 0]); m.userData.cx = sx * (Ws / 2 - 1.4); posts.push(m); } // 2026-12-12：せもたれの 柱と よこ板を 太く（うしろから 見て 黒い スカートの 上でも 木の色が のこる。前は 線だけに なって 見えなかった）
+      const rail = box(cg, wood, Ws, 4.4, 1.3, [0, 0, 0]);
       rig.chair = { seat, legs, posts, rail, Ws, Ds, back, Hb, knee: shin + footH };
     }
     // スノボーの板：両足の下に1枚（足を広げると板の上で広がる）
@@ -3732,7 +3742,7 @@ function F3Engine(canvas3d) {
     net: 1.3, mushikago: 2, kendama: 2.2, mic: 2.2, trophy: 2, medal: 1.8,
     sword: 1.5, swordshield: 1.5, spear: 1.25, katana: 1.4, shuriken: 2.6, staff: 1.25, wand: 1.8, crystal: 2.3,
     bat: 1.5, racket: 1.8, golf: 1.4, pompom: 2, boxglove: 1.6, ribbon: 1.4, hoop: 1.3, shinai: 1.3, yumi: 1.1, foil: 1.4, baton: 2.4, flag: 1.3, skateboard: 1.8,
-    randoseru: 1, backpack: 1, swimring: 1, ...Object.fromEntries(F3_PLUSH.map(k => [k, 1.9])), ...Object.fromEntries(F3_TOYS.map(k => [k, 2.3])), // おもちゃは 大きめ（2026-12-07）
+    randoseru: 1, backpack: 1, schoolbag: 1, schoolbag2: 1, swimring: 1, ...Object.fromEntries(F3_PLUSH.map(k => [k, 1.9])), ...Object.fromEntries(F3_TOYS.map(k => [k, 2.3])), // おもちゃは 大きめ（2026-12-07）
     trumpet: 1.6, trombone: 1.35, sax: 1.35, clarinet: 1.3, flute: 1.1, piccolo: 1.3, recorder: 1.2, snare: 1.1, cymbals: 2.6, tambourine: 1.5, takuto: 1.4, // ホルン・チューバ・ユーフォニアム・けんハモは そのままの大きさで作る（口までの管を合わせるため）
   };
   // ---- 持ち物（画面右の手。グローブは左手、ポンポンなどは両手） ----
@@ -4053,6 +4063,14 @@ function F3Engine(canvas3d) {
       case 'shinai': { const g = sub(adj, [0, 0, 1], [-0.25, 0, -0.45]); cyl(g, ids.white, 1.0, 1.0, 6, [0, 0, 0]); cyl(g, ids.dark, 2.4, 2.4, 0.6, [0, 3.4, 0]); cyl(g, P2('cream'), 0.75, 0.95, 22, [0, 15, 0]); cyl(g, ids.white, 0.85, 0.85, 1.6, [0, 26.6, 0]); cyl(g, ids.dark, 0.2, 0.2, 22, [0, 15, 0.9]); break; } // 上へ（少し外・前にたおす）
       case 'yumi': {
         const bp = P2('choco');
+        if (iv === 2) { // 取弓の姿勢（2026-12-12）：弓は たてに（弓の 面は 前うしろ。はしは 前、下の はしは 体の まん中の 前へ）、矢は 画面左の手で こしから 前へ
+          const R = 48, bg = new T3.Group(); bg.rotation.set(0.15, Math.PI / 2, -0.36, 'ZXY'); bg.position.y = 4; /* 上の はしを 少し 前へ・下の はしは 床から 少し 上 */ adj.add(bg);
+          torus(bg, bp, R, 0.75, [3 - R, 7, 0], [1, 1, 1], [0, 0, -0.6], 1.2); cyl(bg, ids.white, 0.68, 0.68, 54, [R * Math.cos(0.6) + 3 - R, 7, 0]); cyl(bg, ids.red, 1.0, 1.0, 3.5, [2.6, 0, 0]);
+          const g2 = new T3.Group(); rig.lHand.add(g2); rig.itemAdj2 = g2; const ag = new T3.Group(); g2.add(ag); const AL = 46;
+          cyl(ag, ids.wood, 0.72, 0.72, AL, [0, AL / 2 - 7, 0]); cone(ag, ids.gray, 1.5, 4.2, [0, AL - 7 + 2.1, 0]); sph(ag, ids.itemP, [2.0, 4.2, 0.5], [0, -3.2, 0]);
+          const dir = V(0.42, -0.1, 0.9).normalize(), qd = new T3.Quaternion().setFromUnitVectors(V(0, 1, 0), dir); /* 体の 中で：まん中へ よりながら 前へ */
+          rig.itemPose = () => { const q = new T3.Quaternion(); g2.getWorldQuaternion(q); ag.quaternion.copy(q.invert().multiply(root.quaternion).multiply(qd)); };
+          break; }
         if (iv !== 1) { const R = 48; torus(adj, bp, R, 0.75, [3 - R, 7, 0], [1, 1, 1], [0, 0, -0.6], 1.2); cyl(adj, ids.white, 0.68, 0.68, 54, [R * Math.cos(0.6) + 3 - R, 7, 0]); cyl(adj, ids.red, 1.0, 1.0, 3.5, [2.6, 0, 0]); break; }
         // ひいている（2026-12-05）：弓を強くしならせ（弓の長さは ふつうと同じ 57.6）、つるを V字に引いて 矢をつがえる。
         //   つる・矢は ポーズのあと（applyPose → rig.itemPose）に、引く手（画面左の手）の所へ合わせる。手が弓の うしろ・とどく所に ない時は、きまった所まで引く
@@ -4248,6 +4266,45 @@ function F3Engine(canvas3d) {
           sweep(fix, bk, cs, 0.5, { ry: 0.25, nrm: () => V(0, 0, 1), seg: 8 }); box(fix, P(CG_COLORS.gray.ramp, { hl: true }), 1.6, 1.3, 0.5, [0, v, cs[4][2] + 0.3]);
         }
         break; }
+      case 'schoolbag': case 'schoolbag2': { // スクールバッグ（2026-12-12）：①は せなか（肩ベルト2本）か かたかけ（ななめがけ）、②は 肩に かける（持ち手2本）。かたかけは 画面左の こしの よこ
+        const { torsoH: H, tR, tD, rAt, fAt } = rig.torso, aR = rig.aR, fix = new T3.Group(); rig.spine.add(fix); rig.itemFix = fix;
+        const b2 = it === 'schoolbag2', onBack = !b2 && iv === 0, k = (+o.backItemK || 100) / 100, s = -1;
+        const sv = P(CG_COLORS.gray.ramp, { hl: true }), bk = P(['K3', 'K4', 'K5'], { hl: true }), W = b2 ? 18 : 14, Hb = b2 ? 12.5 : 13, D = b2 ? 4.8 : 4.4;
+        adj = rig.itemAdj = new T3.Group(); rig.spine.add(adj); // adj の原点は 本体の 上の まん中（大きさ調整は ここを 中心に）
+        const g = new T3.Group(); adj.add(g); // g：前の面が +z
+        ext(g, ids.itemP, rShape([[-W / 2, -Hb], [W / 2, -Hb], [W / 2, 0], [-W / 2, 0]], b2 ? 1.6 : 1.1), D, [0, 0, 0], [1, 1, 1], [0, 0, 0], 0.4);
+        if (!b2) { // ①：前の ふた・たての ベルト2本と 銀の バックル・下の 反射テープ・上の 持ち手
+          const fl = P(rig.ramps.item, { hl: true });
+          ext(g, fl, rShape([[-W / 2 - 0.2, -Hb * 0.56], [W / 2 + 0.2, -Hb * 0.56], [W / 2 + 0.2, 0.35], [-W / 2 - 0.2, 0.35]], 1.0), 0.5, [0, 0, D / 2 + 0.55], [1, 1, 1], [0, 0, 0], 0.15);
+          for (const x of [-W * 0.27, W * 0.27]) { box(g, bk, 1.5, Hb * 0.66, 0.35, [x, -Hb * 0.31, D / 2 + 1.0]); box(g, sv, 2.1, 1.5, 0.5, [x, -Hb * 0.5, D / 2 + 1.25]); }
+          box(g, P(CG_COLORS.gray.ramp, { deco: true }), W + 0.5, 1.0, 0.4, [0, -Hb * 0.8, D / 2 + 0.45]);
+          sweep(g, bk, [[-2.6, 0.2, 0], [-2.1, 2.1, 0], [2.1, 2.1, 0], [2.6, 0.2, 0]], 0.45, { seg: 8 });
+        } else { // ②：前の ポケット・持ち手の 根もと（灰色）
+          ext(g, P(rig.ramps.item, { hl: true }), rShape([[-W * 0.4, -Hb * 0.9], [W * 0.4, -Hb * 0.9], [W * 0.4, -Hb * 0.38], [-W * 0.4, -Hb * 0.38]], 1.2), 0.5, [0, 0, D / 2 + 0.55], [1, 1, 1], [0, 0, 0], 0.15);
+          for (const x of [-W * 0.3, W * 0.3]) for (const z of [1, -1]) box(g, sv, 1.6, 3.0, 0.35, [x, -1.1, z * (D / 2 + 0.6)]);
+        }
+        const nrmT = (t, c) => { const v = V(c.x, Math.max(0, c.y - (H - 0.5)) * 1.3, c.z / tD); return v.lengthSq() < 1e-6 ? V(0, 0, 1) : v.normalize(); };
+        if (onBack) { // せなか：ランドセルと 同じ 肩ベルト。前の面を うしろへ
+          const Hc = H - 3; g.rotation.y = Math.PI; adj.position.set(0, Hc, -(rAt(Hc - Hb / 2) * tD + D / 2 + 0.55));
+          for (const q of [1, -1]) strap(fix, bk, q, 1.05);
+        } else {
+          /* 2026-12-12：90° まわして 体の よこに くっつける（前の面が 外がわ。上の はしが こしの よこ。少し うしろ よりで 腕が 前を とおる） */
+          const top = 7, hipR = Math.max(rAt(Math.max(0, top - 2)), tR * 0.9) + 0.5, cx = s * (hipR + D * k / 2), cz = -W * k * 0.12, xi = cx, xo = cx, dz = (W / 2) * k * 0.6;
+          g.rotation.y = s * Math.PI / 2; adj.position.set(cx, top, cz);
+          if (b2) { // ②：持ち手が 肩の上で まじわる（前の 1本は 腕の 前を とおる）
+            const ax = s * (tR + aR * 0.35), ay = H - 1.5 + aR + 0.7, sy = H - 1.5;
+            const pts = [[xo, top + 0.3, cz + dz * 0.6], [s * (tR + aR * 1.3), (top + sy) / 2, aR + 0.9], [s * (tR + aR * 0.7), sy + aR * 0.6, aR * 0.85], [ax, ay, 0], [s * (tR + aR * 0.4), sy + aR * 0.6, -aR * 0.85], [s * (tR + aR * 0.2), (top + sy) / 2, -(aR + 0.9)], [xi, top + 0.3, cz - dz * 0.6]];
+            sweep(fix, sv, pts, 0.8, { ry: 0.3, seg: 8, n: 120, nrm: (t, c) => { const v = V(c.x - s * tR, Math.max(0, c.y - sy) * 1.2, c.z); return v.lengthSq() < 1e-6 ? V(0, 0, 1) : v.normalize(); } });
+          } else { // ①かたかけ：はんたいの 肩から 胸の前を ななめに とおって こしの バッグへ（うしろも 同じ）
+            const fz = (v, xx, of = 0.6) => tD * fAt(v) * Math.sqrt(Math.max(0.3, rAt(v) ** 2 - xx * xx)) + of, bz = (v, xx, of = 0.6) => -(tD * Math.sqrt(Math.max(0.3, rAt(v) ** 2 - xx * xx)) + of);
+            const x0 = -s * tR * 0.5, kk = Math.sqrt(Math.max(0.05, 1 - (x0 / (tR * 0.9)) ** 2)), ey = 3.2 * kk + 0.6, ezf = tR * 0.9 * tD * kk * fAt(H) + 0.6, ezb = tR * 0.9 * tD * kk + 0.6;
+            const fr = [], bkp = []; for (let i = 0; i <= 6; i++) { const u = i / 6, v = 6 + (H - 3 - 6) * u, x = s * tR * 0.82 * (1 - u) + x0 * u; fr.push([x, v, fz(v, x)]); bkp.push([x, v, bz(v, x)]); }
+            const arc = []; for (let a = 60; a >= -60; a -= 30) { const r = a * Math.PI / 180; arc.push([x0, H + ey * Math.cos(r), (a < 0 ? ezb : ezf) * Math.sin(r)]); }
+            const pts = [[xi, top + 0.3, cz + dz * 0.7], ...fr, ...arc, ...bkp.reverse(), [xi, top + 0.3, cz - dz * 0.7]];
+            sweep(fix, bk, pts, 0.9, { ry: 0.3, seg: 8, n: 160, nrm: nrmT });
+          }
+        }
+        break; }
     }
     rig.itemBase = rig.itemAdj.position.clone();
     if (rig.itemAdj2) rig.itemBase2 = rig.itemAdj2.position.clone();
@@ -4376,8 +4433,18 @@ function F3Engine(canvas3d) {
       for (const m of c.legs) { m.scale.y = lh; m.position.set(m.userData.cx, gy + lh / 2, zc + m.userData.cz); }
       const ph = c.Hb + 1.6;
       for (const m of c.posts) { m.scale.y = ph; m.position.set(m.userData.cx, top - 1.6 + ph / 2, zb); }
-      c.rail.position.set(0, top + c.Hb - 1.6, zb);
+      c.rail.position.set(0, top + c.Hb - 1.6, zb); c.zf = zb + 0.85;
       root.updateMatrixWorld(true);
+    }
+    if (rig.skirtG) { // 2026-12-12：いすに すわる時、スカートが せもたれの うしろへ つきぬけない（せもたれの 前の面で 平らに 切る）
+      const zf = rig.chair ? rig.chair.zf : null, M = new T3.Matrix4(), Mi = new T3.Matrix4(), v = new T3.Vector3();
+      rig.skirtG.traverse(m => {
+        if (!m.isMesh) return; const ud = m.userData;
+        if (!ud.skP0) { if (zf === null) return; m.geometry = G(m.geometry.clone()); ud.skP0 = m.geometry.attributes.position.array.slice(); }
+        const pa = m.geometry.attributes.position; pa.array.set(ud.skP0);
+        if (zf !== null) { M.copy(root.matrixWorld).invert().multiply(m.matrixWorld); Mi.copy(M).invert(); for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(M); if (v.z < zf) { v.z = zf; v.applyMatrix4(Mi); pa.setXYZ(i, v.x, v.y, v.z); } } }
+        pa.needsUpdate = true; m.geometry.computeBoundingBox(); m.geometry.computeBoundingSphere();
+      });
     }
     if (rig.play) { layoutPlay(); root.updateMatrixWorld(true); }
     if (rig.upright) { const q = new T3.Quaternion(); rig.upright.parent.getWorldQuaternion(q); rig.upright.quaternion.copy(q.invert().multiply(root.quaternion)); }
@@ -4650,6 +4717,7 @@ function F3Engine(canvas3d) {
 
   const EFF = { rHand: ['rRaise', 'rFwd', 'rElb', 'rTwist'], lHand: ['lRaise', 'lFwd', 'lElb', 'lTwist'], rFoot: ['rLift', 'rOut', 'rKnee'], lFoot: ['lLift', 'lOut', 'lKnee'] };
   const LIM = {}; for (const [, js] of F3_JOINTS) for (const [k, , lo, hi] of js) LIM[k] = [lo, hi];
+  Object.assign(LIM, { rRaise: [-40, 180], lRaise: [-40, 180], rFwd: [-90, 120], lFwd: [-90, 120], rTwist: [-90, 90], lTwist: [-90, 90] }); /* 2026-12-12 肩の スライダーは ひろげたが、ドラッグ（手を 動かす）は 前の はんいの まま（へんな 形に ならないように） */
   const effPos = name => { const v = new T3.Vector3(); (name === 'rFoot' ? rig.feet[0] : name === 'lFoot' ? rig.feet[1] : rig[name]).getWorldPosition(v); return v; };
   // 手足の今の位置（3D座標）
   function effector(o, name) { ensure(o); applyPose(o); return effPos(name); }
@@ -5622,17 +5690,22 @@ function pfFromOrderData(ord) {
 //   2) ③注文コード の「注文コード」をコピー（AF1- でも PF1- でも よい）
 //   3) 下の F3_TEMPLATES に { theme: 'テーマの名前', name: 'パターンの名前', code: 'コピーしたコード' } を1行ずつ足す
 //      → node pixel-figure/tools/build.js と node anime-figure/tools/build.js
-// ・使うのは 人物デザイン（キャラ・ポーズ・向き・アクセサリー）だけ。うらの文字・リングは、テンプレートをえらんでも変わらない
+// ・アニメ版は 名前・リング（うらの文字など）も テンプレートの 設定に なる（2026-12-12）。ドット版は 人物デザインだけ
 // ・テーマは、ここに書いた順にならぶ。同じテーマのパターンも、書いた順
 const F3_TEMPLATES = [
   // { theme: 'スポーツ', name: 'サッカー', code: 'AF1-....' },
-  { theme: '弓道', name: 'パターン①', code: 'AF1-bVHRbtswDPyXe2YB24lbm6_D1gIbsCENurVviq3YWmQrk-UGXpF_Hyglw7Dt7Y53JI7kG17BOcGB39DpsdUejM54C0KvTdcHcJ5nhL1q9FdwVSX4AK5qQtObEVwSph-z8hqcl4ReGZlydOOCxN4566S0s6o5XGpPzoLrOpGtO4Jv14k8mlaDM4Je9CRdpgOhUz81GHvvxoCoPUq0KsJ7dRSyimRrbAAXhMHNoRdXsZaoWh-ErK4kNhWEzqpp-h3Ru9MIQpBEOCxz6xK7Gkb1KmvtXAhu-Hsx5Qf3z7Ym6AGMZR7MhT0pH88u-H9uiZmtE_4GvikTfI5xBb2AiyzBjRgu5c1LHLuok9QKwtFNcjQQvsuHe63aZxHLiiL5YkLTxwf6jTLirVcE_-HUyqEIfnsyUwDf5AXBv7c7cLki2D_MNpqrNcFezbd3BBvNlcz4ZPZxBMF_nuUzUvw4ag2WriTnNcEmOSPYJOd35zNhJ9GbXnkFDn7W5_Mv' }, // 2026-12-06 テスト
-  { theme: '弓道', name: 'パターン②（男）', code: 'AF1-bVLLbtswEPyXOa8BPaxE2mvRB9ACCRIjjXOjbdpiTYkORUVQA_97sWQcBG1vM7vDwc4uX_ECzgkO_IpWm0MbwHmeEfZqq3-C6zrBb-C6IWxb04MrwvA8Kq_BeUVolfGfnHUejI1V2yNS7cFZcNMksnIn8NUykXuz0-CMoGc9gGFNr0HYeDcJdUfnDQidG0MLRu98pywIB_Vbg7H3rg-Ir-9l3DrCr-okpIxkZWwAF8lTRFmZ8Bq8KN6spV4sJZXWRyHlhUSvgnCwahjes3k39SAEiYLjPO5cYg_Kxy0Gd7poe_UySyIXguv-Xo7ynftnYyboDox57Mwbu9gK_p86xlom_AheVAmu4-SCnsBFluDdY8od8VO0ndUEXsjyTm6QtYLwK_0DtVtLs6opklsTtm08u79TRrRNSfBfpp3sjOBXkxmCmBUE_9luwFVJsB_ENorrJcFexFfXBBvFtXj8MPtoQfA3o9xOit97rcHyKrXzhmBTOyPY1M6vz2fCRkb3LoCbTK6ovAIHP-rz-Q8' }, // 2026-12-11
-  { theme: '女の子', name: 'パターン①', code: 'AF1-XVHbrtowEPyXeV4kHAIh-1ZVvUg9UquCenk0xIe4GDt1nEboiH-v1gkH6Tx5Z2Znb37BP7AiBPALTsY3JoJxstGB8KyP5ie4LqbwM7iuCcfWevBmS-j_DjoasKoIrbbi7IK_YkLvgwtCHdtwDDP3IzjwdjmBfejAZTmBnW0M-K5o636BF0o98A6sluUDP4E3S0Ky5t7o4AYDQt_Zs9mBq4JgrqYHw-sYwwjCJQyplQWj9chyLqty-El34Lqcs7JQybrGnAWU9QxyniIkmR8u-BMyeMwRfCOTHEJK4SJX0T71r8TbeduQh5R3hveM0XqTL5fuTDQNCDaZS27tnO1CNzNvD37VI3hVELrQGzBA-CPf3Brd_BZtUci9jW6-2XRswWo1wb11CbwhxO_ailVtakL8ODbgRbkixP1o-yQFhP_gDjnb5QRVE9ysFwSX1fWaEJ_scwJvJfw6JHCpCPGLN9JgtZRuQWpWW0J858_gak1wk6uS-pNLotklA7uHy82u241wkE2jSPVS_k1HDU5xMLfbfw' }, // 2026-12-06
-  { theme: '男の子', name: 'パターン①', code: 'AF1-XZHNbsIwEITfZc6LhCkpZK9Vf6RyqApS26MDW5Ji4tRxQIB492qTtKCevDP-vDu2T9iBDcGDT_i0S3kDpzfUlk_gNCXU340NAjYTQm6LAMauzn2IIGS2XNdgHIv10a7RAXfeeaUyZ5eb3lv4CjzqOyxs4d7BA2Mueg6eXskZ-HZIiIVcujUCghxEB7qi7NUcbDSaHOTRVuB0TMiC33_oAMLWNzFXJkkJy1xk04pRL9ojhhA1H5wv9RLRV5epvlzppMzH6LdgVLaM9Z_xL12d-zaerr38JfZd4tzGXyfICoSD3YMH4ymh8rWAAcKX_oYTW4LNiJCLXX0oZsadeCniMgenhK9mqw9LCK-20ONmSAgP-5X2TAjh3mXgyZDgrgDXAklCcO3-VMlZ8RnBg5HWz6UI-EaBzp5o2blpcj4TMo0YfASnQ31LGyw4hkbO5x8' }, // 2026-12-06
-  { theme: '幼稚園', name: 'パターン①', code: 'AF1-XZDBTsMwEET_Zc5bKWkbUPeKQHAFJM52siWmjreynUZRlX9HaVNA3Hae3-xKPuMELgkKPqMV99lm8P2GYMX7EVwR9qaWD_BuGZ_BZbEh1K0L81gQWuMiGHlwwfYBBBklgZE65-Ua38C7NUH7LPFBvc5-HcV0IGQ9gtFESemaboJGEz7nBVZz1u6Gre9naOpaQr7BYE4jCKnVy2mrmtOSf3samrnZmp9alAYEl6UDY-91kLjkf9esqQ8vVy2a0GiS2P_BN_vowgGE0Qzgcks4ahIwQPiafzi-GjeDsioI8WlowKvNmhDfB5cyuLwjxEdvwVuCX-RtRfCLsNoVBH8xyrKaJoK97NUMnp_q1kQDzrGXafoG' }, // 2026-12-10
-  { theme: '画家', name: 'パターン①', code: 'AF1-NY_NboNADITfZc6uBG2IGl-rvkBbqecFXNhkg9HigKKId69MkuPMfOOfG2ZwSVDwDZ0MrWQwupgTCH-hkV_woSLoxbbkGJqTGAimIxi9ahvlLj80qSN10qF1r1YzPYORdOimU8ze64M5I1ke6lnL0oIQTbwxytDEdAe-we87wjUs4NeCIElmcEEYdRK_IY5LmH3h0Z_IXyG6X-4qQv5Z4mTgl31ByJ-pBr8VhPRgHElP5ODBhpRlta6EehunBvao6UMOYMsXWdd_' }, // 2026-12-10
-  { theme: '消防', name: 'パターン①', code: 'AF1-ZVLLbtswEPyXOW8AS37Jey3a5hQUsdHAR0qmLdaUVl1REdLA_x5QtH2obzOzw33yE-_gjCDgT9TWneoAzrIZ4Wgq-wYuigSfwcWGUNWuBS8J_d_BqAVnS0JtnH4TLwpG6U11RtJ-iwdvNonspAOvFols3cGCZ4RSZezBkLOoA6GRIdRgtKKN8SCczD8LxlGlDSDYD7uNDRYT_Gm6SOYT2TkfwHnKGU2zecJ78FN-TR31fBHnsPYcyfxGplw54eRN39-nURlbEEJsHkentjFXfrOImvZkQSglBGnA6Ewb-rvw_2JMVdk23FS1h6hpIw8b7Guxj1sNYFSmS_gWHmsXYgsu2Id6Q-tehruq0tv0dgterycUTztdMezBBeHDjOCnbE3oopsBwp_0P8xhH4NzmvAvF6o6Lpqgr8ZFb7ZYEfTHeIgZcoLuRtcHcBHl774ELzOCv7pXBD-JxeVCKGMNlQDezOJRjBpw0MFeLl8' }, // 2026-12-11
+  // 2026-12-12：アニメ版の 登録画面（お店の パソコン）の 一覧を そのまま 反映
+  { theme: '女の子', name: 'パターン①', code: 'AF1-XVHbrtowEPyXeV4kHAIh-1ZVvUg9UquCenk0xIe4GDt1nEboiH-v1gkH6Tx5Z2Znb37BP7AiBPALTsY3JoJxstGB8KyP5ie4LqbwM7iuCcfWevBmS-j_DjoasKoIrbbi7IK_YkLvgwtCHdtwDDP3IzjwdjmBfejAZTmBnW0M-K5o636BF0o98A6sluUDP4E3S0Ky5t7o4AYDQt_Zs9mBq4JgrqYHw-sYwwjCJQyplQWj9chyLqty-El34Lqcs7JQybrGnAWU9QxyniIkmR8u-BMyeMwRfCOTHEJK4SJX0T71r8TbeduQh5R3hveM0XqTL5fuTDQNCDaZS27tnO1CNzNvD37VI3hVELrQGzBA-CPf3Brd_BZtUci9jW6-2XRswWo1wb11CbwhxO_ailVtakL8ODbgRbkixP1o-yQFhP_gDjnb5QRVE9ysFwSX1fWaEJ_scwJvJfw6JHCpCPGLN9JgtZRuQWpWW0J858_gak1wk6uS-pNLotklA7uHy82u241wkE2jSPVS_k1HDU5xMLfbfw' },
+  { theme: '女の子', name: 'パターン②', code: 'AF1-XVHLbtswEPyXOa8Ly7ISeK9FixY9FEgL9HEjpbXFmiYNkrKiBj6kh_xAP9E_0tKSmqC3mdmZWYL7gBO4IHjwA1oxuzaBb0uCFmsHcEXYqlq-gDcTfAculiWhbo3LcElolQlgpN443TkQtHK7CEY8mv0AggxypQdjZaSfwJsVwXdJwmtvfc7XQdQBhOSPYDRBYhzZbPBBuV0u0D4lf5hlbbssqroWl2bRqVPeHFt_Xa29T3Hizznvmpxs1b9YkAYEk-QAxtb6XsLE_9umVb1_P9qCco2PEroX8uw-Grd_IX8A396MfXdfweUEvz3D7-BFsSYMqgcXFUGsnMCLFeHoo4ABwo98rXCnTBaK9YoQ3vYNeFGWhPC5NzGBF1VFsJNpnfE82CwJ9o3V4KKozoTeNLnnTNC5OMl9-nuOy6-ny-PT5fF3_jbzU8A3ryrCfX7gijDkoizUrQoKnEIndM1-dDOL12Jsg3cJhJOENI_0NoiM5Hz-Aw' },
+  { theme: '男の子', name: 'パターン①', code: 'AF1-XZHNbsIwEITfZc6LhCkpZK9Vf6RyqApS26MDW5Ji4tRxQIB492qTtKCevDP-vDu2T9iBDcGDT_i0S3kDpzfUlk_gNCXU340NAjYTQm6LAMauzn2IIGS2XNdgHIv10a7RAXfeeaUyZ5eb3lv4CjzqOyxs4d7BA2Mueg6eXskZ-HZIiIVcujUCghxEB7qi7NUcbDSaHOTRVuB0TMiC33_oAMLWNzFXJkkJy1xk04pRL9ojhhA1H5wv9RLRV5epvlzppMzH6LdgVLaM9Z_xL12d-zaerr38JfZd4tzGXyfICoSD3YMH4ymh8rWAAcKX_oYTW4LNiJCLXX0oZsadeCniMgenhK9mqw9LCK-20ONmSAgP-5X2TAjh3mXgyZDgrgDXAklCcO3-VMlZ8RnBg5HWz6UI-EaBzp5o2blpcj4TMo0YfASnQ31LGyw4hkbO5x8' },
+  { theme: '画家', name: 'パターン①', code: 'AF1-NY_NboNADITfZc6uBG2IGl-rvkBbqecFXNhkg9HigKKId69MkuPMfOOfG2ZwSVDwDZ0MrWQwupgTCH-hkV_woSLoxbbkGJqTGAimIxi9ahvlLj80qSN10qF1r1YzPYORdOimU8ze64M5I1ke6lnL0oIQTbwxytDEdAe-we87wjUs4NeCIElmcEEYdRK_IY5LmH3h0Z_IXyG6X-4qQv5Z4mTgl31ByJ-pBr8VhPRgHElP5ODBhpRlta6EehunBvao6UMOYMsXWdd_' },
+  { theme: '幼稚園', name: 'パターン②', code: 'AF1-ZVPJbtswEP2Xd6YLyfE616IbmqJFYjR1bpQ8kdjQpErRUZTAh_bQW78yP1KMljhoT5o382bhm9Ej7kCpggc9omC34wBCYYKFQsmmKCNotVbI_K69AqXpUiFja1vQWaKgw34DWi866xyUJgsFy8VGqInCjc75CrQ-U8hL40DpPFGofxx0YJAUK7WRlpV3LRQy7YoahAdTPOgCffi1t144mdX57eDbaGO_gSZnyxPegtLpCV6CVukJnoMWiUI0fKp3YChwy9Jyr8MBCnt_iCUIzoe9FhUK_cAg3ATvYs--HHTglt_pCrSeKWTBN1uZpzc3xkZhDfUkY74WDZhvOzAdQFcgVYi-AsF6J4-OvjrN6N1Opsx8jH4vSmkX62fHyKuME2nq0nePke8AR0ZjHHfiRRDYZb4H_4RNZGly2GeBrdWD56sO3ZSZzm8_9Awxq34fo_d55uAb98L_UZSYK-S6EvPVvF_KJ67LMcXKpY15ua42fB__X3t8D1otOmsL6srEC7mC6bS35QL6-MV1N7AM3zNmA9i-BNegSbpKFFrdgOYzBbZ8B1oqVL6WtUPhu_wbJevdVkgTOXtBX0zMS9BCIVxoI-TJSiG8bXZ9pbBpTB1BMwU7EGZzBTu4J-tEwb6xWSfOUaExO_kljgqZNIx8L4t6-vX76ecfWaWRM5yJePegyVKMVsZfyiXpoEExHFh1iZ_diOqu6vP13nGIYyi7Ccw9OB7_Ag' },
+  { theme: '消防', name: 'パターン②（消防士）', code: 'AF1-XZLLjtowFIbf5V8fKgwDJGfX6VVq1VYwasvSCYa4JDF1HDJ0xGJmMc_S9-JFqpNLkWZlf-di_z6_H3AEK4IDPyAzdpcFsBqPCVudmh_geNptP4LjmFD9rrU3YLUgJLrcVWCUutSFASHT1n93OTiKOnhdhBV43tOdO4Anix60zX-CR9PZldfduQPegkez6ZVX4Ehd8XN3T7DmjcudByPJa5Fx0D7I0ZNxt38LjiOCOZmV3RgwliAk3jUi3u2dtyDs9B9Jbb0rA7pisBI55mQ-6AM4vum61uCRIhSuDpnUzGJCmhmzb2HSQ9uiCEEeja31ptAlWh7kOq_LnQhOXAiuAOOgy1D9D7x4VpU5I4pl7fFaodN9a0DoL-tgyO-8PoFQl_ZLXbxsqkt7q9P9J7B61ZoRljI9FRFOugFPCCY3R_CCcHCVTAmEX92H0Zu11IzEJqM332xIs7bFL7WVWjUbE_z7ZiOGKIK_a2wVwHMJv8sTsFic99VzQt4GozOhad1SZ0IilwVzL6-7PD1fHp8vj39lBlZMuxHZ9-CYcBLhU-E0016Dg68Nta1fy4Gq7hcMVh-ND0Mq2XpjOjif_wE' },
+  { theme: 'スポーツ', name: 'サッカー①', code: 'AF1-XVLLbtswEPyXOa8LS4lja29t0QeQoCnioGlQ9EDJtMWYFl2Siu0EPqSHfEv_Kz9SLCXXRU7k7M7OPh9xD84IDvyIWptFHcHZcEiYq0rfgIuT7vsZXBSE8KtVXoOzMaFWxoMR1s5HEErVLAIYD2bxoBbo_O-ddUIqraqWve2bs-BJL_B2Fafgcd6ha7cG573rWhn7HTzIsiOegif_wQvw2ZAQjT4majUIeqellpmLHZiamQbjSur0biM-t3TegLBQD-IKwui44Ez60zv9Sa3BxWkXdCu1EFaujbVwRgWhqrVeJpD3IIVkhCitILiq0h4JHkt0TcpVuhjdCoy1amL4Z3jVSqhd6kXeHh4YG9PoNNR4sHg9A8FELbKlshaEtjFf2tXrTbSNeaeq5Tk4ezPqQmQRp4QQ1WodwD8eEdN-dRKtjiVtweMRYQceZ4QgEoI9eJAX-5-EndqABydDgrb6HjwirF2QMYNwJ7dmtWrAmexdq9mt8IUu4KuJVS2zHhLu2pVcBMFfKSMCufw_bmbgwVlB8NcbE2IauP9gS_DZmGB7rgjaxB1PCLanDrKCYBN5JEVfmLlYc_mfN1riRgTbmeVM7WUrGUSi808me8ImXVS2J5TST9RbGdbL7-eXp-eXpz-yKSOHdSrT3UraPE0svVWtvAJH32pKoZfNAYXuUufeNXK799rHg6uce0kvYL__Cw' },
+  { theme: 'スポーツ', name: 'サッカー②', code: 'AF1-XVLLbtswEPyXOdNF5PilvSV9I0FT1EHboOiBltcWY1pUKcqOGviQHvID_cT8SLGkHQc9SbM7uzu7nHtsQJmCA91jydWcPQhL4y0USjbLMoCykxOFhS74Gyg_Tb8fQHmu0PxqtWdQNlYotZHi2lUdFGa6WjYgVLrSa0ZKf3UWNJkkcLYOU9Boj65dDerv25wVBQiFNfW-8Fob-x3UOx0e8c1xrMBzUG94esRT0CQ7wss0OBh-7awToTPbiq5a-yCt-yfp_w0onyhwxyK_WRsrLO54auYMwhdZzrutZN3KeQOFpf4tqUYYiQvKRBx3_F7XoHyQim5AvUxh7dpQCmeYKxQl8yqC_h7EkkwhyE3QuKJgjwiP2l0VZ81cCG4tZ9dVaJ4D_-3YlC5tU7oDPDC2pkqvEw4Rz3MomMDSdqat3aPnnmyWcbQuVh9fxCu96V6EL9LWbWU-tS_06GKFGD3XxeoClL0apvZT0Hig0AS9rhvQj3sEUVxzlFMcl7kDjYcKHWicKTTSQrCXN8x3PxU6vQX1BkMFtrwBjRVq18gDQeFWnG5ZV6CsLx7X8xvhD7IEPptQlOI0hdt2LZ5U8F-0kfq-_L_bzkG9Ua7gr7emCfGl_Fs7A43GCnbPzUYKNnLFdnZPHeQKNnJjr0uzCCJb5F9UzCAxuE3hiXS7amWAdEj5yWSnsI1OzHYKM9km8J2c6unP49PD49PDX3lhI4YcyG3vxHL9eK_4LUrtNSj4llUsvaoOqEkOX3hXBShs2IdDarbwMl7AbvcP' },
+  { theme: 'スポーツ', name: '弓道①', code: 'AF1-bVHRbtswDPyXe2YB24lbm6_D1gIbsCENurVviq3YWmQrk-UGXpF_Hyglw7Dt7Y53JI7kG17BOcGB39DpsdUejM54C0KvTdcHcJ5nhL1q9FdwVSX4AK5qQtObEVwSph-z8hqcl4ReGZlydOOCxN4566S0s6o5XGpPzoLrOpGtO4Jv14k8mlaDM4Je9CRdpgOhUz81GHvvxoCoPUq0KsJ7dRSyimRrbAAXhMHNoRdXsZaoWh-ErK4kNhWEzqpp-h3Ru9MIQpBEOCxz6xK7Gkb1KmvtXAhu-Hsx5Qf3z7Ym6AGMZR7MhT0pH88u-H9uiZmtE_4GvikTfI5xBb2AiyzBjRgu5c1LHLuok9QKwtFNcjQQvsuHe63aZxHLiiL5YkLTxwf6jTLirVcE_-HUyqEIfnsyUwDf5AXBv7c7cLki2D_MNpqrNcFezbd3BBvNlcz4ZPZxBMF_nuUzUvw4ag2WriTnNcEmOSPYJOd35zNhJ9GbXnkFDn7W5_Mv' },
+  { theme: 'スポーツ', name: '弓道②', code: 'AF1-bVLLbtswEPyXOa8BPaxE2mvRB9ACCRIjjXOjbdpiTYkORUVQA_97sWQcBG1vM7vDwc4uX_ECzgkO_IpWm0MbwHmeEfZqq3-C6zrBb-C6IWxb04MrwvA8Kq_BeUVolfGfnHUejI1V2yNS7cFZcNMksnIn8NUykXuz0-CMoGc9gGFNr0HYeDcJdUfnDQidG0MLRu98pywIB_Vbg7H3rg-Ir-9l3DrCr-okpIxkZWwAF8lTRFmZ8Bq8KN6spV4sJZXWRyHlhUSvgnCwahjes3k39SAEiYLjPO5cYg_Kxy0Gd7poe_UySyIXguv-Xo7ynftnYyboDox57Mwbu9gK_p86xlom_AheVAmu4-SCnsBFluDdY8od8VO0ndUEXsjyTm6QtYLwK_0DtVtLs6opklsTtm08u79TRrRNSfBfpp3sjOBXkxmCmBUE_9luwFVJsB_ENorrJcFexFfXBBvFtXj8MPtoQfA3o9xOit97rcHyKrXzhmBTOyPY1M6vz2fCRkb3LoCbTK6ovAIHP-rz-Q8' },
+  { theme: 'スポーツ', name: '野球①', code: 'AF1-ZVNNU9swEP0v76x0IpMEe28t08IMTOlAhpbeZEfEahQrlWVCYHKAA7-l_4s_0lnJCZ305H27b1dvP_yEe5AUcKAn1NrM6wCSw6GA8ssLkBwNBe5Upb-DiqNknoGKQqD93SmvQfJYoFbGg9CunA8QKFUzb0F4NPNHNUeKnzjrmFRaVS16342zoLwv8HEZrkHHWUJTtwJlfWiqjP0BGkj5jq9B-T_wAjQZCgSj3x_qNAT0RrOWmQsJXJuZBuGKdXq35phbOG8gMFePHGqZkbggyf3pjT5VK1AxSkm3rEVg6bpQM2dcCFS11osIsh7EFCkQuBWUqtWlshbRcaM8KIvmTu-6NoHfLV0IbgnCSjWh3TsOaaqqdBMOp9rWLrbL3x7uE02j49wDCLW2Sx0SPKxsgl5GwRzvGvO1YyghUKnVVD9w_mlC57GJxDmU0jXmpOY2I7lrzCdVLc5B8sN4X-n_owhnoLyI1m0sXqtwFXc_TsoYyGzSA97EHvxk2vFIYKPWoEJAW30fjZVrebMQ-JUuXc1umTOYjEVE30yoatBEwF8pw2SZDwX8l_UMNMjZP12bNoAKdn-2JYhfsj376EjARjI7e-ogzwVs5HJL_rLjvysT8OeN5ifGAnbvtDvnVmAdj1RuBUrWG9LQ315e355f357_8GYN3-qIZ_kAGhRsbLj_LI63Vl6Bgu-0iNmXzQ616f7vvGt4v_fah12ovPOsgMF2-xc' },
 ];
 
 // 注文コード → キャラ（o）。読めないコードは null
@@ -6901,7 +6974,7 @@ function clampElev(v) { return Math.max(ELEV_MIN, Math.min(ELEV_MAX, Math.round(
 // pixel-figure の maker3d.js をもとにした版：3D人形・ポーズ・ドラッグ・スライダーは同じ。絵は afengine.js のアニメぬり（400×600）
 const $ = s => document.querySelector(s);
 const eng = afEngine($('#c3d'));
-const state = { o: JSON.parse(JSON.stringify(F3_DEFAULT)), tab: F3_TEMPLATES.length ? 'tpl' : 'face', drag: 'rot', step: 1, back: { ...PF_BACK_DEFAULT, rot: 0, chara: true, bfree: true } }; // うらの絵は はじめから「キャラのうしろ姿」（2026-12-06）。うらの名前は はじめから 90°（よこのままだと入らないことが多い。2026-12-05）。注文コードの基準 PF_BACK_DEFAULT は 0° のまま＝前のコードはそのまま読める
+const state = { o: JSON.parse(JSON.stringify(F3_DEFAULT)), tab: F3_TEMPLATES.length ? 'tpl' : 'face', drag: 'rot', step: 1, back: { ...PF_BACK_DEFAULT, rot: 0, chara: true, side: 'front', y: -20, bfree: true } }; /* 2026-12-12 文字を 入れる所は はじめ 表（足もと） */ // うらの絵は はじめから「キャラのうしろ姿」（2026-12-06）。うらの名前は はじめから 90°（よこのままだと入らないことが多い。2026-12-05）。注文コードの基準 PF_BACK_DEFAULT は 0° のまま＝前のコードはそのまま読める
 // 制作の流れ
 const STEPS = [[1, '人物デザイン'], [2, '名前・リング'], [3, '注文コード']];
 // [キー, 種類, 見出し]  種類: opt(全身) / head(頭) / face(顔) / text / slider / skin / eye / color
@@ -6997,20 +7070,20 @@ function drawPic(force) {
     state.pic = r.img; state.removed = null;
     picT = setTimeout(() => { if (state.dragging) return; drawPic(true); stampOverlay(); if (state.step > 1) { drawFront(); drawBack(); showSize(); prodLater(); } }, 200);
   } else { const cl = afClean(r.img, AF_W, AF_H, r.meta.minPx); state.pic = cl.img; state.removed = cl.removed; state.removedN = cl.count; }
-  paintView();
+  paintView(quick);
   if (!quick && state.step === 1) { clearTimeout(backT); backT = setTimeout(paintBackView, 250); } // うらの絵は 少し あとで（表を 先に出す。2026-12-06 かるく）
 }
 // 出来上がりアニメ絵(裏)（2026-12-05）：うらの絵と同じ うしろ姿を、うらから見た向きで
 const backTmp = document.createElement('canvas');
 function paintBackView() {
   const cv = $('#viewBack'); if (!cv) return;
-  afDraw(backImg(), AF_W, AF_H, backTmp);
+  const bp = backPaint(); afDraw(bp ? afBackWithText(backImg(), bp) : backImg(), AF_W, AF_H, backTmp); /* うらの 名前も（2026-12-12） */
   const x = cv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, cv.width, cv.height); x.setTransform(-1, 0, 0, 1, cv.width, 0); x.drawImage(backTmp, 0, 0, cv.width, cv.height); x.setTransform(1, 0, 0, 1, 0, 0);
 }
 // 表示：ふつうは印刷できる形。「消える所を見る」のときは元の絵に赤で
-function paintView() {
+function paintView(quick) {
   const cv = $('#view'), show = state.showRemoved && state.removed;
-  afDraw(show ? state.raw : state.pic, AF_W, AF_H, cv);
+  afDraw(show ? state.raw : quick ? state.pic : frontPic(), AF_W, AF_H, cv); /* 表の 名前も（2026-12-12。ドラッグ中は 名前なしで かるく） */
   if (show) { const x = cv.getContext('2d'), d = x.getImageData(0, 0, AF_W, AF_H); for (let q = 0; q < AF_W * AF_H; q++) if (state.removed[q]) { d.data[q * 4] = 255; d.data[q * 4 + 1] = 0; d.data[q * 4 + 2] = 40; d.data[q * 4 + 3] = 255; } x.putImageData(d, 0, 0); }
   const n = $('#printNote');
   // ドラッグ中（細かい所の整理をあとでするとき）は前の文を残す（消すと下の行がガタガタ動くので）
@@ -7096,7 +7169,7 @@ function frontPic() {
   const b = state.back; if (!(afFrontOn(b) || afBackFreeOn(b)) || !state.pic) return state.pic;
   const key = ftKey();
   if (ftCache.key === key) return ftCache.img;
-  if (ftWant !== key) { ftWant = key; afTextPics(state.pic, b).then(r => { if (ftWant !== key) return; ftCache = { key, img: r.img, bp: r.bp }; if (state.step > 1) { drawFront(); drawBack(); showSize(); prodLater(); } }, e => console.error(e)); }
+  if (ftWant !== key) { ftWant = key; afTextPics(state.pic, b).then(r => { if (ftWant !== key) return; ftCache = { key, img: r.img, bp: r.bp }; if (state.step > 1) { drawFront(); drawBack(); showSize(); prodLater(); } else { paintView(); paintBackView(); } }, e => console.error(e)); }
   return state.pic;
 }
 function bodyGeom() {
@@ -7130,7 +7203,8 @@ function drawBack() {
 }
 // 文字を 表・うらの絵の 上で ドラッグして 動かす（2026-12-11）。入れた 側の 絵だけ。右・上が＋（うらは うらから 見た 向き＝画面の まま）
 const textDragSide = cv => { const b = state.back; if (state.step !== 2 || !b.textOn || !String(b.text || '').trim()) return false; return cv.id === (b.side === 'front' ? 'front' : 'back'); };
-function textDragLook() { for (const id of ['#front', '#back']) { const cv = $(id); if (!cv) continue; const on = textDragSide(cv); cv.style.cursor = on ? 'move' : ''; cv.style.touchAction = on ? 'none' : ''; cv.title = on ? 'ドラッグで 文字を 動かせます' : ''; } }
+function textDragLook() { for (const id of ['#front', '#back']) { const cv = $(id); if (!cv) continue; const on = textDragSide(cv); cv.style.cursor = on ? 'move' : ''; cv.style.touchAction = on ? 'none' : ''; cv.title = on ? 'ドラッグで 文字を 動かせます' : '';
+  const fr = cv.closest('.frame'); if (!fr) continue; fr.classList.toggle('textlive', on); let tb = fr.querySelector('.texttouch'); if (!tb) { tb = document.createElement('span'); tb.className = 'touch texttouch'; tb.textContent = '✋ 文字を ドラッグで 動かせます'; fr.appendChild(tb); } tb.style.display = on ? '' : 'none'; } } /* 2026-12-12 画面で 動かせる ことを めだたせる */
 let tdrag = null, tdragRaf = 0;
 document.addEventListener('pointerdown', e => {
   const cv = e.target; if (!cv || (cv.id !== 'front' && cv.id !== 'back') || !textDragSide(cv)) return;
@@ -7239,7 +7313,7 @@ function panelBack() {
   return `<div class="grp"><h3>文字</h3><div class="btns" style="justify-content:flex-start">${bb('textOn', '1', 'あり', on)}${bb('textOn', '0', 'なし', !on)}</div></div>` + (!on ? '' : `
     <div class="grp"><h3>文字を 入れる 所</h3><div class="btns" style="justify-content:flex-start">${bb('side', 'front', '表', fr)}${bb('side', 'back', '裏', !fr)}</div>
       <p class="note">${fl ? (fr ? '表' : '裏') + 'は キャラの そとにも 文字を 置けます。はなれた所に 置いても、白いふちを のばして 体と つなげます。' + (fr ? '' : '（はみ出した 所は、表からは 白く 見えます）') : '裏は キャラの 形の 中に 文字を 入れます。'}</p></div>
-    <div class="grp"><h3>${fr ? '表' : 'うら'}に入れる文字</h3><input type="text" id="backText" maxlength="20" placeholder="例：ゆうと" style="font-size:18px;width:100%;box-sizing:border-box;padding:6px 10px" value="${b.text.replace(/\n/g, ' ').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}">
+    ${String(b.text || '').trim() ? `<div class="htip dragtip">👆 文字は、上の <b>${fr ? '表' : 'うら'}の 絵の 上で ドラッグ</b>して 好きな 所へ 動かせます。</div>` : ''}<div class="grp"><h3>${fr ? '表' : 'うら'}に入れる文字</h3><input type="text" id="backText" maxlength="20" placeholder="例：ゆうと" style="font-size:18px;width:100%;box-sizing:border-box;padding:6px 10px" value="${b.text.replace(/\n/g, ' ').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}">
 </div>${fl ? `<div class="grp"><h3>書きかた</h3><div class="btns" style="justify-content:flex-start">${bb('vert', '0', '横書き', !b.vert)}${bb('vert', '1', '縦書き', !!b.vert)}</div></div>` : ''}
     <div class="grp"><h3>書体</h3><div class="btns" style="justify-content:flex-start">` +
       Object.entries(PF_BACK_FONTS).map(([k, f]) => `<button class="fontbtn ${b.font === k ? 'on' : ''}" data-back="font" data-val="${k}" title="${f.name}" style='font:${f.css.replace('{px}', '18')}'>${/^cursive/.test(k) ? 'Yuto' : 'ゆうと'}</button>`).join('') +
@@ -7355,7 +7429,7 @@ function groupHTML0(key, kind, label, todo) {
       const tk = part === 'hat' ? 'head' : 'opt';
       todo.push([`t_${key}_${i}`, { ...state.o, ...((((PICK_VAR[part] || {})[state.o[part]]) || [])[i] || {}), [key]: i, ...(part === 'top' && F3_ANIMALS[state.o.top] ? { hat: 'none' } : {}) }, tk]);
       return `<button data-var="${key}" data-val="${i}" class="${(+state.o[key] || 0) === i ? 'on' : ''}"><span id="t_${key}_${i}" class="ph ph-${tk}"></span>${n}</button>`;
-    }).join('') + `</div>${part === 'top' && F3_ANIMALS[state.o.top] ? '<p class="note">帽子をえらぶと、フードのかわりに帽子になります。</p>' : ''}${part === 'top' && state.o.top === 'kyudo' ? '<p class="note">かたはだぬぎは、弓を持つ うで（画面の右）の そでを ぬいだ形です。むねあて は女の子だけです。</p>' : ''}${part === 'item' && state.o.item === 'yumi' ? '<p class="note">「ひいている」は、つるを 画面左の手まで引いて 矢をつがえます。えらぶと ポーズも「弓をひく」になります。</p>' : ''}</div>`;
+    }).join('') + `</div>${part === 'top' && F3_ANIMALS[state.o.top] ? '<p class="note">帽子をえらぶと、フードのかわりに帽子になります。</p>' : ''}${part === 'top' && state.o.top === 'kyudo' ? '<p class="note">かたはだぬぎは、弓を持つ うで（画面の右）の そでを ぬいだ形です。むねあて は女の子だけです。</p>' : ''}${part === 'item' && state.o.item === 'yumi' ? '<p class="note">「ひいている」は、つるを 画面左の手まで引いて 矢をつがえます。えらぶと ポーズも「弓をひく」になります。「取弓の姿勢」は、弓を 画面右の手（左手）、矢を 画面左の手（右手）に 持つ 弓道の きほんの 形です。</p>' : ''}</div>`;
   }
   // めがねのフレームの形は ふつうのめがねだけ・色は めがね3つ・ほっぺの色は ほっぺがある時だけ
   if (key === 'glassRim' && state.o.extra !== 'glasses') return '';
@@ -7484,21 +7558,29 @@ function addMark(t) {
 }
 // ===== テンプレートモデル（テーマ → パターン。templates3d.js に登録した注文コードのキャラ。2026-12-05） =====
 const tplChars = []; // F3_TEMPLATES と同じ順のキャラ（読みこみ中は undefined、読めないコードは null）
+const tplBacks = []; // 2026-12-12：同じ順の 名前・リングの 設定（AF1 コードの うら。ないときは はじめの 設定）
 state.tplTheme = null; state.tplSel = -1;
 const escH = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function panelTemplates(todo) {
   const themes = f3TemplateThemes();
   let h = `<div class="grp"><h3>テンプレートモデル</h3>`; // 説明文は 2026-12-10 に けした
-  if (!themes.length) return h + `<p class="note" style="font-weight:700">テンプレートモデルは、ただいま準備中です。</p></div>`;
+  if (!themes.length) return h + `<p class="note" style="font-weight:700">テンプレートモデルは、ただいま準備中です。</p></div>` + (window.afTplAdminHtml ? afTplAdminHtml() : '');
   if (!themes.includes(state.tplTheme)) state.tplTheme = themes[0];
   h += `<h4 class="cat">テーマ</h4><div class="btns" style="justify-content:flex-start">` + themes.map(t => `<button data-tpltheme="${escH(t)}" class="${t === state.tplTheme ? 'on' : ''}">${escH(t)}</button>`).join('') + `</div>`;
   h += `<h4 class="cat">パターン</h4><div class="opts">` + F3_TEMPLATES.map((t, i) => [t, i]).filter(([t]) => t.theme === state.tplTheme).map(([t, i]) => {
     if (tplChars[i]) todo.push([`t_tpl_${i}`, tplChars[i], 'opt']);
     return `<button data-tpl="${i}" class="${state.tplSel === i ? 'on' : ''}"${tplChars[i] === null ? ' disabled title="コードが読めません"' : ''}><span id="t_tpl_${i}" class="ph ph-opt"></span>${escH(t.name)}</button>`;
   }).join('') + `</div></div>`;
+  if (window.afTplAdminHtml) h += afTplAdminHtml(); /* お店のパソコンだけ（公開ページでは 消える） */
   return h;
 }
-Promise.all(F3_TEMPLATES.map((t, i) => f3TemplateChar(t.code).then(o => { tplChars[i] = o; }))).then(() => { if (state.tab === 'tpl' && state.step === 1) renderPanel(); });
+function tplReload() { /* 一覧が かわったら 3Dの見本を 作りなおす */
+  tplChars.length = 0; tplBacks.length = 0; const list = F3_TEMPLATES.slice();
+  list.forEach((t, i) => afUnpack(t.code).then(r => { if (F3_TEMPLATES[i] === t && r.kind === 'anime') tplBacks[i] = r.back; }, () => { }));
+  Promise.all(list.map((t, i) => f3TemplateChar(t.code).then(o => { if (F3_TEMPLATES[i] === t) tplChars[i] = o; }))).then(() => { if (state.tab === 'tpl' && state.step === 1) renderPanel(); });
+  if (state.tab === 'tpl' && state.step === 1) renderPanel();
+}
+tplReload();
 // 注文コードを .txt で保存（2026-12-05）
 function saveCodeTxt() {
   const c = ($('#code') || {}).value || ''; if (!/^(AF1|PF1)-/.test(c)) return;
@@ -7569,10 +7651,10 @@ state.stampSel = -1;
 function panelStamps() {
   const ss = state.o.stamps || (state.o.stamps = []);
   if (state.stampSel >= ss.length) state.stampSel = ss.length - 1;
-  let h = `<div class="grp"><h3>アクセサリーをふやす（いくつでも）</h3><div class="stampbtns">` + Object.entries(F3_STAMPS).filter(([, A]) => !A.off).map(([k, A]) => `<button data-stampadd="${k}"><span class="sicon" data-t="${k}"></span>${A.name}</button>`).join('') +
+  let h = `<div class="htip dragtip">👆 アクセサリーは、上の <b>アニメ絵の 上で ドラッグ</b>して 好きな 所へ 動かせます。おすと えらべて、大きさ・向き・色を かえられます。</div><div class="grp"><h3>アクセサリーをふやす（いくつでも）</h3><div class="stampbtns">` + Object.entries(F3_STAMPS).filter(([, A]) => !A.off).map(([k, A]) => `<button data-stampadd="${k}"><span class="sicon" data-t="${k}"></span>${A.name}</button>`).join('') +
     `</div><p class="note">ボタンをおすと、右のアニメ絵にアクセサリーがふえます。<b>アニメ絵の上のアクセサリーをドラッグ</b>して動かせます。体から はなれた所に おいても、白いふちを のばして 体と つなげるので、3Dにしても 落ちません。</p></div>`;
   h += `<div class="grp"><h3>おいたアクセサリー（${ss.length}こ）</h3><div class="stampchips">` + ss.map((s, i) => `<button data-stampsel="${i}" class="${i === state.stampSel ? 'on' : ''}"><span class="sicon" data-t="${s.t}" data-c="${s.c}" data-f="${s.f ? 1 : 0}"></span>${i + 1}</button>`).join('') + `</div>` +
-    (ss.length ? `<div class="btns" style="justify-content:flex-start;margin-top:6px"><button data-stampclear="1" style="font-size:12px;padding:4px 10px">ぜんぶけす</button></div>` : '') + `<p class="note" id="stampWarn"></p></div>`;
+    (ss.length ? `<div class="btns" style="justify-content:flex-start;margin-top:6px"><button data-stampclear="1" style="font-size:12px;padding:4px 10px">ぜんぶけす</button></div>` : '') + (ss.length && !ss[state.stampSel] ? `<p class="note" style="font-weight:700">🎨 番号を おす（アニメ絵の上の アクセサリーを おしても よい）と、大きさ・向き・<b>色</b>を かえられます。</p>` : '') + `<p class="note" id="stampWarn"></p></div>`; /* 2026-12-12：色の かえかたが わかりにくかった */
   const s = ss[state.stampSel];
   if (s) {
     h += `<div class="grp j3"><h3>えらんでいるアクセサリー（${state.stampSel + 1}：${F3_STAMPS[s.t] ? F3_STAMPS[s.t].name : ''}）</h3>` +
@@ -7596,10 +7678,10 @@ function addStamp(t) {
   const ss = state.o.stamps || (state.o.stamps = []), keys = dotKeys(), n = ss.length;
   let y0 = 10, y1 = 80; { let my = 99, mY = -1; for (let i = 0; i < keys.length; i++) if (keys[i]) { const y = (i / F3_W) | 0; my = Math.min(my, y); mY = Math.max(mY, y); } if (mY >= 0) { y0 = my; y1 = mY; } }
   // 右がわのふちにそって上から順に（その高さの体のいちばん右に少し重ねる）。右がいっぱいになったら左がわ
-  const rows = Math.max(1, Math.floor((y1 - y0 - 4) / 9)), side = Math.floor(n / rows) % 2, y = Math.max(4, Math.min(F3_H - 5, y0 + 4 + (n % rows) * 9));
+  const rows = Math.max(1, Math.floor((y1 - y0 - 6) / 14)), side = Math.floor(n / rows) % 2, y = Math.max(8, Math.min(F3_H - 9, y0 + 7 + (n % rows) * 14)); /* 2026-12-12 はじめの 大きさ 250%（間を 14 に） */
   let edge = side ? F3_W : -1; for (let yy = Math.max(0, y - 2); yy <= Math.min(F3_H - 1, y + 2); yy++) for (let x = 0; x < F3_W; x++) if (keys[yy * F3_W + x]) edge = side ? Math.min(edge, x) : Math.max(edge, x);
   if (edge < 0 || edge >= F3_W) edge = side ? 16 : 48;
-  ss.push({ t, c: F3_STAMPS[t].c, x: Math.max(4, Math.min(F3_W - 5, side ? edge + 1 : edge - 1)), y, s: 1 });
+  ss.push({ t, c: F3_STAMPS[t].c, x: Math.max(8, Math.min(F3_W - 9, side ? edge + 1 : edge - 1)), y, s: 2.5 });
   state.stampSel = ss.length - 1;
 }
 // はじめて アクセサリーを ふやした 時だけ「上の 絵で 動かせます」の ふきだし（2026-12-07。1回 出したら localStorage af_stampTip）
@@ -7622,7 +7704,8 @@ function stampTipOnce() {
 function stampOverlay() {
   const fr = $('#view').parentElement, fig = $('#figView'), on = state.tab === 'stamp' && state.step === 1;
   fig.classList.toggle('stampmode', on); $('.stage').classList.toggle('stampwide', on); /* 3D を かくして 表・裏を 大きく（2026-12-11） */
-  const hint = fig.querySelector('.hint'); if (hint) hint.innerHTML = on ? '✋ アクセサリーをドラッグして動かせます' : ''; // ふだんは なし（2026-12-05）
+  const hint = fig.querySelector('.hint'); if (hint) hint.innerHTML = on ? '👆 アニメ絵の 上で アクセサリーを <b>ドラッグ</b>すると 動かせます（おすと えらべます）' : ''; // ふだんは なし（2026-12-05）。2026-12-12 めだつように
+  let tb = $('#stampTouch'); if (!tb) { tb = document.createElement('span'); tb.id = 'stampTouch'; tb.className = 'touch'; tb.textContent = '✋ ドラッグで 動かせます'; fr.appendChild(tb); } tb.style.display = on ? '' : 'none';
   let box = $('#stampBox'); if (!box) { box = document.createElement('div'); box.id = 'stampBox'; fr.appendChild(box); }
   const s = on && state.o.stamps && state.o.stamps[state.stampSel];
   if (s) { const { w, h } = f3StampPixels(s), k = fr.clientWidth / F3_W; Object.assign(box.style, { display: 'block', left: (Math.round(s.x - w / 2) * k - 2) + 'px', top: (Math.round(s.y - h / 2) * k - 2) + 'px', width: (w * k + 4) + 'px', height: (h * k + 4) + 'px' }); }
@@ -7693,7 +7776,7 @@ document.addEventListener('click', e => {
     const k = b.dataset.set, val = (k === 'hat' || k === 'item' || k === 'backItem') && state.o[k] === b.dataset.val ? 'none' : b.dataset.val; // 帽子・持ち物は えらんでいる物を もう一度 おすと「なし」（2026-12-06）
     const itemNew = k === 'item' && state.o.item !== val;
     if ((k === 'hat' || k === 'item') && state.o[k] !== val) for (const a of (k === 'hat' ? F3_HAT_ADJ.concat(F3_EAR_ADJ) : F3_ITEM_ADJ)) state.o[a] = F3_DEFAULT[a]; // 別の物にかえたら調整は元にもどす
-    if (k === 'backItem' && state.o.backItem !== val) state.o.backItemVar = 0;
+    if (k === 'backItem' && state.o.backItem !== val) { state.o.backItemVar = 0; const bc = { schoolbag: 'black', schoolbag2: 'navy' }[val]; if (bc) state.o.backItemColor = bc; } /* スクールバッグは 黒・紺から（2026-12-12） */
     if (['hat', 'top', 'item', 'outer'].includes(k) && state.o[k] !== val) { state.o[k + 'Var'] = 0; const pc = (PICK_COLORS[k] || {})[val] || {}; if (k === 'top' && pc.hat && pc.hat !== state.o.hat) resetHatAdj(); Object.assign(state.o, pc); /* 服によっては 帽子・ズボンも セット（2026-12-07） */ if (k === 'top' && val === 'suit') state.o.bottomColor = state.o.topColor; /* スーツの ズボンは 上と 同じ色 */ if (k === 'top' && F3_ANIMALS[val]) state.o.hat = 'none'; } // パターンは1つめ・それらしい色に（着ぐるみはフードが見えるよう帽子なしに）
     if (k === 'extra' && state.o.extra !== val) for (const a of F3_EXTRA_ADJ) state.o[a] = F3_DEFAULT[a];
     if (k === 'beard' && state.o.beard !== val) state.o.beardS = 100; // ひげをかえたら 大きさは元に
@@ -7714,7 +7797,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.var) { if (b.dataset.var === 'topVar' && (PICK_VAR.top[state.o.top] || [])[+b.dataset.val] !== undefined) { const pv = PICK_VAR.top[state.o.top][+b.dataset.val] || PICK_COLORS.top[state.o.top] || {}; if (pv.hat && pv.hat !== state.o.hat) resetHatAdj(); Object.assign(state.o, pv); } /* パターンで 色・帽子も かわる */
     state.o[b.dataset.var] = +b.dataset.val; if (b.dataset.var === 'topVar' && !+b.dataset.val && F3_ANIMALS[state.o.top]) state.o.hat = 'none';
     renderPanel();
-    if (b.dataset.var === 'itemVar' && state.o.item === 'yumi' && +b.dataset.val === 1) askPose('kyudo'); } // 弓「ひいている」は ポーズ「弓をひく」に かえるか 聞く（2026-12-06） // 着ぐるみの「フードをかぶる」は帽子なしに
+    if (b.dataset.var === 'itemVar' && state.o.item === 'yumi' && +b.dataset.val === 1) askPose('kyudo'); if (b.dataset.var === 'itemVar' && state.o.item === 'yumi' && +b.dataset.val === 2) askPose('torikyu'); } /* 取弓の姿勢（2026-12-12） */ // 弓「ひいている」は ポーズ「弓をひく」に かえるか 聞く（2026-12-06） // 着ぐるみの「フードをかぶる」は帽子なしに
   else if (b.dataset.markadd) { addMark(b.dataset.markadd); renderPanel(); }
   else if (b.dataset.marksel !== undefined) { state.markSel = +b.dataset.marksel; renderPanel(); }
   else if (b.dataset.markact) { // ばんそうこう・ほくろ：反対がわにコピー・けす
@@ -7743,7 +7826,7 @@ document.addEventListener('click', e => {
   else if (b.dataset.reset) { for (const k of ({ hatAdj: F3_HAT_ADJ, earAdj: F3_EAR_ADJ, extraAdj: F3_EXTRA_ADJ, eyeAdj: F3_EYE_ADJ, browAdj: F3_BROW_ADJ, mouthAdj: F3_MOUTH_ADJ, cheekAdj: F3_CHEEK_ADJ, beardAdj: ['beardS'], hairAccAdj: F3_HAIRACC_ADJ, hairTailAdj: F3_HAIRTAIL_ADJ, spikeAdj: ['spikeS'], partAdj: F3_PART_ADJ }[b.dataset.reset] || F3_ITEM_ADJ)) state.o[k] = F3_DEFAULT[k]; renderPanel(); }
   else if (b.dataset.yaw !== undefined) { state.o.yaw = +b.dataset.yaw; syncSliders(); render(); }
   else if (b.dataset.tpltheme !== undefined) { state.tplTheme = b.dataset.tpltheme; renderPanel(); }
-  else if (b.dataset.tpl !== undefined) { const t = tplChars[+b.dataset.tpl]; if (!t) return; state.o = backItemUp(JSON.parse(JSON.stringify(t))); state.tplSel = +b.dataset.tpl; state.markSel = -1; state.stampSel = -1; renderPanel(); }
+  else if (b.dataset.tpl !== undefined) { const t = tplChars[+b.dataset.tpl]; if (!t) return; state.o = backItemUp(JSON.parse(JSON.stringify(t))); { const base = { ...PF_BACK_DEFAULT, rot: 0, chara: true, side: 'front', y: -20 }, tb = tplBacks[+b.dataset.tpl]; state.back = { ...base, ...(tb || {}), ...(tb && String(tb.text || '').trim() ? {} : { side: 'front', x: 0, y: -20, rot: 0, vert: false }), bfree: true }; } /* 名前の ない テンプレートは 表 */ /* 2026-12-12 テンプレートの 名前・リングに する（ないときは はじめの 設定。前の キャラの 名前が のこっていた） */ state.tplSel = +b.dataset.tpl; state.markSel = -1; state.stampSel = -1; renderPanel(); }
   else if (b.id === 'saveBig') savePng(2, 'animechara_big.png');
   else if (b.id === 'loadCode') {
     const v = $('#codeIn').value;
@@ -7939,13 +8022,16 @@ function askPose(k) {
   let d = $('#poseAsk'); if (!d) { d = document.createElement('div'); d.id = 'poseAsk'; d.className = 'modal'; document.body.appendChild(d); }
   d.innerHTML = `<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="poseAskT"><h3 id="poseAskT">ポーズを かえますか？</h3>
     <p>えらんだ物に合わせて、ポーズを「${p.label}」に かえられます。</p>
-    <div class="btns"><button class="primary" id="poseAskYes">かえる</button><button id="poseAskNo">かえない</button></div></div>`;
+    <div class="btns"><button class="primary" id="poseAskYes">かえる</button>${AF_SIT_ITEMS.includes(state.o.item) && F3_ITEM_POSE[state.o.item] === k ? '<button id="poseAskSit">いすに すわって かえる</button>' : ''}<button id="poseAskNo">かえない</button></div></div>`;
   d.style.display = 'flex'; $('#poseAskYes').focus();
 }
+// 吹奏楽の 楽器：ポーズを かえる時に「いすに すわって」も えらべる（2026-12-12）：楽器の ポーズ ＋ いす ＋ 足を すわる形に
+const AF_SIT_ITEMS = ['trumpet', 'trombone', 'horn', 'tuba', 'euphonium', 'sax', 'clarinet', 'recorder', 'flute', 'piccolo', 'snare', 'bassdrum', 'cymbals', 'tambourine', 'kenhamo', 'takuto'];
 const closeAsk = () => { const d = $('#poseAsk'); if (d) d.style.display = 'none'; askedPose = null; };
 document.addEventListener('click', e => {
   if (!e.target.closest) return;
   if (e.target.closest('#poseAskYes')) { const k = askedPose; closeAsk(); if (k && f3SetPose(state.o, k)) { if (F3_ITEM_POSE[state.o.item] === k) eng.gripFit(state.o); renderPanel(); } }
+  else if (e.target.closest('#poseAskSit')) { const k = askedPose; closeAsk(); if (k && f3SetPose(state.o, k)) { state.o.chair = 'on'; Object.assign(state.o.j, { rLift: 90, lLift: 90, rKnee: 90, lKnee: 90 }); if (F3_ITEM_POSE[state.o.item] === k) eng.gripFit(state.o); renderPanel(); } }
   else if (e.target.closest('#poseAskNo')) closeAsk();
 });
 document.addEventListener('keydown', e => { const d = $('#poseAsk'); if (e.key === 'Escape' && d && d.style.display === 'flex') closeAsk(); });
