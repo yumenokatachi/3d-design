@@ -479,7 +479,7 @@ html.cute .tplmenu{background:#eef8f5}
     <div id="panel"></div>
   </div>
 </div>
-<footer class="upd">更新日：2026年12月13日　ver.1</footer><!-- 2026-12-13：更新日（tools/build.js が 日づけを 入れる） -->
+<footer class="upd">更新日：2026年12月14日　ver.2</footer><!-- 2026-12-13：更新日（tools/build.js が 日づけを 入れる） -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/earcut@2.2.4/dist/earcut.min.js"></script>
 <!-- pixel-figure（ドット版）の部品をそのまま使う（読むだけ） -->
@@ -1655,7 +1655,7 @@ const F3_CATS = {
   item: [['', ['none']], ['ふだん', ['bag', 'randoseru', 'backpack', 'balloon', 'flower', 'umbrella', 'book', 'pencil', 'fude']], ['ぬいぐるみ', F3_PLUSH], ['おもちゃ', F3_TOYS], ['おやつ・行事', ['icecream', 'lollipop', 'onigiri', 'okashi', 'cake', 'present', 'pumpkin', 'uchiwa']],
     ['あそび', ['net', 'mushikago', 'kendama', 'swimring', 'mic']], ['ぼうけん', ['sword', 'swordshield', 'spear', 'katana', 'shuriken', 'staff', 'wand', 'crystal']],
     ['球技', ['ball', 'basketball', 'volleyball', 'rugbyball', 'football', 'baseball', 'bat', 'glove', 'racket', 'golf']],
-    ['スポーツ', ['pompom', 'boxglove', 'ribbon', 'hoop', 'shinai', 'yumi', 'foil', 'baton', 'flag', 'skateboard']], ['吹奏楽・がっき', ['trumpet', 'trombone', 'horn', 'tuba', 'euphonium', 'contrabass', 'sax', 'clarinet', 'flute', 'piccolo', 'recorder', 'snare', 'bassdrum', 'cymbals', 'tambourine', 'kenhamo', 'takuto']], ['遊具', ['ichirin', 'takeuma', 'tobibako', 'tetsubo', 'buranko', 'noboribo']], ['ごほうび', ['trophy', 'medal']]],
+    ['スポーツ', ['pompom', 'boxglove', 'ribbon', 'hoop', 'shinai', 'yumi', 'foil', 'baton', 'flag', 'skateboard']], ['吹奏楽・がっき', ['trumpet', 'trombone', 'horn', 'tuba', 'euphonium', 'contrabass', 'sax', 'clarinet', 'flute', 'piccolo', 'recorder', 'snare', 'bassdrum', 'cymbals', 'tambourine', 'kenhamo', 'takuto']], ['遊具', ['ichirin', 'takeuma', 'tobibako', 'tetsubo', 'buranko']], ['ごほうび', ['trophy', 'medal']]],
 };
 // ひとつの帽子・服・持ち物の中のパターン（o.hatVar / o.topVar / o.itemVar に番号）
 // せなかの 持ち物（2026-12-07）。手の 持ち物が これの時は、手の 持ち物の ほうだけ 作る（前の コード）
@@ -1685,7 +1685,8 @@ const F3_VARS = {
   backItem: { randoseru: ['ふつう', 'かぶせが 長い（銀の ボタン）'], schoolbag: ['せなか', 'かたかけ（ショルダー）'] }, // 2026-12-11・12
   item: {
     sword: ['つるぎ', '大きい剣', '光の剣', '木の剣'], swordshield: ['まるいたて', 'もんしょうのたて'], wand: ['星', 'ハート', '月'], racket: ['テニス', 'バドミントン', '卓球'],
-    icecream: ['ソフトクリーム', 'アイスキャンディー'], umbrella: ['ひらく', 'とじる'], yumi: ['ふつう', 'ひいている', '取弓の姿勢'],
+    icecream: ['ソフトクリーム', 'アイスキャンディー'], tobibako: ['4だん', '5だん', '6だん', '7だん', '8だん', '3だん'], // 跳び箱の だんの 数（2026-12-13。3だんは 12-14 に 後ろへ 追加：番号 0 ＝ 4だん のまま）
+    umbrella: ['ひらく', 'とじる'], yumi: ['ふつう', 'ひいている', '取弓の姿勢'],
     fude: ['絵の筆', '習字の筆'], // 2026-12-11
   },
 };
@@ -1819,7 +1820,7 @@ const F3_POSES = {
 const F3_POSE_CATS = [['きほん', ['stand', 'walk', 'wave', 'banzai', 'out', 'hips', 'hipwave', 'guts', 'cheer', 'salute', 'clasp', 'behind', 'think', 'kneeup', 'bow', 'yell']],
   ['すわる', ['taiiku', 'girlsit', 'seiza', 'chairsit', 'agura']], // 2026-12-05
   ['うごき・スポーツ', ['run', 'kick', 'jump', 'pitch', 'batter', 'shoot', 'spike', 'receive', 'swing', 'golf', 'dive', 'skate', 'balance', 'catcher']],
-  ['武道・かくとう', ['shiko', 'shikiri', 'torikyu', 'kyudo', 'chudan', 'tsuki', 'guard']], ['ごっこあそび', ['magic', 'ninja']], ['持ち物のポーズ（持ち物をえらぶと 自動で入ります）', ['lick', 'eat', 'netrun', 'kago', 'ukiwa', 'sing', 'hero', 'ready', 'spear', 'katana', 'shuriken']], ['がっき', ['blow', 'trombone', 'horn', 'tuba', 'euphonium', 'contrabass', 'sax', 'clarinet', 'flute', 'kenhamo', 'drum', 'drumkit', 'bassdrum', 'cymbal', 'tambourine', 'conduct']], ['遊具', ['unicycle', 'stilts', 'vault', 'bar', 'swing', 'climb']]];
+  ['武道・かくとう', ['shiko', 'shikiri', 'torikyu', 'kyudo', 'chudan', 'tsuki', 'guard']], ['ごっこあそび', ['magic', 'ninja']], ['持ち物のポーズ（持ち物をえらぶと 自動で入ります）', ['lick', 'eat', 'netrun', 'kago', 'ukiwa', 'sing', 'hero', 'ready', 'spear', 'katana', 'shuriken']], ['がっき', ['blow', 'trombone', 'horn', 'tuba', 'euphonium', 'contrabass', 'sax', 'clarinet', 'flute', 'kenhamo', 'drum', 'drumkit', 'bassdrum', 'cymbal', 'tambourine', 'conduct']], ['遊具', ['unicycle', 'stilts', 'vault', 'bar', 'swing']]];
 // うらの絵（キャラのうしろ姿。2026-12-05 テスト）用の o：180°まわす・見下ろす角度を反対・左右反転・スタンプなし
 //   これで かいた絵は、表の絵と ぴったり同じ形（ためした：ちがう画素 0）で、向きは モデルの座標（表と同じ）。うらから見ると 左右が反対に見える
 //   （同じ角度にすると 上から見た絵になるが 形が少しちがう（8° で 約1.4%）。ためして ユーザーの希望で こちらに もどした 2026-12-05）
@@ -4067,10 +4068,10 @@ function F3Engine(canvas3d) {
           PL.fork = [U(M), U(M)]; PL.seat = sph(g, M, [3.4, 1.4, 5.2], [0, 0, 0]);
         }
         if (it === 'takeuma') { PL.poles = [U(M), U(M)]; PL.rests = [U(M), U(M)]; }
-        if (it === 'tobibako') { PL.core = box(g, ids.dark, 1, 1, 1, [0, 0, 0]); PL.tiers = [0, 1, 2, 3].map(() => box(g, M, 1, 1, 1, [0, 0, 0])); PL.pad = box(g, wh, 1, 1, 1, [0, 0, 0]); }
+        if (it === 'tobibako') { PL.n = [4, 5, 6, 7, 8, 3][clamp(iv, 0, 5)]; PL.core = box(g, ids.dark, 1, 1, 1, [0, 0, 0]); PL.tiers = Array.from({ length: PL.n }, () => box(g, M, 1, 1, 1, [0, 0, 0])); PL.pad = box(g, wh, 1, 1, 1, [0, 0, 0]); }
         if (it === 'tetsubo') { PL.bar = U(gray); PL.posts = [U(M), U(M)]; }
-        if (it === 'buranko') { PL.seat = box(g, wood, 14, 1.3, 5.5, [0, 0, 0]); PL.chains = [U(gray), U(gray)]; PL.top = U(M); PL.legs = [0, 1, 2, 3].map(() => U(M)); }
-        if (it === 'noboribo') { PL.pole = U(M); PL.beam = U(M); PL.post = U(M); }
+        if (it === 'buranko') { PL.seat = box(g, M, 28, 2.6, 11, [0, 0, 0]); PL.chains = [U(gray), U(gray)]; } // 2026-12-13：赤い わくを なくし、くさりと 座る所だけ（2ばい）。座る所は 持ち物の色
+        if (it === 'noboribo') { /* 2026-12-14：一覧から はずした（前の コード用に のこす） */ PL.pole = U(M); PL.posts = [0, 1, 2, 3].map(() => U(M)); } // 2026-12-13：上の よこ棒なし。にぎる 棒の 左に 2本・右に 2本
         if (it === 'drums') {
           const drum = (r, h) => { const dg = new T3.Group(); g.add(dg); cyl(dg, M, r, r, h, [0, 0, 0], [1, 1, 1], [0, 0, 0], 24); cyl(dg, wh, r * 0.94, r * 0.94, 0.3, [0, h / 2 + 0.1, 0], [1, 1, 1], [0, 0, 0], 24); torus(dg, gray, r, 0.35, [0, h / 2, 0], [1, 1, 1], [Math.PI / 2, 0, 0]); return dg; };
           PL.bass = drum(6.2, 5); PL.bass.rotation.x = Math.PI / 2; PL.snare = drum(3.6, 2.2); PL.tom = drum(3.0, 2.6);
@@ -4431,7 +4432,9 @@ function F3Engine(canvas3d) {
         const gb = patBall(adj, [ids.white, bk, sm], (x, y, z) => C.at(x, y, z), [0, 0, 0], [5.5, 5.5, 5.5]);
         gb.quaternion.setFromUnitVectors(V(...C.p0), V(0.15, 0.25, 1).normalize()); break;
       }
-      case 'medal': { const { torsoH, tR, tD } = rig.torso; adj = rig.itemAdj = new T3.Group(); adj.position.set(0, torsoH - 9.5, rig.torso.rAt(torsoH - 9.5) * tD * rig.torso.fAt(torsoH - 9.5) + 0.6); rig.spine.add(adj); cyl(adj, ids.gold, 3, 3, 0.8, [0, 0, 0], [1, 1, 1], [Math.PI / 2, 0, 0]); rig.decals.push({ u: 0, v: torsoH - 0.5, rows: ['R......R', '.R....R.', '.R....R.', '..R..R..', '...RR...'], cmap: { R: itemR[1] }, ids: [rig.ids.top] }); break; }
+      case 'medal': { const { torsoH, tR, tD } = rig.torso, MD = Math.min(13, torsoH * 0.62); /* 2026-12-13：メダルを 下げて ひもを 長く 見せる（前は 9.5） */ adj = rig.itemAdj = new T3.Group(); adj.position.set(0, torsoH - MD, rig.torso.rAt(torsoH - MD) * tD * rig.torso.fAt(torsoH - MD) + 0.6); rig.spine.add(adj); cyl(adj, ids.gold, 3, 3, 0.8, [0, 0, 0], [1, 1, 1], [Math.PI / 2, 0, 0]); { const yM = torsoH - MD + 2.4, x0 = tR * 0.42, srf = (x, y) => Math.sqrt(Math.max(0, rig.torso.rAt(y) ** 2 - x * x)) * tD * rig.torso.fAt(y) + 0.45; /* 2026-12-13：ひもは 立体（首の よこから 体に そって メダルの 上へ。3Dと アニメ絵の 両方で 見える） */
+          for (const s of [1, -1]) sweep(rig.spine, ids.itemP, [[s * x0, torsoH + 0.6, -0.5], [s * x0, torsoH + 0.2, srf(x0, torsoH - 0.6) * 0.7], ...[0.15, 0.4, 0.65, 0.88].map(t => { const y = torsoH - 0.6 + (yM - torsoH + 0.6) * t, x = s * (x0 * (1 - t) + 0.5 * t); return [x, y, srf(x, y)]; }), [s * 0.5, yM, srf(0.5, yM)]], 0.75, { seg: 6 }); } /* 太さ 0.75：アニメ絵で ひもの 色が 線の 間に のこる */
+        break; } // 2026-12-13：胸の 絵の ひも（メダルに かくれた）を やめた
       case 'randoseru': case 'backpack': { // ランドセル・リュック：せなかに本体（角を丸く）、肩ベルトは体にそって 肩の上から胸の前へ（前から見える）
         const rd = it === 'randoseru', { torsoH: H, tR, tD, rAt, fAt } = rig.torso, Hc = H - (rd ? 5 : 5.5), fix = new T3.Group(); rig.spine.add(fix); rig.itemFix = fix;
         adj = rig.itemAdj = new T3.Group(); adj.position.set(0, Hc, -(rAt(Hc) * tD + 0.55)); rig.spine.add(adj);
@@ -4517,7 +4520,7 @@ function F3Engine(canvas3d) {
     switch (PL.kind) {
       case 'ichirin': return Math.max(0, PL.R - ((p.rF.y + p.lF.y) / 2 - minY));
       case 'takeuma': return 11;
-      case 'tobibako': return Math.max(3, 14 - (Math.min(p.rH.y, p.lH.y) - minY));
+      case 'tobibako': return Math.max(3, 1.4 + PL.n * 5.04 - (Math.min(p.rH.y, p.lH.y) - minY)); // 2026-12-13：1だん 5.04（前の 2ばいの 80%。12-14 うすく）× だんの 数
       case 'tetsubo': return 9;
       case 'buranko': return 5;
       case 'noboribo': return 16;
@@ -4541,26 +4544,24 @@ function F3Engine(canvas3d) {
         });
         break;
       case 'tobibako': {
-        const hy = (p.rH.y + p.lH.y) / 2, H = Math.max(4, hy - gy), z = p.pel.z, tH = (H - 1.4) / 4;
-        PL.core.position.set(0, gy + (H - 1.4) / 2, z); PL.core.scale.set(12.4, H - 1.5, 17.4);
-        PL.tiers.forEach((m, i) => { m.position.set(0, gy + tH * (i + 0.5), z); m.scale.set(13.6 - i * 0.5, tH - 0.35, 19 - i * 0.6); });
-        PL.pad.position.set(0, gy + H - 0.7, z); PL.pad.scale.set(11.8, 1.4, 17);
+        const hy = (p.rH.y + p.lH.y) / 2, H = Math.max(4, hy - gy), z = p.pel.z, n = PL.n, tH = (H - 1.4) / n, k = 2; /* 2026-12-13：よこ・おくゆきも 2ばい。上の だんほど すこし 小さく */
+        PL.core.position.set(0, gy + (H - 1.4) / 2, z); PL.core.scale.set(k * 11.8 - 0.8, H - 1.5, k * 17 - 0.8); /* 中の 黒い しん：いちばん 小さい だんより 内がわ */
+        PL.tiers.forEach((m, i) => { const t = (n - 1 - i) / Math.max(1, n - 1); m.position.set(0, gy + tH * (i + 0.5), z); m.scale.set(k * 11.8 + t * k * 1.8, tH - 0.35, k * 17 + t * k * 2.4); });
+        PL.pad.position.set(0, gy + H - 0.7, z); PL.pad.scale.set(k * 11.8, 1.4, k * 17);
         break; }
       case 'tetsubo': {
-        const hy = (p.rH.y + p.lH.y) / 2, hz = (p.rH.z + p.lH.z) / 2, W = Math.max(Math.abs(p.rH.x), Math.abs(p.lH.x)) + 7;
-        stick(PL.bar, V(-W - 0.8, hy, hz), V(W + 0.8, hy, hz), 0.65);
-        [1, -1].forEach((s, i) => stick(PL.posts[i], V(s * W, gy, hz), V(s * W, hy + 1.6, hz), 1.0));
+        const hy = (p.rH.y + p.lH.y) / 2, hz = (p.rH.z + p.lH.z) / 2, W = (Math.max(Math.abs(p.rH.x), Math.abs(p.lH.x)) + 7) * 1.2; /* 2026-12-13：はば・太さ 1.2ばい */
+        stick(PL.bar, V(-W - 1.0, hy, hz), V(W + 1.0, hy, hz), 0.8);
+        [1, -1].forEach((s, i) => stick(PL.posts[i], V(s * W, gy, hz), V(s * W, hy + 1.9, hz), 1.2));
         break; }
       case 'buranko': {
-        const sy = lowY(rig.pelvis) - root.position.y - 0.7, sz = p.pel.z; PL.seat.position.set(0, sy, sz);
-        const topY = Math.max(p.rH.y, p.lH.y) + 13; let zt = 0, W = 0;
-        [p.rH, p.lH].forEach((H, i) => { const e = V(H.x, sy, sz), t = e.clone().lerp(H, (topY - sy) / Math.max(1, H.y - sy)); stick(PL.chains[i], e, t, 0.45); zt += t.z / 2; W = Math.max(W, Math.abs(H.x)); });
-        const Wb = W + 7; stick(PL.top, V(-Wb - 1, topY, zt), V(Wb + 1, topY, zt), 0.9);
-        let i = 0; for (const sx of [1, -1]) for (const sz2 of [1, -1]) stick(PL.legs[i++], V(sx * Wb, topY + 0.5, zt), V(sx * (Wb + 3), gy, zt + sz2 * 9), 0.85);
+        const sy = lowY(rig.pelvis) - root.position.y - 1.3, sz = p.pel.z; PL.seat.position.set(0, sy, sz);
+        const topY = new T3.Box3().setFromObject(rig.head).max.y - root.position.y + 4; /* 2026-12-14：くさりは 座る所の 左右の はしから、頭の 少し 上まで */
+        [12.6, -12.6].forEach((x, i) => stick(PL.chains[i], V(x, sy, sz), V(x, topY, sz), 0.9));
         break; }
       case 'noboribo': {
         const x = (p.rH.x + p.lH.x) / 2, z = Math.max(p.rH.z, p.lH.z) - 0.5, ty = Math.max(p.rH.y, p.lH.y) + 9;
-        stick(PL.pole, V(x, gy, z), V(x, ty, z), 1.05); stick(PL.post, V(x + 16, gy, z), V(x + 16, ty, z), 1.05); stick(PL.beam, V(x - 2, ty, z), V(x + 18, ty, z), 1.1); // となりの 柱と 上の よこ棒
+        stick(PL.pole, V(x, gy, z), V(x, ty, z), 1.6); [-64, -32, 32, 64].forEach((dx, i) => stick(PL.posts[i], V(x + dx, gy, z), V(x + dx, ty, z), 1.6)); // 2026-12-13：間かく 32（2ばい）・太さ 1.5ばい。-x ＝ 画面の 左
         break; }
       case 'drums': {
         const fz = Math.max(p.rF.z, p.lF.z), out = Math.sign(p.rH.x) || 1;
@@ -4617,6 +4618,7 @@ function F3Engine(canvas3d) {
       const p0 = new T3.Vector3(), p1 = new T3.Vector3(); rig.feet[0].getWorldPosition(p0); rig.feet[1].getWorldPosition(p1);
       const mid = root.worldToLocal(p0.add(p1).multiplyScalar(0.5)); rig.board.position.set(mid.x, minY - 0.6, mid.z); lift = 1.2;
     }
+    if (rig.chair && Math.min(j.rLift, j.lLift) >= 55) lift += Math.max(0, rig.chair.knee * 2 - (seat0 - minY)); // 2026-12-13：いすは 動かさない（座面は いつも ひざの 高さの 2ばい）。おしりが 座面に のるよう 体を 上下させる
     root.position.y = -minY + lift + (+j.jump || 0);
     root.updateMatrixWorld(true);
     // スカート：両方の ももを上げて すわる時は、すそが おしりの下（地面・いす）の高さになるまで 上から ちぢめて、少し ひろげる（2026-12-05）
@@ -4629,7 +4631,7 @@ function F3Engine(canvas3d) {
     // いす：座面の上を おしりの下に、脚は地面まで、せもたれは 座面の うしろ。
     //   すわっていない時（ももを上げていない）は、ひざの高さの いすを 体の うしろに おく（おしりの高さだと 高すぎる）
     if (rig.chair) {
-      const c = rig.chair, gy = -root.position.y, sit = Math.min(j.rLift, j.lLift) >= 55, top = sit ? seat0 : gy + c.knee, zc = sit ? -c.back + c.Ds / 2 : -c.back - c.Ds / 2 - 1.5, zb = zc - c.Ds / 2 + 0.85; // root の中の y（root は y 回転と 上下だけ）
+      const c = rig.chair, gy = -root.position.y, sit = Math.min(j.rLift, j.lLift) >= 55, top = gy + c.knee * 2, zc = sit ? -c.back + c.Ds / 2 : -c.back - c.Ds / 2 - 1.5, zb = zc - c.Ds / 2 + 0.85; // root の中の y（root は y 回転と 上下だけ）
       c.seat.position.set(0, top - 0.8, zc);
       const lh = Math.max(0.5, top - 1.6 - gy);
       for (const m of c.legs) { m.scale.y = lh; m.position.set(m.userData.cx, gy + lh / 2, zc + m.userData.cz); }
@@ -4649,6 +4651,12 @@ function F3Engine(canvas3d) {
       });
     }
     if (rig.play) { layoutPlay(); root.updateMatrixWorld(true); }
+    if (rig.play && rig.play.kind === 'ichirin') { // 2026-12-13：一輪車も 持ち物の 大きさ・位置・回転で 動かす（中心は 車輪の 下）
+      const g = rig.play.g, w = rig.play.wheel.position, pv = V(w.x, w.y - rig.play.R, w.z), s = (+o.itemS || 100) / 100;
+      const q = new T3.Quaternion().setFromEuler(new T3.Euler(rad(+o.itemRX || 0), rad(+o.itemRY || 0), rad(+o.itemRZ || 0), 'ZXY'));
+      g.scale.setScalar(s); g.quaternion.copy(q); g.position.copy(pv).add(V(+o.itemX || 0, +o.itemY || 0, +o.itemZ || 0)).sub(pv.clone().multiplyScalar(s).applyQuaternion(q));
+      root.updateMatrixWorld(true);
+    }
     if (rig.upright) { const q = new T3.Quaternion(); rig.upright.parent.getWorldQuaternion(q); rig.upright.quaternion.copy(q.invert().multiply(root.quaternion)); }
     if (rig.itemL && rig.itemL.up) { const q = new T3.Quaternion(); rig.itemL.up.parent.getWorldQuaternion(q); rig.itemL.up.quaternion.copy(q.invert().multiply(root.quaternion)); } /* 左手の 持ち物（12-12） */
     if (rig.uprightL) { const q = new T3.Quaternion(); rig.uprightL.g.parent.getWorldQuaternion(q); rig.uprightL.g.quaternion.copy(q.invert().multiply(root.quaternion).multiply(rig.uprightL.q)); root.updateMatrixWorld(true); }
@@ -5904,13 +5912,13 @@ function pfFromOrderData(ord) {
 // ・テーマは、ここに書いた順にならぶ。同じテーマのパターンも、書いた順
 const F3_TEMPLATES = [
   // { theme: 'スポーツ', name: 'サッカー', code: 'AF1-....' },
-  // 2026-12-13：アニメ版の 登録画面（お店の パソコン）の 一覧を そのまま 反映（4回目：28こ。一覧ぜんたいの SHA-256 e701ed43… が 一致）
+  // 2026-12-13：アニメ版の 登録画面（お店の パソコン）の 一覧を そのまま 反映（5回目：28こ。一覧ぜんたいの SHA-256 e35682b6… が 一致）
   { theme: '女の子', name: 'パターン②', code: 'AF1-XVHLbtswEPyXOa8Ly7ISeK9FigYtUCAt0MeNktYSY5o0SMqKGviQHvID_UT_SEtLaoLeZoYzswvuI47gjODAj2jE1uLBaLQ3ILSimzaCr3NCKcYM4IKwVZV8BW8m-B6cLXNC1Wqb4JLQKp1aYq9t2VkQSmWbAEY46N0AggxyoXttZKQfVWjBcHakn8GbFcF1UfxbZ1yqq7yoPQjRHcCovYQwstngvLJN6itdjG4_y6XpkqiqSmycRauOaZHQussmpXMxTPwl52ydkq36F_NSg6Cj7MHYGteLn_h_00pV7W5Hm1e2dkF890qe3Qdtd6_kD-Drq7Hv7hs4n-D3F_gDvMjWhEH14KwgiJEjeLEiHFwQMEC4T8c0d0onYV0QzJdehwhebJYEc2NKcJbCfvJk6xXBv-tr8CLPCX72F8WJ0Os6eU6EMhVHeYh_z3H-9Xx-ej4__U7fpn8K-OpNQXhIC64IQ5qWhKpVXoGj74Qu2U92ZuFSjK13NoJwFB_np3LrRUZyOv0B' },
   { theme: '女の子', name: 'パターン③', code: 'AF1-XVLLbtswEPyXOW8Ay5Yf2ltR9AE0QILaaNojba0t1jSpUnRUI_C_F0vJNZCTdnZnZh_iG17BBSGA35BC-xytT2DsXeglgnAQX0sE42CjA6ERe2gSuJhMCdtQX140nhH2Zicv4Go6hF_BVUXYNdaDFytC9-dsooCLJaExVi3b4C8Y0MfggqZ2TdiFMfcjOPBqMoBNaMFlOYC1rQV8qxjrfoIfiuKO1zpUeceP4MWEkKzcGm3dWUDoWnuUNXg5JchFOjC8iTH0IJzCOTW6ebQeuZxtixx-MS24KkdWLix1XZGjgrIaQeYVpLcFwwV_QAb3OYKvdZJtSCmc9CrGp-5_4v28TchD6neEN0ZvveTLpVsmSg2CTXLKrZ2zbWjHzPuDX0wPnq4I4uQVvCC0oRMwQPitj6MRU_9S0sNUDy-mfrZp14CL2QA31qUsjN-NVWmxqAjxc1-DH8oZIW562yU10Pwnt81slwlFRXBjfUpwuTqfE-Kj3SfwSsOncwKXBSF-86INZhPtFtRzuSLED_4IXs4JblAt1X9QaTSqdGB3V7lRdSX0-V0VV8JWV76My-4aEw04xbMQuszBPgaf9C_to5oOtSR_05MH743r5Hr9Bw' },
   { theme: '男の子', name: 'パターン①', code: 'AF1-XZHNbsIwEITfZc6LhCkpZK9Vf6RyqApS26MDW5Ji4tRxQIB492qTtKCevDP-vDu2T9iBDcGDT_i0S3kDpzfUlk_gNCXU340NAjYTQm6LAMauzn2IIGS2XNdgHIv10a7RAXfeeaUyZ5eb3lv4CjzqOyxs4d7BA2Mueg6eXskZ-HZIiIVcujUCghxEB7qi7NUcbDSaHOTRVuB0TMiC33_oAMLWNzFXJkkJy1xk04pRL9ojhhA1H5wv9RLRV5epvlzppMzH6LdgVLaM9Z_xL12d-zaerr38JfZd4tzGXyfICoSD3YMH4ymh8rWAAcKX_oYTW4LNiJCLXX0oZsadeCniMgenhK9mqw9LCK-20ONmSAgP-5X2TAjh3mXgyZDgrgDXAklCcO3-VMlZ8RnBg5HWz6UI-EaBzp5o2blpcj4TMo0YfASnQ31LGyw4hkbO5x8' },
   { theme: '男の子', name: 'パターン②', code: 'AF1-XVJdb9swDPwv98wCsdMkDd-GYR_ACnRoA7R9lGM61qJYmSzHc4v894Gy0wx7uzsdjxSld5zAGcGD3xH98WewTQQjBmMbEGqxuzqCs9mcUPhyeFa8IJhw2IDXa0JltvIMXs9H-H1U29-dCQLOVoTa2ADGqa19iCAUptm1YLzZ3ZvZYTR89s6rq3Bmu5-0jT-C8ylhY6x7Ad9k2ZU_ge_-offg5YwQrVzTOgFBBtGGu6EbyRM408lkkG_mCF7fEorg-1fNJxx8F2v1LNaEbS2yTySfSCrJSPd17eObUjsVPkZ_AONomth-CP_N09Y-DVSYIJX3cZIurt42klYQL0qQEgQbRaO3JkzkBTwfkU6ez0b8mK4xywiD6SddnJzG1zj6VsAA4Zc-ei2mfFXbPKdENtZF8JIQHo1V6zIjhK99Cb5Z3BLCprdtHBcVvrgCrKqbzHlOcMmcKbp4FytCuLdVBCf40EVwrgk_GtFvMk8NvXpXd4TwqdmDVwuCG6uWc4JLVSn3UqWGa5Wbqs6E3pZqOBMKveUwrWFbm2DAMXRCaJMHVfBN-pZV0NDxLMqf-NCAK-NaOZ__Ag' },
   { theme: '男の子', name: 'パターン③', code: 'AF1-XVJdb5tAEPwv87yWjG3ssK9V-qFaapVYStq3w17DxcDR4zAlkf97tWDiKm87w8zu3LJvOIMjggO_Ibj6p7dVACN4YysQcrFZHsDRfElI3aF_0jomGF_uwElCOJq9PIGT5Vh-HdnmT2u8gKMNITfWg3FucucDCKmpsgaMV5u9mgyj4JMrnKrSwuxPV27navDi2mFnbPEMnkXRDT-C7_6DW_B6TghWbt1aAUF60YFZ347gERxpMunli6nByYqQetf90v6E0rUhV02cEPa5yGkAiysYLBHpvm5zXHXQSakLwZVg1KYKzTvxIU-Tu_eIna1keG-YGC8HEGwQ7VO2TW5PJnNXagtGJWFCD8_gxVRr_GUyod_6mLWue3_6FqT8uOHedODZKiJIIWfwklC7RsAA4UUPohBTgaMF4aUt62GQfzBWNcs5wX_uDuBZvCb4XWebAJ7drQjFpCEUgySabwjFVbJW-r5IhxX6rT2qbRET_PdK1BUTipHeaDmySXwhdPagJ3UhpBqvV-Ncf4rxBhx8K4Rm0ODoXTXc2tGrffwW5G_4UYGPpmjkcvkH' },
-  { theme: '画家', name: 'パターン①', code: 'AF1-NY_NboNADITfZc6uBG2IGl-rvkBbqecFXNhkg9HigKKId69MkuPMfOOfG2ZwSVDwDZ0MrWQwupgTCH-hkV_woSLoxbbkGJqTGAimIxi9ahvlLj80qSN10qF1r1YzPYORdOimU8ze64M5I1ke6lnL0oIQTbwxytDEdAe-we87wjUs4NeCIElmcEEYdRK_IY5LmH3h0Z_IXyG6X-4qQv5Z4mTgl31ByJ-pBr8VhPRgHElP5ODBhpRlta6EehunBvao6UMOYMsXWdd_' },
+  { theme: '画家', name: 'パターン①', code: 'AF1-Nc9BboNADAXQu_y1I0FCqsbbqutKbaWuBzAwyQRHwwCNIu5emYal7fct-4EJnBMU_EArfS0RjNbHAELjKvkBn44EHdM6ObvqIgmEpDcwOtXay3_5pkGNlEH72nqlpqRXMIL27XDx0XKdS2YkyrPaYlFqEHwSSzTjuqFz6Qv8WhDubgbvDwQJMoELwk0HsQv8bXaT4bO9ED6dt35xJITv2Q8JvDtlhPAeSnCeHwnxaXJDcUMvGSGu6JAthNnXRhZCaXvv4N0-I1Sdiw6c4iiEYTVoovb2TNlEkW2W5Dd99ODGhUEWgpvAh-UP' },
   { theme: '幼稚園', name: 'パターン②', code: 'AF1-ZVPJbtswEP2Xd6YLyfE616IbmqJFYjR1bpQ8kdjQpErRUZTAh_bQW78yP1KMljhoT5o382bhm9Ej7kCpggc9omC34wBCYYKFQsmmKCNotVbI_K69AqXpUiFja1vQWaKgw34DWi866xyUJgsFy8VGqInCjc75CrQ-U8hL40DpPFGofxx0YJAUK7WRlpV3LRQy7YoahAdTPOgCffi1t144mdX57eDbaGO_gSZnyxPegtLpCV6CVukJnoMWiUI0fKp3YChwy9Jyr8MBCnt_iCUIzoe9FhUK_cAg3ATvYs--HHTglt_pCrSeKWTBN1uZpzc3xkZhDfUkY74WDZhvOzAdQFcgVYi-AsF6J4-OvjrN6N1Opsx8jH4vSmkX62fHyKuME2nq0nePke8AR0ZjHHfiRRDYZb4H_4RNZGly2GeBrdWD56sO3ZSZzm8_9Awxq34fo_d55uAb98L_UZSYK-S6EvPVvF_KJ67LMcXKpY15ua42fB__X3t8D1otOmsL6srEC7mC6bS35QL6-MV1N7AM3zNmA9i-BNegSbpKFFrdgOYzBbZ8B1oqVL6WtUPhu_wbJevdVkgTOXtBX0zMS9BCIVxoI-TJSiG8bXZ9pbBpTB1BMwU7EGZzBTu4J-tEwb6xWSfOUaExO_kljgqZNIx8L4t6-vX76ecfWaWRM5yJePegyVKMVsZfyiXpoEExHFh1iZ_diOqu6vP13nGIYyi7Ccw9OB7_Ag' },
   { theme: '消防', name: 'パターン②（消防士）', code: 'AF1-XZLLjtowFIbf5V8fKgwDJGfX6VVq1VYwasvSCYa4JDF1HDJ0xGJmMc_S9-JFqpNLkWZlf-di_z6_H3AEK4IDPyAzdpcFsBqPCVudmh_geNptP4LjmFD9rrU3YLUgJLrcVWCUutSFASHT1n93OTiKOnhdhBV43tOdO4Anix60zX-CR9PZldfduQPegkez6ZVX4Ehd8XN3T7DmjcudByPJa5Fx0D7I0ZNxt38LjiOCOZmV3RgwliAk3jUi3u2dtyDs9B9Jbb0rA7pisBI55mQ-6AM4vum61uCRIhSuDpnUzGJCmhmzb2HSQ9uiCEEeja31ptAlWh7kOq_LnQhOXAiuAOOgy1D9D7x4VpU5I4pl7fFaodN9a0DoL-tgyO-8PoFQl_ZLXbxsqkt7q9P9J7B61ZoRljI9FRFOugFPCCY3R_CCcHCVTAmEX92H0Zu11IzEJqM332xIs7bFL7WVWjUbE_z7ZiOGKIK_a2wVwHMJv8sTsFic99VzQt4GozOhad1SZ0IilwVzL6-7PD1fHp8vj39lBlZMuxHZ9-CYcBLhU-E0016Dg68Nta1fy4Gq7hcMVh-ND0Mq2XpjOjif_wE' },
   { theme: 'スポーツ', name: 'サッカー①', code: 'AF1-XVLLbtswEPyXOa8LS4lja29t0QeQoCnioGlQ9EDJtMWYFl2Siu0EPqSHfEv_Kz9SLCXXRU7k7M7OPh9xD84IDvyIWptFHcHZcEiYq0rfgIuT7vsZXBSE8KtVXoOzMaFWxoMR1s5HEErVLAIYD2bxoBbo_O-ddUIqraqWve2bs-BJL_B2Fafgcd6ha7cG573rWhn7HTzIsiOegif_wQvw2ZAQjT4majUIeqellpmLHZiamQbjSur0biM-t3TegLBQD-IKwui44Ez60zv9Sa3BxWkXdCu1EFaujbVwRgWhqrVeJpD3IIVkhCitILiq0h4JHkt0TcpVuhjdCoy1amL4Z3jVSqhd6kXeHh4YG9PoNNR4sHg9A8FELbKlshaEtjFf2tXrTbSNeaeq5Tk4ezPqQmQRp4QQ1WodwD8eEdN-dRKtjiVtweMRYQceZ4QgEoI9eJAX-5-EndqABydDgrb6HjwirF2QMYNwJ7dmtWrAmexdq9mt8IUu4KuJVS2zHhLu2pVcBMFfKSMCufw_bmbgwVlB8NcbE2IauP9gS_DZmGB7rgjaxB1PCLanDrKCYBN5JEVfmLlYc_mfN1riRgTbmeVM7WUrGUSi808me8ImXVS2J5TST9RbGdbL7-eXp-eXpz-yKSOHdSrT3UraPE0svVWtvAJH32pKoZfNAYXuUufeNXK799rHg6uce0kvYL__Cw' },
@@ -7148,7 +7156,7 @@ function afDrawVector(g, canvas, scale, opt = {}) {
 // 中身は pixel-figure の注文コード（order.js）と同じ：キャラ設定の「初期値とちがう所」＋裏の文字・リング → deflate → base64url
 // ドット版とまちがえないよう、頭の文字を "AF1-" にする（ドット版は "PF1-"）
 const AF_ORDER_PREFIX = 'AF1-';
-const AF_APP_VER = +'1' || 0; // 2026-12-13 この ページの バージョン（tools/build.js が 入れる）。注文コードに av として 入れる
+const AF_APP_VER = +'2' || 0; // 2026-12-13 この ページの バージョン（tools/build.js が 入れる）。注文コードに av として 入れる
 async function afPack(o, back) {
   const st = new Blob([new TextEncoder().encode(JSON.stringify({ ...pfOrderData(o, back), av: AF_APP_VER }))]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   return AF_ORDER_PREFIX + pfB64(new Uint8Array(await new Response(st).arrayBuffer()));
