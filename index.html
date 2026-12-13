@@ -479,23 +479,23 @@ const PF_FILAMENTS = [
   { id: 'K', name: '黒',     levels: [1],    look: ['#18181C', '#18181C', '#18181C'] },          // 0.08mm でも真っ黒（写真では3つとも まっ黒）→ いちばんうすい段だけ
   { id: 'R', name: '赤',     levels: [1, 2], look: ['#FF3600', '#FF2B00', '#FF2700'] },          // eSUN PLA+。0.16 と 0.24 は同じ色 → 0.24 は使わない（前の試し刷りで出なかった 0.08 も、今回は少しオレンジよりの赤で出た）
   { id: 'G', name: '緑',     look: ['#C8FF96', '#80FF61', '#41FF4C'] },                          // eSUN PLA+。とても明るい黄緑（前の画面の色 #149646 は こすぎた）
+  { id: 'M', name: '深緑',   look: ['#A8DCA2', '#6CBE68', '#56AE55'] },                          // PLA Basic ミスルトーグリーン 10502（2026-12-13 透明の スロットに）。look は まだ 仮（ブラウンの テスト板から 見つもり）→ テスト板で はかって なおす
   { id: 'Y', name: '黄',     levels: [1, 2], look: ['#FFEB1A', '#FFE111', '#FFDF0E'] },          // PLA Basic サンフラワーイエロー。0.16 と 0.24 は写真で同じ色 → 0.24 は使わない
   { id: 'S', name: '肌色',   levels: [3],    look: ['#FFFCF3', '#FFF3E9', '#FEF4E3'] },          // PLA Basic ベージュ。0.24mm でも ほとんど白（うすいクリーム色）。0.08mm は白と見分けにくい。厚みは 0.2mm 以上ほしい（前の試し刷り）→ 0.24mm だけ
   { id: 'N', name: '茶',     look: ['#F6A471', '#E26427', '#D3572A'] },                          // PLA Basic ブラウン（白の上では 赤みの つよい茶色）
-  { id: 'B', name: '青',     look: ['#81E8FF', '#06D5FF', '#00C5FF'] },                          // PLA Basic シアン
+  { id: 'B', name: '青',     look: ['#9DB0EC', '#5A73D8', '#3E58C8'] },                          // PLA Basic ブルー 10601（2026-12-13 シアンから かえた。警察の服・帽子など）。look は まだ 仮（パープルの テスト板から 見つもり）→ テスト板で はかって なおす
   { id: 'V', name: '紫',     look: ['#C5B2EE', '#907DDD', '#766AD4'] },                          // PLA Basic パープル
   { id: 'O', name: 'オレンジ', levels: [1, 2], look: ['#FFBA51', '#FFA222', '#FF9E28'] },        // PLA Matte マンダリンオレンジ。0.16 と 0.24 は同じ色 → 0.24 は使わない
   { id: 'H', name: '灰色',   look: ['#E4E7E4', '#CAD2CB', '#B5C2C2'] },                          // PLA Basic ブルーグレー（見た目は灰色なので「灰色」）。白の上では うすい灰色。白い部品のかげ・黒い髪のつやにも使う
   { id: 'P', name: 'ピンク', look: ['#FFA6BF', '#FF769C', '#FF6296'] },                          // eSUN PLA+
   { id: 'L', name: '水色',   look: ['#8AE4F0', '#45D3ED', '#3ACAD0'] },                          // PLA Matte スカイブルー
   { id: 'U', name: '薄茶',   levels: [1, 2], look: ['#FADAB1', '#F4C598', '#F2C199'] },          // PLA Matte ラテブラウン。0.16 と 0.24 は写真で ほぼ同じ色 → 0.24 は使わない
-  // 透明：2026-12-03 から キャラ・持ち物には使わない。ふちも基本は白（外枠を透明で刷ったら、ほかの色の 0.08mm と 0.16mm の差が出なくなった）。変換ツールでも はじめは「使う」を外しておく（frame）。テスト板にも入れていない
-  { id: 'T', name: '透明',   rgb: [208, 226, 236], hex: '#D0E2EC', levels: [3], frame: true },   // eSUN PLA+。白の上ではほぼ白。画面では見分けやすいよう少し水色で表示
+  // 透明（eSUN PLA+）は 2026-12-13 に AMS から はずした（スロット 5 は 深緑）。むかしの コードの 透明は もともと 水色で 作る（charagen.js の clear）
 ];
 
 // AMS のスロット番号（変換ツールのはじめの値・テスト板）。AMS の並びを変えたら ここだけ直す
 // 2026-12-05 の並び（AMS 2 Pro ×4 = 16スロット）：6 は PLA Matte ダークグリーン（まだキャラには使わない。テスト板だけ）
-const PF_SLOT = { H: 1, U: 2, N: 3, S: 4, T: 5, G: 7, B: 8, P: 9, R: 10, O: 11, V: 12, W: 13, Y: 14, L: 15, K: 16 };
+const PF_SLOT = { H: 1, U: 2, N: 3, S: 4, M: 5, G: 7, B: 8, P: 9, R: 10, O: 11, V: 12, W: 13, Y: 14, L: 15, K: 16 };
 
 function pfFil(id) { return PF_FILAMENTS.find(f => f.id === id); }
 // そのフィラメントで使う段（levels を書いていなければ全部）。試し刷りで出せなかった段・となりの段と同じ色だった段は使わない（KNOWHOW.md）
@@ -593,6 +593,7 @@ const CG_COLORS = {
   sky:    { name: '水色',     ramp: ['L1', 'L2', 'L3'] },           // 水色フィラメント（前は青のうすい段）。2026-12-03
   green:  { name: '緑',      ramp: ['G1', 'G3', 'G5'] },
   lime:   { name: '若草',    ramp: ['W', 'G1', 'G2'] },
+  darkgreen: { name: '深緑', ramp: ['M1', 'M3', 'K3'] },              // 深緑フィラメント（ミスルトーグリーン。2026-12-13）
   peach:  { name: 'はだ色',   ramp: ['S1', 'S3', 'S5'] },
 };
 // 透明は使わない（2026-12-03。使うとしたら まわりのふちだけ）。えらぶ所には出さず、むかしの注文コードの「透明」は水色で作る
@@ -1091,7 +1092,7 @@ function cgGenerate(o) {
   // ななめのとき奥の目（画面右）は1列せまく
   const farTrim = rows => turn >= 18 ? rows.map(r => r.length > 3 ? r.slice(0, -1) : r) : rows;
   pairArt(farTrim(gazeShift(eyeR, gazeDir)), gazeShift(eyeL, -gazeDir), eyeI0, eyeTop, cmE);
-  if (girl && !['smile', 'narrow', 'nemui', 'dot', 'maru', 'bikkuri'].includes(o.eyes)) {
+  if (girl && !['smile', 'sleep', 'narrow', 'nemui', 'dot', 'maru', 'bikkuri'].includes(o.eyes)) {
     const w = eyeR[0].length; pairArt(['..K', '.K.'], o.eyes === 'wink' ? ['...'] : ['..K', '.K.'], eyeI0 + w - 2, eyeTop - 1, { K });
   }
   if (o.extra === 'wrinkle') { const wr = fixed(skinR[2]); pairArt(['.KKK'], ['.KKK'], eyeI0, eyeTop + eyeR.length + 1, { K: wr }); }
@@ -1597,7 +1598,7 @@ const F3_OPTIONS = {
     snare: '小だいこ', bassdrum: '大だいこ', cymbals: 'シンバル', tambourine: 'タンバリン', kenhamo: '鍵盤ハーモニカ', takuto: '指揮棒',
     trophy: 'トロフィー', medal: 'メダル',
     train: 'でんしゃ', shinkansen: 'しんかんせん', car: 'くるま', firetruck: 'しょうぼうしゃ', patocar: 'パトカー', ambulance: 'きゅうきゅうしゃ', airplane: 'ひこうき', rocket: 'ロケット', dino: 'きょうりゅう', robot: 'ロボット', tsumiki: 'つみき' } },
-  eyes: { name: '目', items: { normal: 'ふつう', big: 'ぱっちり', kira: 'キラキラ', dot: 'てん', maru: 'まんまる', tsuri: 'つりめ', tare: 'たれめ', narrow: 'ほそめ', line: 'よこせん', smile: 'にっこり', wink: 'ウインク', nemui: 'ねむい', bikkuri: 'びっくり', gyu: '＞＜' } }, // よこせん = 「━」（2026-12-03）
+  eyes: { name: '目', items: { normal: 'ふつう', big: 'ぱっちり', kira: 'キラキラ', dot: 'てん', maru: 'まんまる', tsuri: 'つりめ', tare: 'たれめ', narrow: 'ほそめ', line: 'よこせん', smile: 'にっこり', sleep: '寝る', wink: 'ウインク', nemui: 'ねむい', bikkuri: 'びっくり', gyu: '＞＜' } }, // よこせん = 「━」（2026-12-03）
   brows: { name: 'まゆげ', items: { normal: 'ふつう', thick: 'ふとい', komari: 'こまり', okori: 'おこり', he: 'への字', heShiwa: 'への字・しわ', short: 'まろ', none: 'なし' } }, // への字（2026-12-12）
   mouth: { name: '口', items: { smile: 'にこっ', normal: 'ふつう', open: 'あーん', laugh: 'にかっ', grin: 'にんまり', oh: 'おっ', frown: 'への字', cat: 'ねこ口', tongue: 'べー', tooth: 'はっぱ' } },
   cheek: { name: 'ほっぺ', items: { none: 'なし', round: 'まるピンク', freckle: 'そばかす' } }, // 「ピンク」(横線) は 2026-12-01 にやめた（古いコードは まるピンク になる）
@@ -1690,14 +1691,14 @@ const F3_SLIDERS = {
 // 上下セットの服（下をえらばない）
 const F3_SET = ['nurse', 'dress', 'yukata', 'robe', 'overall', 'baseball', 'soccer', 'basket', 'judo', 'taisou',
   'hakama', 'santa', 'samurai', 'ninja', 'fireman', 'volley', 'rugby', 'amefuto', 'rikujo', 'swim', 'leotard', 'cheer', 'boxing', 'cycling', 'ski', 'fencing', 'karate', 'kendo', 'kyudo', 'sumo', ...Object.keys(F3_ANIMALS)];
-// 関節スライダー [キー, 名前, 最小, 最大]。右/左 は「正面を向いたときの画面の右/左」
+// 関節スライダー [キー, 名前, 最小, 最大]。キーの r/l は「正面を向いたときの画面の右/左」。名前の 右/左 は キャラクターから 見た 手足（2026-12-12：r＝キャラの 左）
 // 横に上げる は 2026-12-06 から －40（体の前で 内へ よせる。楽器を まんなかで 持つため）まで
 const F3_JOINTS = [
   ['からだ', [['lean', '前かがみ', -20, 50], ['headYaw', '顔を横に', -70, 70], ['headPitch', '顔を上・下', -35, 35], ['headTilt', '首をかしげる', -30, 30], ['jump', 'ジャンプの高さ', 0, 20]]],
-  ['画面の右の腕（持ち物はこちら）', [['rRaise', '横に上げる（－で 内へ）', -60, 180], ['rFwd', '前・うしろ', -120, 180], ['rTwist', 'ひねる', -180, 180], ['rElb', 'ひじを曲げる', 0, 150]]],
-  ['画面の左の腕', [['lRaise', '横に上げる（－で 内へ）', -60, 180], ['lFwd', '前・うしろ', -120, 180], ['lTwist', 'ひねる', -180, 180], ['lElb', 'ひじを曲げる', 0, 150]]],
-  ['画面の右の足', [['rLift', '前に上げる', -60, 120], ['rOut', '横に開く', 0, 90], ['rKnee', 'ひざを曲げる', 0, 160], ['rRot', 'ひねる（つま先を外へ＋）', -90, 90], ['rAnk', '足首（つま先を下へ＋）', -40, 90]]],
-  ['画面の左の足', [['lLift', '前に上げる', -60, 120], ['lOut', '横に開く', 0, 90], ['lKnee', 'ひざを曲げる', 0, 160], ['lRot', 'ひねる（つま先を外へ＋）', -90, 90], ['lAnk', '足首（つま先を下へ＋）', -40, 90]]],
+  ['右の腕', [['lRaise', '横に上げる（－で 内へ）', -60, 180], ['lFwd', '前・うしろ', -120, 180], ['lTwist', 'ひねる', -180, 180], ['lElb', 'ひじを曲げる', 0, 150], ['lElbX', 'ひじの位置 外・内（外へ＋）', -8, 8], ['lElbY', 'ひじの位置 上・下（上へ＋）', -8, 8], ['lElbZ', 'ひじの位置 前・うしろ（前へ＋）', -8, 8]]],
+  ['左の腕', [['rRaise', '横に上げる（－で 内へ）', -60, 180], ['rFwd', '前・うしろ', -120, 180], ['rTwist', 'ひねる', -180, 180], ['rElb', 'ひじを曲げる', 0, 150], ['rElbX', 'ひじの位置 外・内（外へ＋）', -8, 8], ['rElbY', 'ひじの位置 上・下（上へ＋）', -8, 8], ['rElbZ', 'ひじの位置 前・うしろ（前へ＋）', -8, 8]]],
+  ['右の足', [['lLift', '前に上げる', -60, 120], ['lOut', '横に開く', 0, 90], ['lKnee', 'ひざを曲げる', 0, 160], ['lRot', 'ひねる（つま先を外へ＋）', -90, 90], ['lAnk', '足首（つま先を下へ＋）', -40, 90]]],
+  ['左の足', [['rLift', '前に上げる', -60, 120], ['rOut', '横に開く', 0, 90], ['rKnee', 'ひざを曲げる', 0, 160], ['rRot', 'ひねる（つま先を外へ＋）', -90, 90], ['rAnk', '足首（つま先を下へ＋）', -40, 90]]],
 ];
 const F3_ZERO = {}; for (const [, js] of F3_JOINTS) for (const [k] of js) F3_ZERO[k] = 0;
 const F3_POSES = {
@@ -1871,7 +1872,7 @@ const F3_CHEEK_COLORS = {
 };
 const F3_GLASS_COLORS = {
   black: { name: '黒', key: 'K3' }, brown: { name: '茶色', key: 'N3' }, red: { name: '赤', key: 'R3' }, pink: { name: 'ピンク', key: 'P3' }, orange: { name: 'オレンジ', key: 'O3' }, yellow: { name: '黄色（金）', key: 'Y3' },
-  green: { name: '緑', key: 'G3' }, blue: { name: '青', key: 'B3' }, purple: { name: 'むらさき', key: 'V3' }, gray: { name: '灰色（銀）', key: 'H3' }, white: { name: '白', key: 'W' }, sky: { name: '水色', key: 'L3' }, lightbrown: { name: 'うす茶', key: 'U3' },
+  green: { name: '緑', key: 'G3' }, darkgreen: { name: '深緑', key: 'M3' }, blue: { name: '青', key: 'B3' }, purple: { name: 'むらさき', key: 'V3' }, gray: { name: '灰色（銀）', key: 'H3' }, white: { name: '白', key: 'W' }, sky: { name: '水色', key: 'L3' }, lightbrown: { name: 'うす茶', key: 'U3' },
 };
 // ほっぺの色キー。freckleDef = そばかすの「おまかせ」の色（f3FreckleDef：はだ色は茶 0.16mm、ほかのはだは 0.24mm）
 function f3CheekKey(o, freckleDef) { const c = F3_CHEEK_COLORS[o.cheekColor]; return c ? c.key : o.cheek === 'freckle' ? freckleDef : 'P2'; }
@@ -1941,7 +1942,7 @@ const F3_EYES = {
   kira: ['KKKKKK', 'KIIIWW', 'KIIIWW', 'KIIIII', 'KIWIII', 'KIIIWI', '.IIII.'],
   dot: ['KK', 'KK', 'KK'], maru: ['.KK.', 'KWKK', 'KKKK', '.KK.'],
   tsuri: ['....K', '..KKK', '.KIWW', 'KIIII', '.III.'], tare: ['KKKK.', '....K'],
-  narrow: ['.....', 'KKKKK'], line: ['KKKKK', 'KKKKK'], smile: ['.KK.', 'K..K'], nemui: ['KKKKK', '.III.'],
+  narrow: ['.....', 'KKKKK'], line: ['KKKKK', 'KKKKK'], smile: ['.KK.', 'K..K'], sleep: ['K..K', '.KK.'], nemui: ['KKKKK', '.III.'],
   bikkuri: ['.KKK.', 'K...K', 'K.K.K', 'K...K', '.KKK.'],
   gyu: ['KK..', '..KK', 'KK..'], // ＞＜（2026-12-06）
 };
@@ -3032,6 +3033,8 @@ function F3Engine(canvas3d) {
       const hand = new T3.Group(); hand.position.y = -fa - 0.5; elb.add(hand);
       rig[s > 0 ? 'rSh' : 'lSh'] = shd; rig[s > 0 ? 'rEl' : 'lEl'] = elb; rig[s > 0 ? 'rHand' : 'lHand'] = hand;
       for (const f of armAdd) f(shd, elb, s);
+      // ひじの 位置（2026-12-12）：上の 腕の 部品を 1つの グループに まとめて、ひじを 動かした 時に たてに のばす・ちぢめる
+      const upG = new T3.Group(); for (const c of [...shd.children]) if (c !== elb) upG.add(c); shd.add(upG); rig[s > 0 ? 'rUp' : 'lUp'] = upG; rig.ua = ua;
     }
     // ---- 脚 ----
     rig.feet = [];
@@ -4479,6 +4482,15 @@ function F3Engine(canvas3d) {
     for (const [s, p] of [[1, 'r'], [-1, 'l']]) {
       rig[p + 'Sh'].rotation.set(-rad(j[p + 'Fwd']), s * rad(j[p + 'Twist']), s * rad(j[p + 'Raise']));
       rig[p + 'El'].rotation.x = -rad(j[p + 'Elb']);
+      { // ひじの 位置 XYZ（2026-12-12）：肩から ひじへの 向きを かえ、上の 腕の 長さを のばす（0.6〜1.5倍）。X は 外へ＋・Y は 上へ＋・Z は 前へ＋（体の 向き）
+        const sh = rig[p + 'Sh'], up = rig[p + 'Up'], el = rig[p + 'El'], ex = +j[p + 'ElbX'] || 0, ey = +j[p + 'ElbY'] || 0, ez = +j[p + 'ElbZ'] || 0;
+        if (up) { up.scale.y = 1; el.position.y = -rig.ua; }
+        if (up && (ex || ey || ez)) {
+          const d0 = V(0, -rig.ua, 0).applyQuaternion(sh.quaternion), t = d0.clone().add(V(s * ex, ey, ez)), L = Math.min(rig.ua * 1.5, Math.max(rig.ua * 0.6, t.length()));
+          sh.quaternion.premultiply(new T3.Quaternion().setFromUnitVectors(d0.normalize(), t.normalize()));
+          up.scale.y = L / rig.ua; el.position.y = -L;
+        }
+      }
       rig[p + 'Hip'].rotation.set(-rad(j[p + 'Lift']), s * rad(+j[p + 'Rot'] || 0), s * rad(j[p + 'Out'])); // y：足を ひねる（XZY なので いちばん先に＝ももの じく まわり。外へ＋）
       rig[p + 'Kn'].rotation.x = rad(j[p + 'Knee']);
       if (rig[p + 'Ank']) rig[p + 'Ank'].rotation.x = rad(+j[p + 'Ank'] || 0); // 足首（つま先を下へ＋）
@@ -4750,7 +4762,7 @@ function F3Engine(canvas3d) {
         const bx = (right ? x0 - 1 + bG : x0 + w + 1 - bw - bG), by = y0 - 1 - bh - bY, RB = tilt(BS, bT);
         art(RB, Math.round(bx + bw / 2 - RB[0].length / 2), Math.round(by + bh / 2 - RB.length / 2), { K: browK }, !right, [face, hair]);
       }
-      if (o.extra === 'lash' && !['smile', 'narrow', 'line', 'nemui', 'dot', 'maru', 'bikkuri'].includes(o.eyes)) art(['..K', '.K.'], right ? x0 + w - 2 : x0 - 1, y0 - 1, { K: 'K5' }, !right, [face, hair]);
+      if (o.extra === 'lash' && !['smile', 'sleep', 'narrow', 'line', 'nemui', 'dot', 'maru', 'bikkuri'].includes(o.eyes)) art(['..K', '.K.'], right ? x0 + w - 2 : x0 - 1, y0 - 1, { K: 'K5' }, !right, [face, hair]);
       if (o.extra === 'wrinkle') { const A = sca(['.KKK']); art(A, x0 + ex - Math.round((A[0].length - 4) / 2), y0 + h + 1 + ey, { K: pfKey(sk[2]) === pfKey(sk[1]) ? 'N2' : sk[2] }, !right, [face]); } // しわ（はだと同じ色にならないように）
       boxes.push({ x0, y0, w, h, right, s: e.s });
     });
@@ -4979,6 +4991,8 @@ function F3Engine(canvas3d) {
       if (kind === 'j') {
         const lim = LIM[key]; if (!lim) return out;
         const v = +o2.j[key] || 0, m = key.match(/^([rl])(Raise|Fwd|Twist|Elb|Lift|Out|Knee|Rot|Ank)$/);
+        const me = key.match(/^([rl])Elb[XYZ]$/); /* ひじの 位置（2026-12-12）：ひじから その向きへ 矢印（手前・おくは ⊙） */
+        if (me) { const el = rig[me[1] + 'El'], set = x => { o2.j[key] = x; applyPose(o2); }, [a, b] = span(v, lim[0], lim[1], (lim[1] - lim[0]) * 0.3); const r = moveArrows(set, v, a, b, () => [Wp(el)]); if (r === 'depth') { const c = P(Wp(el)); ring(c, 2.8); dot(c); } return out; }
         let cands;
         if (m && /Raise|Fwd|Twist|Elb/.test(m[2])) { const hd = rig[m[1] + 'Hand'], el = rig[m[1] + 'El']; cands = [() => Wp(hd), () => Wp(hd, 0, -1, 6), () => Wp(el)]; } // 手の前の点：ひねる時用
         else if (m) { const ft = rig.feet[m[1] === 'r' ? 0 : 1], kn = rig[m[1] + 'Kn']; cands = [() => Wp(ft), () => Wp(ft, 0, 0, 0.9), () => Wp(kn)]; }
@@ -5732,7 +5746,7 @@ const PF_BACK_FONTS = {
   cursive: { name: '筆記体（太）', css: '400 {px}px "Pacifico", cursive' },
   cursive2: { name: '筆記体（細）', css: '700 {px}px "Dancing Script", cursive' },
 };
-const PF_BACK_COLORS = { K: '黒', R: '赤', B: '青', G: '緑', Y: '黄', O: 'オレンジ', P: 'ピンク', V: '紫', N: '茶', H: '灰色', S: '肌色', L: '水色', U: 'うす茶' }; // 白は台座と同じ・透明は見えないので無し（水色・うす茶は 2026-12-03）
+const PF_BACK_COLORS = { K: '黒', R: '赤', B: '青', G: '緑', M: '深緑', Y: '黄', O: 'オレンジ', P: 'ピンク', V: '紫', N: '茶', H: '灰色', S: '肌色', L: '水色', U: 'うす茶' }; // 白は台座と同じ・透明は見えないので無し（水色・うす茶は 2026-12-03）
 // お店の標準サイズ（converter の初期値と同じ）
 const PF_STD = { heightMM: 50, marginPx: 2, holeD: 3.5, totalMM: 2, initMM: 0.3, layerLow: 0.2, layerHigh: 0.08, layerBand: 0.1 };
 // 色（最大 0.24mm）が始まる所 = 全体 − 0.24mm
@@ -5789,9 +5803,9 @@ function pfFromOrderData(ord) {
 // ・テーマは、ここに書いた順にならぶ。同じテーマのパターンも、書いた順
 const F3_TEMPLATES = [
   // { theme: 'スポーツ', name: 'サッカー', code: 'AF1-....' },
-  // 2026-12-12：アニメ版の 登録画面（お店の パソコン）の 一覧を そのまま 反映（2回目：15こ。SHA-256 で 一覧と 同じ ことを たしかめた）
-  { theme: '女の子', name: 'パターン①', code: 'AF1-XVHbrtowEPyXeV4kHAIh-1ZVvUg9UquCenk0xIe4GDt1nEboiH-v1gkH6Tx5Z2Znb37BP7AiBPALTsY3JoJxstGB8KyP5ie4LqbwM7iuCcfWevBmS-j_DjoasKoIrbbi7IK_YkLvgwtCHdtwDDP3IzjwdjmBfejAZTmBnW0M-K5o636BF0o98A6sluUDP4E3S0Ky5t7o4AYDQt_Zs9mBq4JgrqYHw-sYwwjCJQyplQWj9chyLqty-El34Lqcs7JQybrGnAWU9QxyniIkmR8u-BMyeMwRfCOTHEJK4SJX0T71r8TbeduQh5R3hveM0XqTL5fuTDQNCDaZS27tnO1CNzNvD37VI3hVELrQGzBA-CPf3Brd_BZtUci9jW6-2XRswWo1wb11CbwhxO_ailVtakL8ODbgRbkixP1o-yQFhP_gDjnb5QRVE9ysFwSX1fWaEJ_scwJvJfw6JHCpCPGLN9JgtZRuQWpWW0J858_gak1wk6uS-pNLotklA7uHy82u241wkE2jSPVS_k1HDU5xMLfbfw' },
+  // 2026-12-13：アニメ版の 登録画面（お店の パソコン）の 一覧を そのまま 反映（3回目：20こ。一覧ぜんたいの SHA-256 5f09d082… が 一致）
   { theme: '女の子', name: 'パターン②', code: 'AF1-XVHLbtswEPyXOa8Ly7ISeK9FixY9FEgL9HEjpbXFmiYNkrKiBj6kh_xAP9E_0tKSmqC3mdmZWYL7gBO4IHjwA1oxuzaBb0uCFmsHcEXYqlq-gDcTfAculiWhbo3LcElolQlgpN443TkQtHK7CEY8mv0AggxypQdjZaSfwJsVwXdJwmtvfc7XQdQBhOSPYDRBYhzZbPBBuV0u0D4lf5hlbbssqroWl2bRqVPeHFt_Xa29T3Hizznvmpxs1b9YkAYEk-QAxtb6XsLE_9umVb1_P9qCco2PEroX8uw-Grd_IX8A396MfXdfweUEvz3D7-BFsSYMqgcXFUGsnMCLFeHoo4ABwo98rXCnTBaK9YoQ3vYNeFGWhPC5NzGBF1VFsJNpnfE82CwJ9o3V4KKozoTeNLnnTNC5OMl9-nuOy6-ny-PT5fF3_jbzU8A3ryrCfX7gijDkoizUrQoKnEIndM1-dDOL12Jsg3cJhJOENI_0NoiM5Hz-Aw' },
+  { theme: '女の子', name: 'パターン③', code: 'AF1-XVLLbtswEPyXOW8Ay5Yf2ltR9AE0QILaaNojba0t1jSpUnRUI_C_F0vJNZCTdnZnZh_iG17BBSGA35BC-xytT2DsXeglgnAQX0sE42CjA6ERe2gSuJhMCdtQX140nhH2Zicv4Go6hF_BVUXYNdaDFytC9-dsooCLJaExVi3b4C8Y0MfggqZ2TdiFMfcjOPBqMoBNaMFlOYC1rQV8qxjrfoIfiuKO1zpUeceP4MWEkKzcGm3dWUDoWnuUNXg5JchFOjC8iTH0IJzCOTW6ebQeuZxtixx-MS24KkdWLix1XZGjgrIaQeYVpLcFwwV_QAb3OYKvdZJtSCmc9CrGp-5_4v28TchD6neEN0ZvveTLpVsmSg2CTXLKrZ2zbWjHzPuDX0wPnq4I4uQVvCC0oRMwQPitj6MRU_9S0sNUDy-mfrZp14CL2QA31qUsjN-NVWmxqAjxc1-DH8oZIW562yU10Pwnt81slwlFRXBjfUpwuTqfE-Kj3SfwSsOncwKXBSF-86INZhPtFtRzuSLED_4IXs4JblAt1X9QaTSqdGB3V7lRdSX0-V0VV8JWV76My-4aEw04xbMQuszBPgaf9C_to5oOtSR_05MH743r5Hr9Bw' },
   { theme: '男の子', name: 'パターン①', code: 'AF1-XZHNbsIwEITfZc6LhCkpZK9Vf6RyqApS26MDW5Ji4tRxQIB492qTtKCevDP-vDu2T9iBDcGDT_i0S3kDpzfUlk_gNCXU340NAjYTQm6LAMauzn2IIGS2XNdgHIv10a7RAXfeeaUyZ5eb3lv4CjzqOyxs4d7BA2Mueg6eXskZ-HZIiIVcujUCghxEB7qi7NUcbDSaHOTRVuB0TMiC33_oAMLWNzFXJkkJy1xk04pRL9ojhhA1H5wv9RLRV5epvlzppMzH6LdgVLaM9Z_xL12d-zaerr38JfZd4tzGXyfICoSD3YMH4ymh8rWAAcKX_oYTW4LNiJCLXX0oZsadeCniMgenhK9mqw9LCK-20ONmSAgP-5X2TAjh3mXgyZDgrgDXAklCcO3-VMlZ8RnBg5HWz6UI-EaBzp5o2blpcj4TMo0YfASnQ31LGyw4hkbO5x8' },
   { theme: '男の子', name: 'パターン②', code: 'AF1-XVJdb9swDPwv98wCsdMkDd-GYR_ACnRoA7R9lGM61qJYmSzHc4v894Gy0wx7uzsdjxSld5zAGcGD3xH98WewTQQjBmMbEGqxuzqCs9mcUPhyeFa8IJhw2IDXa0JltvIMXs9H-H1U29-dCQLOVoTa2ADGqa19iCAUptm1YLzZ3ZvZYTR89s6rq3Bmu5-0jT-C8ylhY6x7Ad9k2ZU_ge_-offg5YwQrVzTOgFBBtGGu6EbyRM408lkkG_mCF7fEorg-1fNJxx8F2v1LNaEbS2yTySfSCrJSPd17eObUjsVPkZ_AONomth-CP_N09Y-DVSYIJX3cZIurt42klYQL0qQEgQbRaO3JkzkBTwfkU6ez0b8mK4xywiD6SddnJzG1zj6VsAA4Zc-ei2mfFXbPKdENtZF8JIQHo1V6zIjhK99Cb5Z3BLCprdtHBcVvrgCrKqbzHlOcMmcKbp4FytCuLdVBCf40EVwrgk_GtFvMk8NvXpXd4TwqdmDVwuCG6uWc4JLVSn3UqWGa5Wbqs6E3pZqOBMKveUwrWFbm2DAMXRCaJMHVfBN-pZV0NDxLMqf-NCAK-NaOZ__Ag' },
   { theme: '男の子', name: 'パターン③', code: 'AF1-XVJdb5tAEPwv87yWjG3ssK9V-qFaapVYStq3w17DxcDR4zAlkf97tWDiKm87w8zu3LJvOIMjggO_Ibj6p7dVACN4YysQcrFZHsDRfElI3aF_0jomGF_uwElCOJq9PIGT5Vh-HdnmT2u8gKMNITfWg3FucucDCKmpsgaMV5u9mgyj4JMrnKrSwuxPV27navDi2mFnbPEMnkXRDT-C7_6DW_B6TghWbt1aAUF60YFZ347gERxpMunli6nByYqQetf90v6E0rUhV02cEPa5yGkAiysYLBHpvm5zXHXQSakLwZVg1KYKzTvxIU-Tu_eIna1keG-YGC8HEGwQ7VO2TW5PJnNXagtGJWFCD8_gxVRr_GUyod_6mLWue3_6FqT8uOHedODZKiJIIWfwklC7RsAA4UUPohBTgaMF4aUt62GQfzBWNcs5wX_uDuBZvCb4XWebAJ7drQjFpCEUgySabwjFVbJW-r5IhxX6rT2qbRET_PdK1BUTipHeaDmySXwhdPagJ3UhpBqvV-Ncf4rxBhx8K4Rm0ODoXTXc2tGrffwW5G_4UYGPpmjkcvkH' },
@@ -5799,12 +5813,17 @@ const F3_TEMPLATES = [
   { theme: '幼稚園', name: 'パターン②', code: 'AF1-ZVPJbtswEP2Xd6YLyfE616IbmqJFYjR1bpQ8kdjQpErRUZTAh_bQW78yP1KMljhoT5o382bhm9Ej7kCpggc9omC34wBCYYKFQsmmKCNotVbI_K69AqXpUiFja1vQWaKgw34DWi866xyUJgsFy8VGqInCjc75CrQ-U8hL40DpPFGofxx0YJAUK7WRlpV3LRQy7YoahAdTPOgCffi1t144mdX57eDbaGO_gSZnyxPegtLpCV6CVukJnoMWiUI0fKp3YChwy9Jyr8MBCnt_iCUIzoe9FhUK_cAg3ATvYs--HHTglt_pCrSeKWTBN1uZpzc3xkZhDfUkY74WDZhvOzAdQFcgVYi-AsF6J4-OvjrN6N1Opsx8jH4vSmkX62fHyKuME2nq0nePke8AR0ZjHHfiRRDYZb4H_4RNZGly2GeBrdWD56sO3ZSZzm8_9Awxq34fo_d55uAb98L_UZSYK-S6EvPVvF_KJ67LMcXKpY15ua42fB__X3t8D1otOmsL6srEC7mC6bS35QL6-MV1N7AM3zNmA9i-BNegSbpKFFrdgOYzBbZ8B1oqVL6WtUPhu_wbJevdVkgTOXtBX0zMS9BCIVxoI-TJSiG8bXZ9pbBpTB1BMwU7EGZzBTu4J-tEwb6xWSfOUaExO_kljgqZNIx8L4t6-vX76ecfWaWRM5yJePegyVKMVsZfyiXpoEExHFh1iZ_diOqu6vP13nGIYyi7Ccw9OB7_Ag' },
   { theme: '消防', name: 'パターン②（消防士）', code: 'AF1-XZLLjtowFIbf5V8fKgwDJGfX6VVq1VYwasvSCYa4JDF1HDJ0xGJmMc_S9-JFqpNLkWZlf-di_z6_H3AEK4IDPyAzdpcFsBqPCVudmh_geNptP4LjmFD9rrU3YLUgJLrcVWCUutSFASHT1n93OTiKOnhdhBV43tOdO4Anix60zX-CR9PZldfduQPegkez6ZVX4Ehd8XN3T7DmjcudByPJa5Fx0D7I0ZNxt38LjiOCOZmV3RgwliAk3jUi3u2dtyDs9B9Jbb0rA7pisBI55mQ-6AM4vum61uCRIhSuDpnUzGJCmhmzb2HSQ9uiCEEeja31ptAlWh7kOq_LnQhOXAiuAOOgy1D9D7x4VpU5I4pl7fFaodN9a0DoL-tgyO-8PoFQl_ZLXbxsqkt7q9P9J7B61ZoRljI9FRFOugFPCCY3R_CCcHCVTAmEX92H0Zu11IzEJqM332xIs7bFL7WVWjUbE_z7ZiOGKIK_a2wVwHMJv8sTsFic99VzQt4GozOhad1SZ0IilwVzL6-7PD1fHp8vj39lBlZMuxHZ9-CYcBLhU-E0016Dg68Nta1fy4Gq7hcMVh-ND0Mq2XpjOjif_wE' },
   { theme: 'スポーツ', name: 'サッカー①', code: 'AF1-XVLLbtswEPyXOa8LS4lja29t0QeQoCnioGlQ9EDJtMWYFl2Siu0EPqSHfEv_Kz9SLCXXRU7k7M7OPh9xD84IDvyIWptFHcHZcEiYq0rfgIuT7vsZXBSE8KtVXoOzMaFWxoMR1s5HEErVLAIYD2bxoBbo_O-ddUIqraqWve2bs-BJL_B2Fafgcd6ha7cG573rWhn7HTzIsiOegif_wQvw2ZAQjT4majUIeqellpmLHZiamQbjSur0biM-t3TegLBQD-IKwui44Ez60zv9Sa3BxWkXdCu1EFaujbVwRgWhqrVeJpD3IIVkhCitILiq0h4JHkt0TcpVuhjdCoy1amL4Z3jVSqhd6kXeHh4YG9PoNNR4sHg9A8FELbKlshaEtjFf2tXrTbSNeaeq5Tk4ezPqQmQRp4QQ1WodwD8eEdN-dRKtjiVtweMRYQceZ4QgEoI9eJAX-5-EndqABydDgrb6HjwirF2QMYNwJ7dmtWrAmexdq9mt8IUu4KuJVS2zHhLu2pVcBMFfKSMCufw_bmbgwVlB8NcbE2IauP9gS_DZmGB7rgjaxB1PCLanDrKCYBN5JEVfmLlYc_mfN1riRgTbmeVM7WUrGUSi808me8ImXVS2J5TST9RbGdbL7-eXp-eXpz-yKSOHdSrT3UraPE0svVWtvAJH32pKoZfNAYXuUufeNXK799rHg6uce0kvYL__Cw' },
-  { theme: 'スポーツ', name: 'サッカー②', code: 'AF1-XVLLbtswEPyXOdNF5PilvSV9I0FT1EHboOiBltcWY1pUKcqOGviQHvID_cT8SLGkHQc9SbM7uzu7nHtsQJmCA91jydWcPQhL4y0USjbLMoCykxOFhS74Gyg_Tb8fQHmu0PxqtWdQNlYotZHi2lUdFGa6WjYgVLrSa0ZKf3UWNJkkcLYOU9Boj65dDerv25wVBQiFNfW-8Fob-x3UOx0e8c1xrMBzUG94esRT0CQ7wss0OBh-7awToTPbiq5a-yCt-yfp_w0onyhwxyK_WRsrLO54auYMwhdZzrutZN3KeQOFpf4tqUYYiQvKRBx3_F7XoHyQim5AvUxh7dpQCmeYKxQl8yqC_h7EkkwhyE3QuKJgjwiP2l0VZ81cCG4tZ9dVaJ4D_-3YlC5tU7oDPDC2pkqvEw4Rz3MomMDSdqat3aPnnmyWcbQuVh9fxCu96V6EL9LWbWU-tS_06GKFGD3XxeoClL0apvZT0Hig0AS9rhvQj3sEUVxzlFMcl7kDjYcKHWicKTTSQrCXN8x3PxU6vQX1BkMFtrwBjRVq18gDQeFWnG5ZV6CsLx7X8xvhD7IEPptQlOI0hdt2LZ5U8F-0kfq-_L_bzkG9Ua7gr7emCfGl_Fs7A43GCnbPzUYKNnLFdnZPHeQKNnJjr0uzCCJb5F9UzCAxuE3hiXS7amWAdEj5yWSnsI1OzHYKM9km8J2c6unP49PD49PDX3lhI4YcyG3vxHL9eK_4LUrtNSj4llUsvaoOqEkOX3hXBShs2IdDarbwMl7AbvcP' },
+  { theme: 'スポーツ', name: 'サッカー②', code: 'AF1-XVLLbtswEPyXOa-LSH5qb0nfSNAUcdA2KHqgZdpiTIsqRdlRAh_SQ36gn5gfKVa046An7uzOPjkP2IATggM_YKnLufZgLI23IBTaLIsATk5OCAuV6-_grB_NT-AsI9S_G-U1OBkTCmUkuXJlC8JMlcsajFKVaq0Rw9-cBU8mEZyuwxQ82qNrV4HTfZnTPAcjt6baJ14rY3-Ae_3hEd8c2wo8A_eG_SOegifJEV7ExsHot846GXRmG5mrUj5I6fQk2u_A2YSgWy3j12tjhaVbPTVzDcaVLOfdVqJu5bwBYanuJVQLI3LBiQynW_1RVeBsEJNuwL2EsHZNKIQzzAh5ofWqA-kedCkJIchNULs81x4dPM7uyq7XzIXg1nJ2VYb6xfHfjnXh4jaFO8ADY2vK-Dvh4PF6DoIJWsrOlLV79FJTm2XXWuWrz6_8pdq0r9znceumNF-aV_OofIXOe6by1Tk4eTOM5afg8YBQB7WuavDPBwSZuNLdOPlxmTvweEhoweOEUEsJwV7-MNv9IrRqK1IZELTVG_CIULlaPgiEW1G61aoEJ6loXM1vhD9IIvhqQl5IOuG2WYsmCfZKGclPRgT7YTuPUrLXW1MH8CAj2Pd2Bk5Tgt9zO7vj9kYZwe_JCcF33NGYYC_MIoAnYl42EpWy56XWsYOP8V4q60V3f7gjbDslJjvCTLYJ-k5O9fzn6fnx6fnxr_ywEUEO5LZ3Irm0u1f35oXyChx8o6lLvSwPqI4KX3hXBhA22odDaLbw0l7AbvcP' },
   { theme: 'スポーツ', name: '野球②', code: 'AF1-ZVNNU9swEP0v77x0IuOEWLeWaWEGpnQgQ0tvsqPEahQrlWVCYHKAA7-l_4s_0lnJCZ305H27b1dvP_yEe0hBcJBPqLWZ1wFSDAYE5ZeXkCIfEGaq0t8hi-NknkMWBaH93SmvIcUJoVbGQ6JdOR9AKFUzbyHxaOaPao4UP3XWMam0qlr0vltnIcd9gY_LcAN5kiU0cSvIrA9NlLE_II-EeMc3kON_4CXkaEAIRr8_1GkQ9EazlqkLCdyYqYbENev0bs0xt3DegDBXjxxqmZG4kIL70xt9plaQRZ6S7lgLYem6UDNnWBCqWutFBFkPYoogBG4FpWp1qaxFdNwqD5lFc6d3XZvA75YuBLeExEo1od07DmmqqnQTDqfa1i62y98e7hNNo-PcAyRqbZc6JHhY2QS9jII53jXma8dQgFCp1UQ_cP5ZQhexicQ5lNI15rTmNiO5a8wnVS0uIMWH4b7S_0cRziHHRbTuYvFaheu4-2FSxkBkvc2LKHr7J19uTtioNWSWE7TVfN05YeVaXiwIv9Khq-kds45GQ4romwlVDTki-GtlmHzEl--_rKdcVRD8ZG3awM-x_7Mt03Xann58TLCRnRPsjjseE2zkckv-qgtJu79oNP86Q4LdO-3OuSWs45GKLaFkwSEN_e3l9e359e35D2_W8K3mPMsHVsXGhseUxfHWyivI4DtNMfuq2aE23f_Mu4b3e6992IXKmWcFDLbbvw' },
   { theme: 'スポーツ', name: '弓道①', code: 'AF1-bVHRbtswDPyXe2YB24lbm6_D1gIbsCENurVviq3YWmQrk-UGXpF_Hyglw7Dt7Y53JI7kG17BOcGB39DpsdUejM54C0KvTdcHcJ5nhL1q9FdwVSX4AK5qQtObEVwSph-z8hqcl4ReGZlydOOCxN4566S0s6o5XGpPzoLrOpGtO4Jv14k8mlaDM4Je9CRdpgOhUz81GHvvxoCoPUq0KsJ7dRSyimRrbAAXhMHNoRdXsZaoWh-ErK4kNhWEzqpp-h3Ru9MIQpBEOCxz6xK7Gkb1KmvtXAhu-Hsx5Qf3z7Ym6AGMZR7MhT0pH88u-H9uiZmtE_4GvikTfI5xBb2AiyzBjRgu5c1LHLuok9QKwtFNcjQQvsuHe63aZxHLiiL5YkLTxwf6jTLirVcE_-HUyqEIfnsyUwDf5AXBv7c7cLki2D_MNpqrNcFezbd3BBvNlcz4ZPZxBMF_nuUzUvw4ag2WriTnNcEmOSPYJOd35zNhJ9GbXnkFDn7W5_Mv' },
   { theme: 'スポーツ', name: '弓道②', code: 'AF1-bVLLbtswEPyXOa8BPaxE2mvRB9ACCRIjjXOjbdpiTYkORUVQA_97sWQcBG1vM7vDwc4uX_ECzgkO_IpWm0MbwHmeEfZqq3-C6zrBb-C6IWxb04MrwvA8Kq_BeUVolfGfnHUejI1V2yNS7cFZcNMksnIn8NUykXuz0-CMoGc9gGFNr0HYeDcJdUfnDQidG0MLRu98pywIB_Vbg7H3rg-Ir-9l3DrCr-okpIxkZWwAF8lTRFmZ8Bq8KN6spV4sJZXWRyHlhUSvgnCwahjes3k39SAEiYLjPO5cYg_Kxy0Gd7poe_UySyIXguv-Xo7ynftnYyboDox57Mwbu9gK_p86xlom_AheVAmu4-SCnsBFluDdY8od8VO0ndUEXsjyTm6QtYLwK_0DtVtLs6opklsTtm08u79TRrRNSfBfpp3sjOBXkxmCmBUE_9luwFVJsB_ENorrJcFexFfXBBvFtXj8MPtoQfA3o9xOit97rcHyKrXzhmBTOyPY1M6vz2fCRkb3LoCbTK6ovAIHP-rz-Q8' },
   { theme: 'スポーツ', name: '弓道③', code: 'AF1-bZJBc5swEIX_yztvZgCDi_faaZtbZhxPmuQm27KtWCBXCFOa8X_vrAQ5NL29b_VY9LT7jis4JzjwO07aHE8BnOcZ4aB2-ie4rpO8B9crwu5kWnBF6H71ymtwXhFOyvivzjoPxtaq3Rmp9uQseLVKsHEX8LJM8Gj2GpwR9Kg7MKxpNQhb7wZBd3begNC4PpzAaJ1vlAXhqP5oMA7etQHx60e5bh3lD3URWETYGBvAReoppmyR9Av4rphaS70oJZXWZ4HFDLFXQTha1XUf2bwbWhCCRMF57Pcu0ZPy8RWDu8zeVl1HSeRCcM2_j6N84z69mAm6AWPsGzNRbFsk_T93jFUm_RwvIGoKKPIVvEhq_SzVaoIXiTrZ169yskpQRF8-g_iKGcS3XBJGNcRbaauvcYYX18lQgvPmPPYgvMky-bUyUl9kBP992EvfiuA3g-kC-K4sCf6b3YK_VAQ7uwuCndwiZ3eVE2xy1wT_0AdwSbBJ3AhD3Kj8RtjK30cJlckwlVfg4HtN6KLnY3u2B6_1fBb07_DQgg_Kdvp2-ws' },
   { theme: 'スポーツ', name: '弓道④', code: 'AF1-bZJPb9swDMW_yzuzgO3YWcLr_nWnAmnQtb3JCeOokS1Plpt5Rb77QDvuoejtPfInigT5hldwSvDgN1TS7CWAUdngQDiKrY4RnKYJ4WB28hu8Wk3yFrxaE3ZH24ALQvenN0HAaUE4GqtVWt8MIJSmqTowdtJECZjSD96B1-vJbH0LXuaTubd7ASeE1oT4TQsmhMr8EzAOwTcRBBnkXttajfKnadUsRrO1LoIzQu37eFQqy7VNkZOaxWzGRxmhcqbrvnrnteMy-HMDQtSGcBr6vZ_cDDTmdRzJx-jr91fO7E4gmFD78DFoo9RgDH1tr-7BhPFn1R_p0uxOvz6JK6vtJ_mkH8elqXoC31yLPYMXk9o8arS4mied-4pvnjWznkw2culslMtmo9xySRjMeexWnOilLAmt73QX0Qd7GnoQXvR2wsZYjS8SQvhx3mvhghC2Z9tF8E2eE8J3V4K_FAQ30xnBXWmVM12kBDfRK0K46yM4J7hJXAjn8UrSC6HU3wedKtHVmmDAMfRC6Ebm_WjKQxCZc1H-xrsGfDCuk8vlPw' },
+  { theme: '学生', name: 'パターン②', code: 'AF1-ZVHbbtswDP2X88wAttsUDl93aYcN2LAWG_ZIO4ytRZEySWmWFfn3gfbaDdkbz4UUqfOER3BNiOAnDBrWmsAYXPIgjOqGsYDruiJspNev4LadyztwuyL0owvgJSH_OEhScL0kjOJsShc7EDoJQwaj11A0YVa_RA9erWbwEPfgm-sZ3Lu1givCXlJ5bfMqgp7URngXFIRdPJQRjBDTTmzPQX4pGNlaJ_O97dxO5a3sDVxN4MH5Am7-jDBXc203qG4NXD2DqakhDF5yfhV9nM5J8RhAKLYusjijJ_ji8NJv7eRYStyBsfcqJb8wlz5Ju5guyTxGveRc0f-aO-m374raM7kfY_SdDM0__LM_yOMJhJMcwYtlQ9jHbL8FwncLfVRZfzOxsThU1p9c6ccp0_RZnHlvCOntcQ1eNMa-8d2cs_-r-0k32U9yUxHSB7cp4IUlkd4HVXBL8DPbWDmTTXUmHKfc6zOhs61O9lhlcUgScEkHpTlgxibFUOzSTbL2WSv6s3wM4I34rOfzbw' },
+  { theme: '学生', name: 'パターン①', code: 'AF1-ZVLLbtswEPyXOa8BSXECea99pWiBFk3QoseVvHrENOlStF038L8XKyZp4dx2ZmdfHD7iAC4JAfyIQcd-SOCyLAidtPoDXNc5vAXXK0I7jB58TZh-7SUquLwmDDJGMNIxNC60GxAa8f0ERqs-aUSWvAkumK5xMouM-x4ceLXK4D7swDfLDO7GtYILwk5iemuDCoKe1Nq60SsI27BPAxg-xK04EHr5o2BMVjqL7-yYeg4_yM7A1QzuR5fA1VMLU1VLO051Y-DqGcxFFaF3Mk0v-8dw9CAkWxe9bPZRnvDliU1IKWzB2IlP0wtxKZO4Da-eZxqCXnJj0lfFjbSbj0ltytQOIbhG-uo__lnv5XAC4SRH8GK5IqjTQzZwFyZ7NxAe8j-Q9U-TVWaMyvrrmNphtj1-k9G0N4T4_rgGLypj37kmd3L_8m7OW9rN6aogxM9jl8AL8yR-8qrgmuAyW1mYyao4E47zDyjPhMa2OtmwwoyRKOAU90rZakYXg092cxetPOeS_k5fPLgTN-n5_Bc' },
+  { theme: '部活', name: '吹奏楽(フルート)', code: 'AF1-ZZLbjtpADIbf5b82UkKgCr7tWarUahe1au-cYEjKkEknE1K64t0rJ2G1Yu_8ez57fHrCGZwSPPgJldaHKoLTNCFIOH0Bp6uEsJdSf4DzfDI_gfMNoazqBrwmdH96CQpO14RK6gBGHHzhfHkEoZDm0IFRahM1YELeeueNK5yMkPm-ewfebCax9S34zWoSj_VOwQmhlRDf2UcJQS9qaTun2oJw8n2swGh8OIkD4SD_1N4tdqQfrbF8ND9KayIbxbZ2EbycUxi1XFl3qkcT2U2MQUvCwUnXPTcQ_NCAEK1eHOTYB5n1fY-Fj9GfwGilid2z4x6TcPKv5tNVXu99dVTLtnd91Fm--lLK4-cX_kbOlxkdp7Ge7Idf4IXt_CIDeJ0S1OkZvCG0vrMpgvB7uhDZ_TRoscxoVN_qWFbjCZmaZrnICe5Bagu1S3Efht08fLcd6s4QW6F77wrzp4Qw4wu7tzDxSzNvfJ4Rwshn2ZUwjCeRXgmF1XWxihJblAQBx9ArTatn7INvog1jH1Rvb1H_xq8NeC-u0-v1Pw' },
+  { theme: '部活', name: '吹奏楽(ピッコロ)', code: 'AF1-ZVLLbttADPyXOdOA5VdkXvsGCrSojTbJjZJpS_Va667WUd0g_15w10kL5zbDHQ4fy0c8gAuCBz-i0XbXRHBRjAkSDp_BxXRG2EqtP8BlmeFHcLkk1E3bgeeE_tdJgoKLOaGRNoARB185X-9BqKTb9WDU2kUNyJI33nnTVU6SyGLfvQMvl5ms_RG8mGWyajcKHhOOEuJbKzQm6FnNtneqRxAO_hQbMDofDuJA2MkftXfLTeqVDVYm-EGORqaJrFsXwZOLhakmM5tOdb-6LCCRlDQh7Jz0_csAwQ8dCNH6xU72pyAXfj1j5WP0BzCO0sX-JXAtk3Dwr_bTN16vY23U5NbWtXf-EnhVVOr9p__inTycQTjLYKMR1KkdgO3W97YvEH7mW5DNnalGkykl9rWNdZOOxVje2qgguG_SWupyRnDvhw14eUNw66HtTTGZE9w7V1m9IsNb8KjM8A48WmR4n44pXNxG0xtCSHZFsSCEZ79Ekt-8zOg29xH-2YVsNyqeCEM6HkOVzXW2lsb2pRIEHMNJKR8JYxt8F21p26D6_Bb1d_zSgbfien16-gs' },
+  { theme: '部活', name: '吹奏楽(トランペット)', code: 'AF1-ZZLdjptADIXf5Vw7EiShS3zbf6lSpSZqrw3rAM3A0GFYmq7y7pUhG62ydz6Hz_bY5hlP4JTgwc-otanqCE7ThCCh_QZON1vCUUr9Bc7zJfwCzneEsm46cEYY_owSFJxmhFqaAEacfOF8eQKhkK4awCi1ixqwIO-988YVTmbIvJ_egXe7RRx8D363XcS-eVRwQuglxA_WKCHoWa1sdR5BaP0YazA6H1pxIFTyT8EYLHNm9zZWPoefpTexmcWhcRG8vpYwar212VRP--v4s5iT1oTKyTDcnh_81IEQ7bWo5DQGuer7CQsfo2_B6KWLw824xyS0_s12htrrvddEtWoxjG2v8Wq8aSrl6esrv5OnMwhnmcCrrS3Aqd3fVusHnTP9BMJv-x3cD2nMXD0Q3KfpEZxnBHeYmiGCV5mJj64AP2wI4QVeE8ICW3SDE0KY4Sy7EKb5oumFUFins-UltmkJAo5hVFpuxzgG39l8xTGovnyL-jd-78BHcYNeLv8B' },
 ];
 
 // 注文コード → キャラ（o）。読めないコードは null
@@ -6113,6 +6132,8 @@ function afFaceOps(o, F, P) {
       op('K3', 'face', ctx => { ctx.beginPath(); ctx.moveTo(...m(-0.98, 0.12)); ctx.quadraticCurveTo(...m(0, 0.32), ...m(1.05, 0.12)); stroke(ctx, lw * 1.1); });
     } else if (t === 'smile') { // にっこり（^ の形）
       op('K3', 'face', ctx => { ctx.beginPath(); ctx.moveTo(...m(-0.9, -0.25)); ctx.bezierCurveTo(...m(-0.6, 0.55), ...m(0.6, 0.55), ...m(0.95, -0.25)); stroke(ctx, lw * 1.1); });
+    } else if (t === 'sleep') { // 寝る（2026-12-12）：にっこりを 上下 さかさ（∪ の形）
+      op('K3', 'face', ctx => { ctx.beginPath(); ctx.moveTo(...m(-0.9, 0.25)); ctx.bezierCurveTo(...m(-0.6, -0.55), ...m(0.6, -0.55), ...m(0.95, 0.25)); stroke(ctx, lw * 1.1); });
     } else if (t === 'narrow') { // ほそめ（横の線）
       op('K3', 'face', ctx => { ctx.beginPath(); ctx.moveTo(...m(-0.95, 0.0)); ctx.bezierCurveTo(...m(-0.4, 0.28), ...m(0.4, 0.28), ...m(1.0, 0.02)); stroke(ctx, lw * 1.05); });
     } else if (t === 'gyu') { // ＞＜（2026-12-06）：はなの方を さす 太い「く」の字
@@ -6812,6 +6833,18 @@ function afPolys(loops, GH, c, ox = 0, oy = 0) {
 
 // ---- 4) 押し出し ----
 // polys = [{ outer, holes }]（mm）を z0〜z1 の柱にして mesh（{ pos, tri }）に足す
+// 輪（{outer, holes} の 配列）から 体の 多角形を 引く。ClipperLib が ない 時は そのまま（メーカーの 画面など）
+function afRingMinusBody(ring, body) {
+  const CL = typeof ClipperLib !== 'undefined' ? ClipperLib : null; if (!CL) return ring;
+  const S = 1e5, path = L => L.map(p => ({ X: Math.round(p[0] * S), Y: Math.round(p[1] * S) }));
+  const c = new CL.Clipper();
+  for (const P of ring) c.AddPaths([P.outer, ...P.holes].map(path), CL.PolyType.ptSubject, true);
+  for (const P of body) c.AddPaths([P.outer, ...P.holes].map(path), CL.PolyType.ptClip, true);
+  const tree = new CL.PolyTree();
+  if (!c.Execute(CL.ClipType.ctDifference, tree, CL.PolyFillType.pftEvenOdd, CL.PolyFillType.pftEvenOdd)) return ring;
+  const back = L => L.map(p => [p.X / S, p.Y / S]);
+  return CL.JS.PolyTreeToExPolygons(tree).map(e => ({ outer: back(e.outer), holes: (e.holes || []).map(back) })).filter(e => e.outer.length >= 3 && Math.abs(afArea(e.outer)) > 0.01);
+}
 function afExtrude(polys, z0, z1, m) {
   for (const { outer, holes } of polys) {
     if (!outer || outer.length < 3) continue;
@@ -6948,7 +6981,7 @@ function afMeshes(g, opt = {}, letters = []) {
     pfExtrude(allPolys.flatMap(P => [P.outer, ...P.holes]).concat(letters), 0, band, d => d % 2 === 0 ? bandW : letterM);
   }
   // 白の台
-  afExtrude(allPolys, band, zc, mk('W', '白（台）'));
+  const baseW = mk('W', '白（台）'); afExtrude(allPolys, band, zc, baseW);
   // 上の白：色が 0（白）・1段（0.08mm）・2段（0.16mm）の所は、その下に白がある
   for (const lv of [0, 1, 2]) {
     const polys = afGroupPolys(g, inf => (inf.fil === 'W' ? 0 : inf.level) === lv);
@@ -6960,9 +6993,10 @@ function afMeshes(g, opt = {}, letters = []) {
     const polys = afGroupPolys(g, (x, k) => k === code);
     if (polys.length) afExtrude(polys, r3(T - inf.level * lz), T, mk(inf.fil, `${pfFil(inf.fil).name} ${(inf.level * lz).toFixed(2)}mm`));
   }
-  // ストラップの輪
+  // ストラップの輪：白（台）と 同じ パーツに 入れる（2026-12-13。Bambu で 別の パーツに 見えないように。重なった 所は スライサーが 1つに まとめる）
   const h = g.v.holeInfo;
-  if (h) { const n = Math.max(48, Math.round(h.rO * 24)); afExtrude([{ outer: afRingPoly(h, n), holes: [pfCircle(h.x, h.y, h.rI, n)] }], 0, T, mk('W', '白（ストラップの輪）')); }
+  //   2026-12-13：輪が 体に 食いこんだ 所は、スライサーで 輪（白）が 勝って キャラの 色が 欠けた。→ 輪から 体の形を 切りぬいて、体の 外の 所だけに する（ClipperLib が ある時）
+  if (h) { const n = Math.max(48, Math.round(h.rO * 24)), ring = [{ outer: afRingPoly(h, n), holes: [pfCircle(h.x, h.y, h.rI, n)] }]; afExtrude(afRingMinusBody(ring, allPolys), 0, T, baseW); baseW.name = '白（台・ストラップの輪）'; }
   return meshes.filter(m => m.tri.length);
 }
 
@@ -7555,7 +7589,7 @@ function groupHTML0(key, kind, label, todo) {
       const tk = part === 'hat' ? 'head' : 'opt';
       todo.push([`t_${key}_${i}`, { ...state.o, ...((((PICK_VAR[part] || {})[state.o[part]]) || [])[i] || {}), [key]: i, ...(part === 'top' && F3_ANIMALS[state.o.top] ? { hat: 'none' } : {}) }, tk]);
       return `<button data-var="${key}" data-val="${i}" class="${(+state.o[key] || 0) === i ? 'on' : ''}"><span id="t_${key}_${i}" class="ph ph-${tk}"></span>${n}</button>`;
-    }).join('') + `</div>${part === 'top' && F3_ANIMALS[state.o.top] ? '<p class="note">帽子をえらぶと、フードのかわりに帽子になります。</p>' : ''}${part === 'top' && state.o.top === 'kyudo' ? '<p class="note">かたはだぬぎは、弓を持つ うで（画面の右）の そでを ぬいだ形です。むねあて は女の子だけです。</p>' : ''}${part === 'item' && state.o.item === 'yumi' ? '<p class="note">「ひいている」は、つるを 画面左の手まで引いて 矢をつがえます。えらぶと ポーズも「弓をひく」になります。「取弓の姿勢」は、弓を 画面右の手（左手）、矢を 画面左の手（右手）に 持つ 弓道の きほんの 形です。</p>' : ''}</div>`;
+    }).join('') + `</div>${part === 'top' && F3_ANIMALS[state.o.top] ? '<p class="note">帽子をえらぶと、フードのかわりに帽子になります。</p>' : ''}${part === 'top' && state.o.top === 'kyudo' ? '<p class="note">かたはだぬぎは、弓を持つ 左うでの そでを ぬいだ形です。むねあて は女の子だけです。</p>' : ''}${part === 'item' && state.o.item === 'yumi' ? '<p class="note">「ひいている」は、つるを 画面左の手まで引いて 矢をつがえます。えらぶと ポーズも「弓をひく」になります。「取弓の姿勢」は、弓を 画面右の手（左手）、矢を 画面左の手（右手）に 持つ 弓道の きほんの 形です。</p>' : ''}</div>`;
   }
   // めがねのフレームの形は ふつうのめがねだけ・色は めがね3つ・ほっぺの色は ほっぺがある時だけ
   if (key === 'glassRim' && state.o.extra !== 'glasses') return '';
@@ -7600,10 +7634,10 @@ function groupHTML0(key, kind, label, todo) {
     if (!on) return '';
     const ks = hat ? F3_HAT_ADJ : F3_ITEM_ADJ;
     const tk = !hat && state.o.item === 'yumi' && +state.o.itemVar === 2; /* 取弓の姿勢：弓と 矢を べつべつに（2026-12-12） */
-    return `<div class="grp j3"><h3>${hat ? '帽子の大きさ・位置' : tk ? '弓の大きさ・位置・回転（画面の右の手）' : F3_ONE_HAND.includes(state.o.item) ? '左手の 持ち物の 大きさ・位置・回転' : '持ち物の大きさ・位置・回転'}</h3>` + resetTop(`${key}`) + `` +
+    return `<div class="grp j3"><h3>${hat ? '帽子の大きさ・位置' : tk ? '弓の大きさ・位置・回転（左手）' : F3_ONE_HAND.includes(state.o.item) ? '左手の 持ち物の 大きさ・位置・回転' : '持ち物の大きさ・位置・回転'}</h3>` + resetTop(`${key}`) + `` +
       ks.map(k => { const [n, a, b] = F3_SLIDERS[k]; return slider(k, n.replace(/^(帽子の|持ち物の)/, ''), a, b, state.o[k], 'data-o'); }).join('') +
       `</div>` +
-      (tk ? `<div class="grp j3"><h3>矢の大きさ・位置・回転（画面の左の手）</h3>` + resetTop(`item2Adj`) + `` + F3_ITEM2_ADJ.map(k => { const [n, a, b] = F3_SLIDERS[k]; return slider(k, n.replace(/^矢の/, ''), a, b, state.o[k] ?? F3_DEFAULT[k], 'data-o'); }).join('') + `</div>` : '');
+      (tk ? `<div class="grp j3"><h3>矢の大きさ・位置・回転（右手）</h3>` + resetTop(`item2Adj`) + `` + F3_ITEM2_ADJ.map(k => { const [n, a, b] = F3_SLIDERS[k]; return slider(k, n.replace(/^矢の/, ''), a, b, state.o[k] ?? F3_DEFAULT[k], 'data-o'); }).join('') + `</div>` : '');
   }
   if (kind === 'slider' && key === 'backItemK' && state.o.backItem === 'none') return ''; // せなかの 持ち物が ない 時は 大きさを 出さない
   if (kind === 'slider') { const [n, a, b] = F3_SLIDERS[key], run = sliderRun(key); return `<div class="grp">${slider(key, n, a, b, state.o[key], 'data-o')}${run[run.length - 1] === key ? `<div class="btns" style="justify-content:flex-start;margin-top:6px"><button data-resetk="${run.join(',')}" style="font-size:12px;padding:4px 10px">元にもどす</button></div>` : ''}</div>`; }
