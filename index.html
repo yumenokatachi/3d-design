@@ -479,7 +479,7 @@ html.cute .tplmenu{background:#eef8f5}
     <div id="panel"></div>
   </div>
 </div>
-<footer class="upd">更新日：2026年12月17日　ver.5</footer><!-- 2026-12-13：更新日（tools/build.js が 日づけを 入れる） -->
+<footer class="upd">更新日：2026年12月17日　ver.6</footer><!-- 2026-12-13：更新日（tools/build.js が 日づけを 入れる） -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/earcut@2.2.4/dist/earcut.min.js"></script>
 <!-- pixel-figure（ドット版）の部品をそのまま使う（読むだけ） -->
@@ -507,11 +507,11 @@ const PF_FILAMENTS = [
   { id: 'K', name: '黒',     levels: [1],    look: ['#18181C', '#18181C', '#18181C'] },          // 0.08mm でも真っ黒（写真では3つとも まっ黒）→ いちばんうすい段だけ
   { id: 'R', name: '赤',     levels: [1, 2], look: ['#FF3600', '#FF2B00', '#FF2700'] },          // eSUN PLA+。0.16 と 0.24 は同じ色 → 0.24 は使わない（前の試し刷りで出なかった 0.08 も、今回は少しオレンジよりの赤で出た）
   { id: 'G', name: '緑',     look: ['#C8FF96', '#80FF61', '#41FF4C'] },                          // eSUN PLA+。とても明るい黄緑（前の画面の色 #149646 は こすぎた）
-  { id: 'M', name: '深緑',   look: ['#A8DCA2', '#6CBE68', '#56AE55'] },                          // PLA Basic ミスルトーグリーン 10502（2026-12-13 透明の スロットに）。look は まだ 仮（ブラウンの テスト板から 見つもり）→ テスト板で はかって なおす
+  { id: 'M', name: '深緑',   look: ['#4ACC95', '#109E6A', '#0C7950'] },                          // PLA Basic ミスルトーグリーン 10502（2026-12-13 透明の スロットに）。look は 2026-12-17 の テスト板（スロット5）の 写真から（3段とも ちがう色）
   { id: 'Y', name: '黄',     levels: [1, 2], look: ['#FFEB1A', '#FFE111', '#FFDF0E'] },          // PLA Basic サンフラワーイエロー。0.16 と 0.24 は写真で同じ色 → 0.24 は使わない
   { id: 'S', name: '肌色',   levels: [3],    look: ['#FFFCF3', '#FFF3E9', '#FEF4E3'] },          // PLA Basic ベージュ。0.24mm でも ほとんど白（うすいクリーム色）。0.08mm は白と見分けにくい。厚みは 0.2mm 以上ほしい（前の試し刷り）→ 0.24mm だけ
   { id: 'N', name: '茶',     look: ['#F6A471', '#E26427', '#D3572A'] },                          // PLA Basic ブラウン（白の上では 赤みの つよい茶色）
-  { id: 'B', name: '青',     look: ['#9DB0EC', '#5A73D8', '#3E58C8'] },                          // PLA Basic ブルー 10601（2026-12-13 シアンから かえた。警察の服・帽子など）。look は まだ 仮（パープルの テスト板から 見つもり）→ テスト板で はかって なおす
+  { id: 'B', name: '青',     look: ['#3EB1F1', '#0C82DD', '#075BBB'] },                          // PLA Basic ブルー 10601（2026-12-13 シアンから かえた。警察の服・帽子など）。look は 2026-12-17 の テスト板（スロット8）の 写真から（0.24 は 警察の 服の こい青に 近い）
   { id: 'V', name: '紫',     look: ['#C5B2EE', '#907DDD', '#766AD4'] },                          // PLA Basic パープル
   { id: 'O', name: 'オレンジ', levels: [1, 2], look: ['#FFBA51', '#FFA222', '#FF9E28'] },        // PLA Matte マンダリンオレンジ。0.16 と 0.24 は同じ色 → 0.24 は使わない
   { id: 'H', name: '灰色',   look: ['#E4E7E4', '#CAD2CB', '#B5C2C2'] },                          // PLA Basic ブルーグレー（見た目は灰色なので「灰色」）。白の上では うすい灰色。白い部品のかげ・黒い髪のつやにも使う
@@ -2976,7 +2976,25 @@ function F3Engine(canvas3d) {
         break;
       }
       case 'chef': D(0, torsoH - 2.5, ['H...H', '.....', 'H...H', '.....', 'H...H'], { H: 'H3' }); sph(spine, acc, [3.4, 2.2, 2.1], [0, torsoH + 0.6, frontZ(torsoH) * 0.75 + 1.4]); break;
-      case 'police': D(0, torsoH - 0.5, ['WWW.WWW', '.WWAWW.', '..WAW..', '...A...', '...A...', '..AAA..'], { W: 'W', A: tk }); D(-tR * 0.45, torsoH - 6, ['.Y.', 'YYY', '.Y.'], { Y: 'Y3' }); ring(tv === 1 ? white : dark, 4.5, 1.8, 1.05); break; // 高速警察隊は 白い ベルト
+      case 'police': D(0, torsoH - 0.5, ['WWW.WWW', '.WWAWW.', '..WAW..', '...A...', '...A...', '..AAA..'], { W: 'W', A: tk }); D(-tR * 0.45, torsoH - 6, ['.Y.', 'YYY', '.Y.'], { Y: 'Y3' }); ring(tv === 1 ? white : dark, 4.5, 1.8, 1.05);
+        { // 2026-12-17 装備（本物の おまわりさんの ように）：むねの 無線の マイク＋コード、こしの 無線機・拳銃の ホルスター・警棒・手錠入れ、むねの ポケット、かたの 肩章
+          const on = (a, y, o = 0) => [Math.sin(a) * (rAt(y) + o), y, Math.cos(a) * (frontZ(y) + o)], gear = tv === 1 ? white : dark, bk = dark;
+          const bx = (pid, w, h, d, a, y, o) => box(spine, pid, w, h, d, on(a, y, o + d / 2 - 0.2), [0, a, 0]);
+          const g = tR / 5.5, yBelt = 4.5, yM = torsoH - 4.5, fl = P(parts[top].ramp); /* g：胴の 大きさに あわせる（胴は はば 約19）。ポケットの ふた・肩章は べつの 部品（アニメ版で ふちの 線が 出る） */
+          bx(bk, 2.4 * g, 3.2 * g, 1.1 * g, 0.5, yM, 0.1); // 無線の マイク（キャラの 左むね ＝ 画面の 右）
+          cyl(spine, bk, 0.3 * g, 0.3 * g, 2.0 * g, (p => [p[0] + 0.8 * g, p[1] + 2.5 * g, p[2] + 0.2])(on(0.5, yM, 0.7 * g)), [1, 1, 1], [0, 0, -0.15], 6); // マイクの アンテナ
+          { const p0 = on(0.55, yM - 1.6 * g, 0.5 * g), p1 = on(0.8, (yM + yBelt) / 2, 0.6 * g), p2 = on(0.95, yBelt + 1.4 * g, 0.9 * g); sweep(spine, bk, [p0, p1, p2], 0.4 * g, { seg: 6 }); } // コード
+          bx(bk, 2.2 * g, 3.0 * g, 1.3 * g, 0.95, yBelt + 0.4 * g, 0.5); // こしの 無線機
+          cyl(spine, bk, 0.25 * g, 0.25 * g, 2.2 * g, (p => [p[0], p[1] + 2.6 * g, p[2]])(on(0.95, yBelt + 0.4 * g, 1.0 * g)), [1, 1, 1], [0, 0, 0], 6); // 無線機の アンテナ
+          bx(gear, 2.8 * g, 4.4 * g, 2.0 * g, -1.15, yBelt - 1.0 * g, 0.5); // 拳銃の ホルスター（キャラの 右こし）
+          sph(spine, bk, [1.1 * g, 1.2 * g, 0.9 * g], (p => [p[0], p[1] + 1.9 * g, p[2]])(on(-1.15, yBelt - 1.0 * g, 1.6 * g))); // 拳銃の にぎり
+          { const p = on(1.45, yBelt - 2.6 * g, 1.1 * g); cyl(spine, bk, 0.6 * g, 0.6 * g, 8 * g, p, [1, 1, 1], [0.25, 0, 0.1], 10); } // 警棒（キャラの 左こし）
+          bx(gear, 2.2 * g, 2.0 * g, 1.2 * g, -0.5, yBelt, 0.5); // 手錠入れ（前の 右）
+          bx(gear, 2.4 * g, 2.0 * g, 1.2 * g, -2.3, yBelt, 0.5); // ポーチ（うしろ よこ）
+          for (const s of [1, -1]) { const y = torsoH - 8.5; bx(fl, 3.0 * g, 0.9 * g, 0.5 * g, s * 0.45, y, 0.15); sph(spine, gold, [0.45 * g, 0.45 * g, 0.3 * g], on(s * 0.45, y - 0.2 * g, 0.5 * g)); } // むねの ポケットの ふた＋ボタン
+          for (const s of [1, -1]) { box(spine, fl, 1.4 * g, 0.55 * g, tR * 0.8, [s * tR * 0.62, torsoH + 0.1, 0], [0, 0, -s * 0.18]); sph(spine, gold, [0.45 * g, 0.45 * g, 0.45 * g], [s * tR * 0.42, torsoH + 0.6, tR * 0.32]); } // 肩章＋ボタン
+        }
+        break; // 高速警察隊は 白い ベルト
       case 'fireman': for (const y of [7.5, torsoH - 4]) ring(gold, y, 1.3, 1.02); D(0, torsoH - 0.5, Array(Math.round(torsoH - 3)).fill('H'), { H: 'H3' }); cyl(spine, top, 3.4, 3.7, 2.4, [0, torsoH + 1.1, 0]); break;
       case 'nurse': D(0, torsoH - 0.5, Vneck('A', girl ? 3 : 4), { A: ak }); if (!girl) D(-tR * 0.5, torsoH - 7, ['AAA', 'A.A', 'AAA'], { A: ak }); break; // 看護師（2026-12-10）
       case 'doctor': D(0, torsoH - 0.5, ['SSSSSSS', '.SSSSS.', '..SSS..', '...S...'], { S: ramp('topColor')[1] }); D(0, torsoH - 1, ['H.......H', '.H.....H.', '..H...H..', '...H.H...', '....H....', '...HHH...'], { H: 'H3' }); D(-tR * 0.5, torsoH - 8, ['HHH', 'H.H', 'HHH'], { H: 'H2' }); break;
@@ -3806,15 +3824,30 @@ function F3Engine(canvas3d) {
         break; // つばは なし（2026-12-11）
       }
       case 'police': { // 制帽：おまわりさん・パイロット・えきいん
-        const bandP = hv === 2 ? ids.red : ids.dark;
+        const bandP = hv === 2 ? ids.red : hatP; // 2026-12-17：バンドは 帽子の 色（黒い あごひもが 見えるように）
         // 2026-12-07：頭の上は ドームで ふさぐ（前は 上が あいていて 髪が 見え、大きな 輪が 浮いているようだった）。まわりの ふくらみは 1.18 → 1.08 倍
-        dome(hatP, 0.5);
-        cyl(tgt, hatP, W * 1.0, W * 1.03, 3, [0, yb + 2.6, 0], [1, 1, Dz / W]);
-        cyl(tgt, hatP, W * 1.08, W * 1.02, 2.2, [0, yb + Math.max(4.9, H * 0.5), -0.5], [1, 1, Dz / W * 1.03]);
-        cyl(tgt, bandP, W * 1.02, W * 1.02, 2.2, [0, yb + 1.6, 0], [1, 1, Dz / W]);
-        cyl(tgt, ids.dark, 9, 9, 0.9, [0, yb + 1.0, Dz * 0.74], [W * 0.82 / 9, 1, 1.0], [0.2, 0, 0], 24); // つばは バンドの下の ふちに つける（前は 下に ぶらさがって 浮いて見えた）
-        sph(tgt, ids.gold, [1.6, 1.9, 0.7], [0, yb + 3.4, Dz * 1.02]);
-        if (hv === 1) for (const s of [1, -1]) box(tgt, ids.gold, 3.2, 0.8, 0.6, [s * 2.6, yb + 3.6, Dz * 1.0], [0, 0, s * 0.25]);
+        // 2026-12-17 作りなおし（本物の 制帽に 近く）：上が 平らで バンドより 広い「天井」、天井の ふちを ぐるっと まわる 凸の ふち（パイピング）、
+        //   バンドから 天井へ 広がる 横の かべ（前が 高い）、黒い つば（下向き）、つばの 上の あごひも＋左右の ボタン、大きな 金の 帽章（星）。前は 丸い ドームで 水兵の 帽子のようだった
+        const zk = Dz / W, bH = 2.6, yB = yb + bH, wallH = Math.max(3.4, (H - bH) * 0.62), rT = 1.34, rM = 1.1, hM = wallH * 0.5; // かべは 下半分 ゆるく・上半分で 大きく 広がる // バンドの 上 yB から 天井まで wallH。天井は バンドの rT 倍
+        cyl(tgt, bandP, W * 1.03, W * 1.03, bH, [0, yb + bH / 2, 0], [1, 1, zk], [0, 0, 0], 32); // バンド
+        const crR = parts[hatP].ramp, crP = P(crR.fixed && crR[2][0] === 'K' && crR[1][0] !== 'K' ? Object.assign([crR[0], crR[1], crR[1]], { fixed: true }) : crR, { soft: true }); /* 紺など かげが 黒の 色は、天井の かげを 黒に しない */ /* 天井は soft（紺の かげは 黒なので、広がった かべの 下向きの 面が 黒い すじに なっていた） */ const cg = new T3.Group(); cg.position.set(0, yB, 0); cg.rotation.x = -0.2; tgt.add(cg); // 天井と かべは 前が 高い（うしろへ すこし たおす）
+        { const bu = Math.max(1, H - bH - wallH + 0.8), prof = [[1.03, 0], [1.05, hM * 0.5], [rM, hM], [(rM + rT) / 2 + 0.03, hM + (wallH - hM) * 0.6], [rT, wallH], [rT * 0.96, wallH + 0.35], [rT * 0.75, wallH + bu * 0.75], [rT * 0.4, wallH + bu * 0.97], [0.001, wallH + bu]].map(([r, y]) => new T3.Vector2(r * W, y));
+          add(cg, G(new T3.LatheGeometry(prof, 40)), crP, [0, 0, 0], [1, 1, zk]); } // かべ＋天井を 1つの 形で（アニメ版で つなぎ目の 黒い 線が 出ないように）
+        torus(cg, crP, 1, 0.042, [0, wallH - 0.05, 0], [W * rT * 1.0, Dz * rT * 1.0, 20], [Math.PI / 2, 0, 0]); // 天井の ふちの 凸（ぐるっと）
+        // 2026-12-17 写真（ユーザーの 警察の 制帽）に あわせて：つばは もっと 下向きの 黒い つや、あごひもは はばの ある 黒い 帯、帽章は 黒い だ円の 台に 金の 月桂樹（わ）と まんなかの 金の 星（日章）
+        const zF = Dz * 1.03; // バンドの 前の 面
+        ext(tgt, ids.dark, Array.from({ length: 19 }, (_, i) => { const a = Math.PI * i / 18; return [Math.cos(a) * W * 0.92, Math.sin(a) * 6.6]; }), 0.7, [0, yb + 0.6, zF - 1.0], [1, 1, 1], [Math.PI / 2 - 0.62, 0, 0], 0.15); // つば：半だ円を 前に、大きく 下向き
+        add(tgt, G(new T3.CylinderGeometry(W * 1.07, W * 1.07, 1.3, 24, 1, true, -Math.PI * 0.55, Math.PI * 1.1)), ids.dark, [0, yb + 1.3, 0], [1, 1, zk]); // あごひも（前の 半分を まわる 黒い 帯）
+        for (const s of [1, -1]) sph(tgt, ids.gold, [0.8, 0.8, 0.55], [s * W * 1.02, yb + 1.3, Dz * 0.2]); // あごひもの ボタン
+        { const yC = hM * 0.85, zC = rM * Dz + 0.3, tl = Math.atan(((rT - rM) * Dz) / Math.max(1, wallH - hM)) * 0.6, R = Math.min(4.3, wallH * 0.62); // 帽章（cg の 中＝帽子の かたむきに あわせる）
+          const gD = P(parts[ids.gold].ramp, { deco: true }); /* 帽章は もよう あつかい（アニメ版で 細い 金が 黒い ふち線に うもれていた） */ const bg = new T3.Group(); bg.position.set(0, yC, zC); bg.rotation.x = tl; cg.add(bg);
+          const wr = []; for (let i = 0; i <= 16; i++) { const t = Math.PI * 0.62 + i / 16 * Math.PI * 1.76; wr.push([Math.cos(t) * R * (i % 2 ? 0.95 : 0.85), Math.sin(t) * R * (i % 2 ? 1.0 : 0.9)]); }
+          for (let i = 16; i >= 0; i--) { const t = Math.PI * 0.62 + i / 16 * Math.PI * 1.76; wr.push([Math.cos(t) * R * 0.5, Math.sin(t) * R * 0.54]); }
+          ext(bg, gD, wr, 0.45, [0, 0, 0.35], [1, 1, 1], [0, 0, 0], 0.08); // 金の 月桂樹（下が つながった わ、上が あく。ふちは ぎざぎざの 葉）
+          ext(bg, gD, Array.from({ length: 10 }, (_, i) => { const t = Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? R * 0.17 : R * 0.38; return [Math.cos(t) * r, Math.sin(t) * r]; }), 0.5, [0, R * 0.05, 0.4], [1, 1, 1], [0, 0, 0], 0.08); // まんなかの 星
+          for (const s of [1, -1]) sph(bg, gD, [R * 0.13, R * 0.13, 0.3], [s * R * 0.28, R * 0.72, 0.4]); // 上の 小さな 金の 玉（写真の 上の 飾り）
+          if (hv === 1) for (const s of [1, -1]) box(bg, gD, 3.4, 0.8, 0.6, [s * (R + 1.2), 0, 0], [0, 0, s * 0.2]); // パイロット：帽章の 左右に 金の はね
+        }
         break;
       }
       case 'chef': { const k = ringK(yb + 2), tall = Math.max(hv === 0 ? 16 : 9, topAt(pts, 0, 9, 10) - yb - 3.2 + 1.5); // まっすぐな円筒（上はたいら・髪より高く）
@@ -6071,7 +6104,7 @@ function pfFromOrderData(ord) {
 // ・テーマは、ここに書いた順にならぶ。同じテーマのパターンも、書いた順
 const F3_TEMPLATES = [
   // { theme: 'スポーツ', name: 'サッカー', code: 'AF1-....' },
-  // 2026-12-13：アニメ版の 登録画面（お店の パソコン）の 一覧を そのまま 反映（8回目 2026-12-17：37こ。一覧ぜんたいの SHA-256 a5dce0ac… が 一致）
+  // 2026-12-13：アニメ版の 登録画面（お店の パソコン）の 一覧を そのまま 反映（8回目 2026-12-17：37こ。一覧ぜんたいの SHA-256 a5dce0ac… が 一致。2026-12-17 大人/パターン⑩ を けして 36こ）
   { theme: '女の子', name: 'パターン①', code: 'AF1-TVLLbttADPyXOdOFJT8q89b0FaBBGyRB2hxXMi1tvdIKq3UUNfC_F5TsODcOOVxyZ_iKZ3BC8OBXRN_eBttEMHbO9xJAKKXZSgCjtMGBUIktqwhO5nPCzhTyG7xZTOE1eJMSiso24GQ1J1TGam8ntQUhN03ZgdGYxtSCqfzoHTjLJvCpjvfgzWZCD74Fpx9PwFj3BzxbrC74CZy8K1-BZ6vFBd-Ds-QCb6Y50cpn77zulbuDrtGaEPXpdD7FX8CbjCCD6LZdbZ2yZJB7uxUw7iZ0Y7oKDN-oTOafVnbBN_HEBSe6nAzy3bTgzZKQB98_gWeJiiSyV84qPYGRlZC6cN7PB9OUOjv3MfoajNaJid1b5kxsbbMHoav8298Gcc73o8hqaH0o7QTOhDKYAQQbRR-2hRRBTH3KPJowLqPxuaHbK__Q2J-H-qKgKfZT9soU-x_g5MNoULwGJ-lyDO9G3zLCYHpwsiaIE727jND6ToUD4a-eYCVm-zSyaIxvbSwqVXKCD9ZF8CwjuDtjtXNNcF9dDs4I4ZRL14Twrd-eoofedtq1WBLCyF3Pj4R-NDM5EnKdvPPj4Zc-VrZQLa06utTfvIA3hEGNWyguKhMMOIaDKG_73vlnCfFcyndB5AyivMRfDXhnXCdHgnkGp8f_' },
   { theme: '女の子', name: 'パターン②', code: 'AF1-XVHLbtswEPyXOa8Ly7ISeK9FigYtUCAt0MeNktYSY5o0SMqKGviQHvID_UT_SEtLaoLeZoYzswvuI47gjODAj2jE1uLBaLQ3ILSimzaCr3NCKcYM4IKwVZV8BW8m-B6cLXNC1Wqb4JLQKp1aYq9t2VkQSmWbAEY46N0AggxyoXttZKQfVWjBcHakn8GbFcF1UfxbZ1yqq7yoPQjRHcCovYQwstngvLJN6itdjG4_y6XpkqiqSmycRauOaZHQussmpXMxTPwl52ydkq36F_NSg6Cj7MHYGteLn_h_00pV7W5Hm1e2dkF890qe3Qdtd6_kD-Drq7Hv7hs4n-D3F_gDvMjWhEH14KwgiJEjeLEiHFwQMEC4T8c0d0onYV0QzJdehwhebJYEc2NKcJbCfvJk6xXBv-tr8CLPCX72F8WJ0Os6eU6EMhVHeYh_z3H-9Xx-ej4__U7fpn8K-OpNQXhIC64IQ5qWhKpVXoGj74Qu2U92ZuFSjK13NoJwFB_np3LrRUZyOv0B' },
   { theme: '女の子', name: 'パターン③', code: 'AF1-XVLLbtswEPyXOW8Ay5Yf2ltR9AE0QILaaNojba0t1jSpUnRUI_C_F0vJNZCTdnZnZh_iG17BBSGA35BC-xytT2DsXeglgnAQX0sE42CjA6ERe2gSuJhMCdtQX140nhH2Zicv4Go6hF_BVUXYNdaDFytC9-dsooCLJaExVi3b4C8Y0MfggqZ2TdiFMfcjOPBqMoBNaMFlOYC1rQV8qxjrfoIfiuKO1zpUeceP4MWEkKzcGm3dWUDoWnuUNXg5JchFOjC8iTH0IJzCOTW6ebQeuZxtixx-MS24KkdWLix1XZGjgrIaQeYVpLcFwwV_QAb3OYKvdZJtSCmc9CrGp-5_4v28TchD6neEN0ZvveTLpVsmSg2CTXLKrZ2zbWjHzPuDX0wPnq4I4uQVvCC0oRMwQPitj6MRU_9S0sNUDy-mfrZp14CL2QA31qUsjN-NVWmxqAjxc1-DH8oZIW562yU10Pwnt81slwlFRXBjfUpwuTqfE-Kj3SfwSsOncwKXBSF-86INZhPtFtRzuSLED_4IXs4JblAt1X9QaTSqdGB3V7lRdSX0-V0VV8JWV76My-4aEw04xbMQuszBPgaf9C_to5oOtSR_05MH743r5Hr9Bw' },
@@ -6106,7 +6139,6 @@ const F3_TEMPLATES = [
   { theme: '部活', name: '吹奏楽(フルート)①', code: 'AF1-ZVJdjxoxDPwv8xwkloVj8Wt7_ZBOanWH2t69mcXspoTNNglQeuK_V87CqaJvHmcytsd-xQFUGHjQKxrp1hJAaGxwMGjFNm0CFcXYgMPuAVRMxwYbruU7qKqG8BOoWhjUre1AM4P4a89BQMXMoGWrglF2FgYr7poIQi1dkoDh-Zt3oMViAEvfg-6mA3iyawGNDXoO6b0Kjg3kJCoRnUiPDB84tiD4DgY7v08KOh92rDM0_EeUrlKZ_aTzVDn8yL2CMoOldQk0uUgoazLVoUS2CsoryJ8mBo3jGN9553W-VfBHLZ-0fUS2ms7wjeG43qoFPiW_A6F3wim-ZW55XKtJ12zHhxPyDny4ZcbWy23OJtEaG7dPcoH_NcL19vM_-UsJpWaLZkP8-AIa6f5PfATNDcTJAbQw6H1UZ2HwU4-nFV4_K2c0KU1GX22q23xdigZ_R5WBe2SrXwslug_HNaiaGrjl0UallHMDd-9WoEU1RD8uH-_d6jkLhovESM8xZIliouFVY35nELJGWZ4NjvmSirPBSns9aZdjXSgHBqWwFzOcCGETfJfUn00Qub4l-Z2-dKANuyhnAz6AyvNf' },
   { theme: '部活', name: '吹奏楽(トロンボーン)①', code: 'AF1-ZVJdj9owEPwv87xIhI872Nd-XCudVKmH2udNWBIfTkxtA6Un_nu1CaAeffPMjmc93n3DAVwQAvgNtXZrjWDULnoQGnV1k8FFMSZIbJ_BxWxM2EilP8GLxXD8Al4sCVXjOvCckH7tJSq4mBMacWaYtHUglNLVCYxKu6wRQ_lH8ODlcgCrsAM_zAbw4tYKHhN2EvNHMxwT9KRmUZ_26MGzpAaM0IHQhn020IXYiiWo5Y9aezPq1S-WZtEfn2RnYNqDlfMZPLlYmGoys0iqWwPTK-gvTQi1l5Q-BB8sXRnD0dpnezySOKN7eFN4qbb2ASHn0IKx8yo53Zh7nVT2RVe2k8MJ_QRCvFemJug957JajxxDW4ZOL8x_b5Fq-_Uf_tLFpBZ5Niec5AiePBDUq-2JjSIkfe_9aqvjv4uzwsg0_vNxPayHXx1dyuDR_JHgP_kS_FgQ4k09J8RevbTTRV0szoRjP_ziTCitwQk8moxtChIFnONeaZgrYxNDly3RJqpea1l_528deCM-6ZkgB_D0_Bc' },
   { theme: '大人', name: 'パターン①', code: 'AF1-bVLbrtpADPyXeV4kwqUFv_YuIVXqQafqowkm2bLJpt4FSo_498qB0CPUt53xrC9jv-AIKhwi6AWVtFtRECqvAQ61-KrOoKIYO7A2K1AxGzvsuJTvoMXi-vwMWiwdytq3oLlD-nVgFVAxd6jZW8JOtIHDhtsqgVBKm0VxDT_HAFour2AdO9Cb2RU8-a2Axg4da35vCccOcpYVpxqE2MKhiYdsoI3asDVd8R8BYaexzejlTzbBon9-4s7AtAdrHzJocsthqsnMxhDZG5gOoP80cagCp_QuhmgTbTSerH62hpE4sJ4bvjHPrP2PHLtBXymfzYGYc2xAyL21A_Gg4tIcGkiVLXr_o96rBy73cEh1lEeu5vxI-SzN_7iVYa76zZT7L69ULR-tkbT3mle-lcHuM59AU_MviF1O4dDFZGE4_LQjqoW3P0w1eusQvrG36MwhfDxtrzcR1iefMmhk6wwfwga0mDvoP63etfpaqzftxeHUn0ZxcdhY0TNoNBnbvlgZlPUgDqnX3C9hs1ORIZbld_7agnYcklwc-AiaXf4C' },
-  { theme: '大人', name: 'パターン⑩', code: 'AF1-XVPLctswDPyXPdMdS37j1nb6mqSTTqxpmiMlQxZjWnQp2rLb8aE99NavzI90oIeT5oYFFgABLH_iAIoUHOgnCjbrIoCiaKSQutXpDhQNpwopW3sCjWIF7bcJaDFtrGvQYqhgeZ1I1kwh1xnfgeaT1vwoBcYKWWFK0HiuUH3fa8-geKFQaONBOFSF8wEKqS7XFQhuxRuHNv7WWSek1Ops0_m-Oit15y16vQ2gaXQBS1A8u6A3oEmHErcDxaMWLM2KQVHchbSx30CD0ewJ3_8fXoLm0RO8Bk2HCsHw0wv3DAU-scxgTSlo6_ahkJEKCR2D1yCsra4qrnrPUnY3Vsid5zupVMboUQJCrQ9Saq1_MAi5d2Vo-yy7U_GJP-gdaDFWSL2r72WS1kyMbQ7avUQyFvMOCK0PtDyBWcG8Ed4k7kBTO1IIsj8EXcodgtv1g9eFCfLA1IXgtiAU2uYX3LPWXp-gUBWu2U-qPefOhc51qdWurdDhhccEltIPbrMxjVSyzafAl-oya_nMfyVDTxQyvRPz1aS93Geuij7Fitj7vEzvEj6Gl2qTrrfNnkZThZOuQWMFtiy_Zqiwc5XcBAoP7QfSq3shyVUEfDEhK0CDcQu7Lc8V7K02VSdA-75eNXVtUptKxCzOdzZtnL5jitp8wxxMFHxHHcRCabjTiYK9NnkASYObfWdclcwgyWlc0fCsULfqPyuk8u7AxwDC4-8_j7_-ykWMSG0sWzuCBjMxTrKFmUhCi4iD37MQV881eWAf-lCae-nbAmlwU4JybSs-K-gDKD7_Aw' },
   { theme: '仕事', name: 'ナース①', code: 'AF1-XVLLjtswDPyXOXMBO-tsE177BhYo0A3aXmlHsdXIkispcdNF_r2gnQSL3DjD8VBD-hVHcEkI4Fe0xm9NBKO10YHQGdt2GVyWBUFi_wxeF4SdNOYneLWayy_g1ZrQdNaDl4T05yDRgMsloROrfkPwJxBq8W0CozE-m4i5_SM48Ho9g00YwE_VDF7s1oCLS0es-wWuCsIgMX9Q_4JgTkYdR-v3mNCzpA6M4EHowyEr8CH2ooFa-WfA2MXg8yx_0XSrqfwsg4LHCWysy-DFxUNVi0ozGrNX8HgF00cLQuskpffBBY1bxzDq_Kxp4A8xmRldBWNns1J1yDn0YHTidjd8U1mvIml0X1dymJNK7EO8zXPSKJm6YO5HdJLfvKGTfC-w2fT3D6-l2X99w3s56v1OMoIfFkuCceYIfkcYQtKNgvBb_yD3XawSTwT30dXgFSFeuLKqCPHTuAVrsRltyuCHJSFO0sXyTBinm5dnQq1-J51X6K4lCjjHgyGkSXO7Yr2Lxlx72fzN3zx4Jy6ZM0GO4Or8Hw' },
   { theme: '仕事', name: 'ナース②', code: 'AF1-ZZJJjxoxEIX_yzsbqZtlAnXNMhMpUqQMSnKtbgrs4LaJbeigEf89qmYJIrd6r75SLfYbDqDaIILeYMVtbAHVdWXAqfsCWlQGa27lB2g-P4cvoPnCoLUugGYG-feek4DqmYFll0A4ZBtTgUHDYZNBaCUUSTgD76OPSjWe2-3F-x49aLE4i2XcgZ6mZ_HqVgKqLhl2_idoWhnsOJUP2rUykKNol1XUnl3cFwtCiKljjyH7qkvNh_CZdyomg1g6X0DjS5FS46muJrJVMbmKoWhssPGc823-FPsAg6LjIuxTlrO6Ar11Ra0mlhI7ECz79U3fKBcU4laPdDV3LuhpOHXxv3tlG-WxheXyaLki3eOoDbfbz3d-4MMRBkfuQaPxzEC8HEDvDHYxixaKdWEFg1_6Qfw3dmrXYwP_qV-BRpPKwC97lwto9KTio29AGqU7Ov2j0z2dLvTJoB8euj4ZNNrrqBNVen9ODCppLwZ5YLBOMQzfa51Errkif8rXAFqzz3Iy4ANoevoL' },
 ];
@@ -7335,7 +7367,7 @@ function afDrawVector(g, canvas, scale, opt = {}) {
 // 中身は pixel-figure の注文コード（order.js）と同じ：キャラ設定の「初期値とちがう所」＋裏の文字・リング → deflate → base64url
 // ドット版とまちがえないよう、頭の文字を "AF1-" にする（ドット版は "PF1-"）
 const AF_ORDER_PREFIX = 'AF1-';
-const AF_APP_VER = +'5' || 0; // 2026-12-13 この ページの バージョン（tools/build.js が 入れる）。注文コードに av として 入れる
+const AF_APP_VER = +'6' || 0; // 2026-12-13 この ページの バージョン（tools/build.js が 入れる）。注文コードに av として 入れる
 async function afPack(o, back) {
   const st = new Blob([new TextEncoder().encode(JSON.stringify({ ...pfOrderData(o, back), av: AF_APP_VER }))]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   return AF_ORDER_PREFIX + pfB64(new Uint8Array(await new Response(st).arrayBuffer()));
@@ -7474,7 +7506,7 @@ const PICK_COLORS = {
     // 色が決まっている服は、えらぶと 本物に近い色（上・下・もよう・くつ）になる（2026-12-07 くつ・下も そろえる）。紺は 印刷の色が 明るい青なので、こい紺のズボンなどは 黒にした
     hakama: { topColor: 'pink', bottomColor: 'wine', accentColor: 'red' }, santa: { topColor: 'red', bottomColor: 'red', accentColor: 'white', shoeColor: 'black', hat: 'santa', hatVar: 0, hatColor: 'red' }, samurai: { armorColor: 'navy', accentColor: 'red', bottomColor: 'navy' },
     ninja: { topColor: 'navy', accentColor: 'red', bottomColor: 'navy' }, pirate: { topColor: 'white', accentColor: 'red', bottomColor: 'black', shoeColor: 'black' }, chef: { accentColor: 'red', bottomColor: 'black', shoeColor: 'black', bottom: 'pants', hat: 'chef', hatVar: 0, hatColor: 'white' },
-    police: { topColor: 'sky', bottomColor: 'black', accentColor: 'navy', shoeColor: 'black', bottom: 'pants', hat: 'police', hatVar: 0, hatColor: 'black' } /* 水色の シャツ・こい紺（黒）の 長ズボン・黒い くつ・制帽 */, fireman: { topColor: 'orange', shoeColor: 'black', hat: 'fire', hatVar: 0, hatColor: 'white' } /* オレンジ（レスキュー）・ヘルメット（2026-12-07） */, doctor: { topColor: 'sky', bottomColor: 'navy', shoeColor: 'white' }, gakuran: { topColor: 'black', bottomColor: 'black', shoeColor: 'black', bottom: 'pants' }, sailor: { topColor: 'white', accentColor: 'navy', bottomColor: 'navy', shoeColor: 'black', bottom: 'pleats' } /* 白い服・紺のえり（リボンの赤が見える。2026-12-05） */,
+    police: { topColor: 'navy', bottomColor: 'navy', accentColor: 'navy', shoeColor: 'black', bottom: 'pants', hat: 'police', hatVar: 0, hatColor: 'navy' } /* 2026-12-17：紺の 制服・紺の 帽子（青の テスト板で 紺が 警察の 服に 近く なった） */ /* 水色の シャツ・こい紺（黒）の 長ズボン・黒い くつ・制帽 */, fireman: { topColor: 'orange', shoeColor: 'black', hat: 'fire', hatVar: 0, hatColor: 'white' } /* オレンジ（レスキュー）・ヘルメット（2026-12-07） */, doctor: { topColor: 'sky', bottomColor: 'navy', shoeColor: 'white' }, gakuran: { topColor: 'black', bottomColor: 'black', shoeColor: 'black', bottom: 'pants' }, sailor: { topColor: 'white', accentColor: 'navy', bottomColor: 'navy', shoeColor: 'black', bottom: 'pleats' } /* 白い服・紺のえり（リボンの赤が見える。2026-12-05） */,
     suit: { bottom: 'pants', shoeColor: 'black' }, cheer: { topColor: 'red', bottomColor: 'red', accentColor: 'white' }, /* チア：赤に 白い ライン（2026-12-16） */ salaryman: { topColor: 'black', bottomColor: 'black', accentColor: 'red', bottom: 'pants', shoeColor: 'black' }, /* 2026-12-15 サラリーマン：黒の スーツ・赤い ネクタイ */ nurse: { topColor: 'white', accentColor: 'pink', shoeColor: 'white', hat: 'nurse', hatVar: 0, hatColor: 'white' }, kendo: { topColor: 'navy', bottomColor: 'navy', armorColor: 'black' }, kyudo: { bottomColor: 'black', shoeColor: 'white' }, karate: { accentColor: 'black' }, judo: { accentColor: 'black' }, sumo: { topColor: 'black', accentColor: 'blue' },
     hero: { armorColor: 'gray' }, band: { topColor: 'red', accentColor: 'yellow', bottomColor: 'white' }, robe: { topColor: 'purple', accentColor: 'yellow' }, ski: { topColor: 'red', bottomColor: 'navy', accentColor: 'black' }, swim: { topColor: 'navy' },
     ...Object.fromEntries(Object.entries(F3_ANIMALS).map(([k, a]) => [k, { topColor: a.top, accentColor: a.acc }])), // どうぶつの着ぐるみ
