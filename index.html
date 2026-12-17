@@ -479,7 +479,7 @@ html.cute .tplmenu{background:#eef8f5}
     <div id="panel"></div>
   </div>
 </div>
-<footer class="upd">更新日：2026年12月17日　ver.6</footer><!-- 2026-12-13：更新日（tools/build.js が 日づけを 入れる） -->
+<footer class="upd">更新日：2026年12月17日　ver.7</footer><!-- 2026-12-13：更新日（tools/build.js が 日づけを 入れる） -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/earcut@2.2.4/dist/earcut.min.js"></script>
 <!-- pixel-figure（ドット版）の部品をそのまま使う（読むだけ） -->
@@ -3830,13 +3830,19 @@ function F3Engine(canvas3d) {
         //   バンドから 天井へ 広がる 横の かべ（前が 高い）、黒い つば（下向き）、つばの 上の あごひも＋左右の ボタン、大きな 金の 帽章（星）。前は 丸い ドームで 水兵の 帽子のようだった
         const zk = Dz / W, bH = 2.6, yB = yb + bH, wallH = Math.max(3.4, (H - bH) * 0.62), rT = 1.34, rM = 1.1, hM = wallH * 0.5; // かべは 下半分 ゆるく・上半分で 大きく 広がる // バンドの 上 yB から 天井まで wallH。天井は バンドの rT 倍
         cyl(tgt, bandP, W * 1.03, W * 1.03, bH, [0, yb + bH / 2, 0], [1, 1, zk], [0, 0, 0], 32); // バンド
-        const crR = parts[hatP].ramp, crP = P(crR.fixed && crR[2][0] === 'K' && crR[1][0] !== 'K' ? Object.assign([crR[0], crR[1], crR[1]], { fixed: true }) : crR, { soft: true }); /* 紺など かげが 黒の 色は、天井の かげを 黒に しない */ /* 天井は soft（紺の かげは 黒なので、広がった かべの 下向きの 面が 黒い すじに なっていた） */ const cg = new T3.Group(); cg.position.set(0, yB, 0); cg.rotation.x = -0.2; tgt.add(cg); // 天井と かべは 前が 高い（うしろへ すこし たおす）
-        { const bu = Math.max(1, H - bH - wallH + 0.8), prof = [[1.03, 0], [1.05, hM * 0.5], [rM, hM], [(rM + rT) / 2 + 0.03, hM + (wallH - hM) * 0.6], [rT, wallH], [rT * 0.96, wallH + 0.35], [rT * 0.75, wallH + bu * 0.75], [rT * 0.4, wallH + bu * 0.97], [0.001, wallH + bu]].map(([r, y]) => new T3.Vector2(r * W, y));
+        const crR = parts[hatP].ramp, crP = P(crR.fixed && crR[2][0] === 'K' && crR[1][0] !== 'K' ? Object.assign([crR[0], crR[1], crR[1]], { fixed: true }) : crR, { soft: true }); /* 紺など かげが 黒の 色は、天井の かげを 黒に しない */ /* 天井は soft（紺の かげは 黒なので、広がった かべの 下向きの 面が 黒い すじに なっていた） */ const cg = new T3.Group(); // 天井と かべ（あとで まとめて「前が 高い」形に ゆがめる。2026-12-17：前は グループごと かたむけていたので、前の 下が バンドから 浮いて すきまが あいた）
+        { const bu = Math.max(1, H - bH - wallH + 0.8), prof = [[1.03, 0], [1.05, hM * 0.5], [rM, hM], [(rM + rT) / 2 + 0.03, hM + (wallH - hM) * 0.6], [rT, wallH - 0.45], [rT + 0.035, wallH - 0.1], [rT + 0.025, wallH + 0.2], [rT * 0.95, wallH + 0.45], /* 天井の ふちの 凸も 同じ 形の 中に（2026-12-17：前は べつの 輪で、アニメ版で 黒い ぶつぶつが 出た） */ [rT * 0.75, wallH + bu * 0.75], [rT * 0.4, wallH + bu * 0.97], [0.001, wallH + bu]].map(([r, y]) => new T3.Vector2(r * W, y));
           add(cg, G(new T3.LatheGeometry(prof, 40)), crP, [0, 0, 0], [1, 1, zk]); } // かべ＋天井を 1つの 形で（アニメ版で つなぎ目の 黒い 線が 出ないように）
-        torus(cg, crP, 1, 0.042, [0, wallH - 0.05, 0], [W * rT * 1.0, Dz * rT * 1.0, 20], [Math.PI / 2, 0, 0]); // 天井の ふちの 凸（ぐるっと）
         // 2026-12-17 写真（ユーザーの 警察の 制帽）に あわせて：つばは もっと 下向きの 黒い つや、あごひもは はばの ある 黒い 帯、帽章は 黒い だ円の 台に 金の 月桂樹（わ）と まんなかの 金の 星（日章）
         const zF = Dz * 1.03; // バンドの 前の 面
-        ext(tgt, ids.dark, Array.from({ length: 19 }, (_, i) => { const a = Math.PI * i / 18; return [Math.cos(a) * W * 0.92, Math.sin(a) * 6.6]; }), 0.7, [0, yb + 0.6, zF - 1.0], [1, 1, 1], [Math.PI / 2 - 0.62, 0, 0], 0.15); // つば：半だ円を 前に、大きく 下向き
+        { // つば（2026-12-17 作りなおし）：内がわの ふちが バンドの 曲がりに ぴったり そう 三日月の 板。前が 長く・よこは 短く、下向き。前は 平らな 半だ円で、よこの はしが バンドから 浮いていた
+          const N = 28, Lf = 7.2, th = 0.6, pos = [], idx = [];
+          for (let i = 0; i <= N; i++) { const t = -0.6 * Math.PI + 1.2 * Math.PI * i / N, sn = Math.sin(t), cs = Math.cos(t), L = 0.7 + (Lf - 0.7) * Math.max(0, cs) ** 1.5;
+            const ix = W * 1.02 * sn, iz = Dz * 1.02 * cs, ox = ix + sn * L * 0.82, oz = iz + cs * L * 0.82, oy = -L * 0.55;
+            pos.push(ix, 0, iz, ox, oy, oz, ix, -th, iz, ox, oy - th, oz); }
+          for (let i = 0; i < N; i++) { const a = i * 4, b = a + 4; idx.push(a, b, a + 1, b, b + 1, a + 1, a + 2, a + 3, b + 2, b + 2, a + 3, b + 3, a + 1, b + 1, a + 3, b + 1, b + 3, a + 3); }
+          const vg = new T3.BufferGeometry(); vg.setAttribute('position', new T3.Float32BufferAttribute(pos, 3)); vg.setIndex(idx); vg.computeVertexNormals();
+          add(tgt, G(vg), ids.dark, [0, yb + 0.5, 0]); }
         add(tgt, G(new T3.CylinderGeometry(W * 1.07, W * 1.07, 1.3, 24, 1, true, -Math.PI * 0.55, Math.PI * 1.1)), ids.dark, [0, yb + 1.3, 0], [1, 1, zk]); // あごひも（前の 半分を まわる 黒い 帯）
         for (const s of [1, -1]) sph(tgt, ids.gold, [0.8, 0.8, 0.55], [s * W * 1.02, yb + 1.3, Dz * 0.2]); // あごひもの ボタン
         { const yC = hM * 0.85, zC = rM * Dz + 0.3, tl = Math.atan(((rT - rM) * Dz) / Math.max(1, wallH - hM)) * 0.6, R = Math.min(4.3, wallH * 0.62); // 帽章（cg の 中＝帽子の かたむきに あわせる）
@@ -3848,6 +3854,12 @@ function F3Engine(canvas3d) {
           for (const s of [1, -1]) sph(bg, gD, [R * 0.13, R * 0.13, 0.3], [s * R * 0.28, R * 0.72, 0.4]); // 上の 小さな 金の 玉（写真の 上の 飾り）
           if (hv === 1) for (const s of [1, -1]) box(bg, gD, 3.4, 0.8, 0.6, [s * (R + 1.2), 0, 0], [0, 0, s * 0.2]); // パイロット：帽章の 左右に 金の はね
         }
+        { // 天井と かべを「前が 高い」形に ゆがめる：下の ふち（y=0）は バンドに ぴったり のまま、上ほど 前を 上げ・うしろを 下げる
+          cg.updateMatrixWorld(true); const ms = []; cg.traverse(m => { if (m.isMesh) ms.push(m); });
+          for (const m of ms) { const g2 = m.geometry.clone(); g2.applyMatrix4(m.matrixWorld); const p = g2.attributes.position;
+            for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setY(i, y + p.getZ(i) * 0.2 * Math.min(1, Math.max(0, y / wallH))); }
+            g2.computeVertexNormals(); m.geometry = G(g2); m.position.set(0, 0, 0); m.rotation.set(0, 0, 0); m.scale.set(1, 1, 1); m.quaternion.identity(); cg.add(m); }
+          cg.position.set(0, yB, 0); tgt.add(cg); }
         break;
       }
       case 'chef': { const k = ringK(yb + 2), tall = Math.max(hv === 0 ? 16 : 9, topAt(pts, 0, 9, 10) - yb - 3.2 + 1.5); // まっすぐな円筒（上はたいら・髪より高く）
@@ -3861,8 +3873,13 @@ function F3Engine(canvas3d) {
         { const yf = hc + 4.0; cyl(tgt, hatP, 6, 6, 1, [0, yf, domeZ(yf) * 0.86], [1.1, 1, 0.6], [0.15, 0, 0]); } break; // つばは ヘルメットの 前の ふち（hood の frontY）に（2026-12-07：前は 下に 浮いていた）
       }
       case 'kouji': {
-        dome(hatP, 0.48); cyl(tgt, hatP, 7, 7, 1, [0, yb + 0.3, Dz * 0.86], [1.15, 1, 0.75], [0.12, 0, 0]);
-        cyl(tgt, hatP, W * 1.04, W * 1.06, 1.2, [0, yb, 0], [1, 1, Dz / W]); ridge(hatP, 0, 1.6, 1.05, yb + 0.5);
+        { // 2026-12-17：ドーム＋つば を 1つの 形に（前は ドーム・まわりの 輪・前の つばが べつべつで、つなぎ目に すきまと 黒い ぶつぶつが 出ていた）。つばは 前だけ 長い
+          const prof = [[0.96, -0.7 / H], [1.1, -0.7 / H], [1.1, -0.1 / H], [1.0, 0.25 / H]];
+          for (let i = 0; i <= 14; i++) { const ph = 0.47 * Math.PI * (1 - i / 14); prof.push([Math.max(0.001, Math.sin(ph)), Math.max(0.3 / H, Math.cos(ph))]); }
+          const lg = new T3.LatheGeometry(prof.map(([r, y]) => new T3.Vector2(r, y)), 40), p = lg.attributes.position;
+          for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), r = Math.hypot(x, z); if (p.getY(i) < 0 && r > 1.05 && z > 0) { const f = 1 + 0.28 * (z / r) ** 2 / r; p.setX(i, x * f); p.setZ(i, z * f); p.setY(i, p.getY(i) - 0.35 * (z / r) ** 2 / H); } }
+          lg.computeVertexNormals(); add(tgt, G(lg), hatP, [0, yb, 0], [W, H, Dz]); }
+        ridge(hatP, 0, 1.6, 1.05, yb + 0.5);
         const y = yb + H * 0.5;
         if (hv === 1) { box(tgt, ids.dark, 6, 4.6, 2.6, [0, y, domeZ(y) + 1.0]); sph(tgt, P2('cream'), [2.4, 2.1, 0.8], [0, y, domeZ(y) + 2.5]); } // ライト
         else art(V(0, y, domeZ(y) + 0.2), V(0, 0.5 / H, 0.87 / Dz), ['..GGG..', '..GGG..', 'GGGGGGG', 'GGGGGGG', 'GGGGGGG', '..GGG..', '..GGG..'], { G: 'G3' }, [hatP]); // 安全十字
@@ -7367,7 +7384,7 @@ function afDrawVector(g, canvas, scale, opt = {}) {
 // 中身は pixel-figure の注文コード（order.js）と同じ：キャラ設定の「初期値とちがう所」＋裏の文字・リング → deflate → base64url
 // ドット版とまちがえないよう、頭の文字を "AF1-" にする（ドット版は "PF1-"）
 const AF_ORDER_PREFIX = 'AF1-';
-const AF_APP_VER = +'6' || 0; // 2026-12-13 この ページの バージョン（tools/build.js が 入れる）。注文コードに av として 入れる
+const AF_APP_VER = +'7' || 0; // 2026-12-13 この ページの バージョン（tools/build.js が 入れる）。注文コードに av として 入れる
 async function afPack(o, back) {
   const st = new Blob([new TextEncoder().encode(JSON.stringify({ ...pfOrderData(o, back), av: AF_APP_VER }))]).stream().pipeThrough(new CompressionStream('deflate-raw'));
   return AF_ORDER_PREFIX + pfB64(new Uint8Array(await new Response(st).arrayBuffer()));
@@ -7512,7 +7529,7 @@ const PICK_COLORS = {
     ...Object.fromEntries(Object.entries(F3_ANIMALS).map(([k, a]) => [k, { topColor: a.top, accentColor: a.acc }])), // どうぶつの着ぐるみ
   },
   hat: {
-    kabuto: { hatColor: 'gray' }, mkabuto: { hatColor: 'navy' }, police: { hatColor: 'black' }, fire: { hatColor: 'white' }, chef: { hatColor: 'white' }, nurse: { hatColor: 'white' }, bbcap: { hatColor: 'navy' }, kouji: { hatColor: 'yellow' }, kitsune: { hatColor: 'orange' },
+    kabuto: { hatColor: 'gray' }, mkabuto: { hatColor: 'navy' }, police: { hatColor: 'navy' } /* 2026-12-17：帽子だけ えらんでも 紺（前は 黒） */, fire: { hatColor: 'white' }, chef: { hatColor: 'white' }, nurse: { hatColor: 'white' }, bbcap: { hatColor: 'navy' }, kouji: { hatColor: 'yellow' }, kitsune: { hatColor: 'orange' },
     inumimi: { hatColor: 'brown' }, devil: { hatColor: 'purple' }, pirate: { hatColor: 'black' }, santa: { hatColor: 'red' }, kendomen: { hatColor: 'navy' },
     sotsugyo: { hatColor: 'black' }, swimcap: { hatColor: 'yellow' }, football: { hatColor: 'red' }, bike: { hatColor: 'blue' }, party: { hatColor: 'pink' },
     tiara: { hatColor: 'pink' }, flowerhair: { hatColor: 'pink' }, shako: { hatColor: 'red' }, beret: { hatColor: 'red' }, bucket: { hatColor: 'beige' }, visor: { hatColor: 'white' }, wizard: { hatColor: 'purple' },
